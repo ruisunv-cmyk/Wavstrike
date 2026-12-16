@@ -2152,6 +2152,31 @@ body,main{background:#090d11}
 .enter-portal .enter-gateway:hover ~ .enter-path:before,.enter-portal .enter-gateway:hover ~ .enter-path:after{opacity:1!important}
 @media(max-width:760px){.enter-portal .enter-path{width:66px!important;height:80px!important}}
 
+
+/* The opened doorway reveals a luminous pearl-white world inside */
+.enter-portal .enter-gateway:before{
+  z-index:2!important;
+  inset:2px 2px 1px!important;
+  border-radius:13px 13px 0 0!important;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(255,255,255,1) 0%,rgba(255,255,255,.98) 13%,rgba(250,253,255,.88) 31%,rgba(232,243,251,.62) 52%,rgba(213,232,245,.22) 73%,transparent 100%),
+    linear-gradient(90deg,transparent 35%,rgba(255,255,255,.22) 49%,rgba(255,255,255,.42) 50%,rgba(255,255,255,.22) 51%,transparent 65%),
+    linear-gradient(180deg,transparent 40%,rgba(255,255,255,.2) 49%,rgba(255,255,255,.34) 50%,rgba(255,255,255,.2) 51%,transparent 62%)!important;
+  filter:blur(2.5px)!important;
+  opacity:0!important;
+  transform:scale(.82)!important;
+  box-shadow:inset 0 0 12px rgba(255,255,255,.52),0 0 18px rgba(241,249,255,.3)!important;
+  transition:opacity .72s ease,transform 1s cubic-bezier(.16,.78,.18,1),filter .9s ease!important;
+}
+.enter-portal .enter-gateway:hover:before{
+  opacity:1!important;
+  transform:scale(1.04)!important;
+  filter:blur(3.5px)!important;
+}
+.enter-portal .enter-gateway:hover b{
+  transform:rotateY(-86deg) translateZ(1px)!important;
+}
+
 </style>
 </head>
 
