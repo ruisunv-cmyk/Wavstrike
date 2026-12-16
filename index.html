@@ -1104,44 +1104,24 @@ body,main{background:#090d11}
 .pointer-field{position:fixed;z-index:4;pointer-events:none;left:var(--px,-200px);top:var(--py,-200px);width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(169,197,196,.075),transparent 68%);opacity:0;transition:opacity .5s}
 .pointer-field.active{opacity:1}
 
-/* ELSEWHERE signature cursor — THE LITTLE ORBIT */
+/* ELSEWHERE signature cursor — THE LITTLE ORBIT + COMET TRAIL */
 @media (hover:hover) and (pointer:fine) {
   body.has-elsewhere-cursor, body.has-elsewhere-cursor * { cursor:none !important; }
+  .elsewhere-trail { position:fixed; inset:0; width:100%; height:100%; z-index:9998; pointer-events:none; opacity:.92; }
   .elsewhere-cursor {
     position:fixed; left:0; top:0; z-index:9999; width:38px; height:38px;
     pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0);
-    transition:opacity .35s ease, transform .35s ease;
-    will-change:left,top,transform;
+    transition:opacity .35s ease, transform .35s ease; will-change:left,top,transform;
   }
   .elsewhere-cursor.is-visible{opacity:1}
-  .elsewhere-cursor .cursor-orbit {
-    position:absolute; inset:8px 2px;
-    border:1px solid rgba(218,226,224,.76);
-    border-radius:50%; transform:rotate(-28deg);
-  }
-  .elsewhere-cursor .cursor-core {
-    position:absolute; width:5px; height:5px; left:16.5px; top:16.5px;
-    border-radius:50%; background:#f1eee5;
-    box-shadow:0 0 7px 1px rgba(219,228,230,.32);
-  }
-  .elsewhere-cursor .cursor-satellite {
-    position:absolute; width:3px; height:3px; left:17.5px; top:17.5px;
-    border-radius:50%; background:rgba(218,229,226,.92);
-    transform-origin:1.5px 1.5px;
-    animation=littleOrbit 6.5s linear infinite;
-  }
-  .elsewhere-cursor .cursor-tail {
-    position:absolute; width:12px; height:1px; left:25px; top:8px;
-    background:linear-gradient(90deg,rgba(218,226,224,.28),transparent);
-    transform:rotate(-28deg); transform-origin:left center;
-  }
+  .elsewhere-cursor .cursor-orbit { position:absolute; inset:8px 2px; border:1px solid rgba(218,226,224,.76); border-radius:50%; transform:rotate(-28deg); }
+  .elsewhere-cursor .cursor-core { position:absolute; width:5px; height:5px; left:16.5px; top:16.5px; border-radius:50%; background:#f1eee5; box-shadow:0 0 7px 1px rgba(219,228,230,.32); }
+  .elsewhere-cursor .cursor-satellite { position:absolute; width:3px; height:3px; left:17.5px; top:17.5px; border-radius:50%; background:rgba(218,229,226,.92); transform-origin:1.5px 1.5px; animation=littleOrbit 6.5s linear infinite; }
+  .elsewhere-cursor .cursor-tail { position:absolute; width:12px; height:1px; left:25px; top:8px; background:linear-gradient(90deg,rgba(218,226,224,.28),transparent); transform:rotate(-28deg); transform-origin:left center; }
   .elsewhere-cursor.is-hover { transform:translate3d(-50%,-50%,0) scale(1.16); }
   .elsewhere-cursor.is-down { transform:translate3d(-50%,-50%,0) scale(.88); }
 }
-@keyframes littleOrbit {
-  from { transform:rotate(0deg) translateX(15px); }
-  to { transform:rotate(360deg) translateX(15px); }
-}
+@keyframes littleOrbit { from { transform:rotate(0deg) translateX(15px); } to { transform:rotate(360deg) translateX(15px); } }
 @media(max-width:760px){
  .hero-orbit{width:94vw}.hero-coordinate{top:auto;bottom:105px;left:6vw;font-size:7px}.hero-side-note{display:none}
  .hero h1{font-size:clamp(72px,18vw,138px)}
@@ -1705,6 +1685,58 @@ body,main{background:#090d11}
       cursor.innerHTML = '<span class="cursor-orbit"></span><span class="cursor-core"></span><span class="cursor-satellite"></span><span class="cursor-tail"></span>';
       document.body.appendChild(cursor);
       document.body.classList.add('has-elsewhere-cursor');
+
+      // A restrained comet trail that fades naturally behind the pointer.
+      const trail = document.createElement('canvas');
+      trail.className = 'elsewhere-trail';
+      trail.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(trail);
+      const trailContext = trail.getContext('2d');
+      let trailWidth = 0, trailHeight = 0, trailDpr = 1;
+      const trailPoints = [];
+      const resizeTrail = () => {
+        trailDpr = Math.min(window.devicePixelRatio || 1, 2);
+        trailWidth = window.innerWidth; trailHeight = window.innerHeight;
+        trail.width = Math.round(trailWidth * trailDpr);
+        trail.height = Math.round(trailHeight * trailDpr);
+        trail.style.width = trailWidth + 'px'; trail.style.height = trailHeight + 'px';
+        trailContext.setTransform(trailDpr, 0, 0, trailDpr, 0, 0);
+      };
+      resizeTrail();
+      window.addEventListener('resize', resizeTrail, { passive: true });
+      let trailFrame = null;
+      window.addEventListener('pointermove', event => {
+        const previous = trailPoints[trailPoints.length - 1];
+        const dx = previous ? event.clientX - previous.x : 0;
+        const dy = previous ? event.clientY - previous.y : 0;
+        const distance = Math.hypot(dx, dy);
+        const steps = Math.min(4, Math.max(1, Math.ceil(distance / 18)));
+        for (let i = 1; i <= steps; i++) {
+          const t = i / steps;
+          trailPoints.push({ x: (previous ? previous.x : event.clientX) + dx * t,
+            y: (previous ? previous.y : event.clientY) + dy * t, life: 1 });
+        }
+        while (trailPoints.length > 24) trailPoints.shift();
+        if (!trailFrame) trailFrame = requestAnimationFrame(drawTrail);
+      }, { passive: true });
+      function drawTrail() {
+        trailFrame = null;
+        trailContext.clearRect(0, 0, trailWidth, trailHeight);
+        for (let i = 1; i < trailPoints.length; i++) {
+          const a = trailPoints[i - 1], b = trailPoints[i];
+          const progress = i / trailPoints.length;
+          trailContext.beginPath();
+          trailContext.moveTo(a.x, a.y); trailContext.lineTo(b.x, b.y);
+          trailContext.lineCap = 'round'; trailContext.lineWidth = .45 + progress * 1.15;
+          trailContext.strokeStyle = 'rgba(222,231,229,' + (progress * .34) + ')';
+          trailContext.shadowColor = 'rgba(210,226,226,.22)'; trailContext.shadowBlur = 3;
+          trailContext.stroke();
+        }
+        trailContext.shadowBlur = 0;
+        trailPoints.forEach(point => { point.life *= .91; });
+        while (trailPoints.length && trailPoints[0].life < .12) trailPoints.shift();
+        if (trailPoints.length) trailFrame = requestAnimationFrame(drawTrail);
+      }
 
       let cursorFrame = null;
       let cursorX = -100, cursorY = -100;
