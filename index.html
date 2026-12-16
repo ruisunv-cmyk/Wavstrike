@@ -1284,6 +1284,20 @@ body,main{background:#090d11}
 .hero-foot-minimal .scroll-mark i{display:none}
 @keyframes scroll-whisper{0%,100%{transform:scaleY(.72);opacity:.45}50%{transform:scaleY(1);opacity:.9}}
 @media(max-width:760px){.hero h1{font-size:clamp(76px,18vw,138px)}.enter{margin-top:34px}}
+
+/* Refined editorial scale — keep the landscape monumental, the wordmark quiet */
+.hero-content{gap:0;transform:translateY(-1.5vh)}
+.hero .eyebrow{display:block;margin:0 0 25px;font-size:8px;line-height:1.4;letter-spacing:.34em;font-weight:400;color:rgba(244,242,234,.76)}
+.hero h1{margin:0;font-family:var(--serif);font-size:clamp(66px,9.2vw,138px);font-weight:300;line-height:.92;letter-spacing:-.035em}
+.hero .enter{margin-top:43px;gap:0;min-width:66px;justify-content:center;opacity:.76}
+.hero .enter:hover{opacity:1}
+.hero-coordinate{position:absolute;left:5.5vw;top:50%;transform:translateY(-50%);font-size:7px;line-height:1.9;letter-spacing:.19em;color:rgba(242,239,231,.68);text-transform:uppercase}
+.hero-side-note{position:absolute;right:5.5vw;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font-size:7px;letter-spacing:.25em;color:rgba(242,239,231,.66)}
+.hero-foot-minimal{justify-content:center;bottom:32px}
+.hero-foot-minimal .scroll-mark{display:flex;align-items:center;justify-content:center;width:30px;height:30px}
+.hero-foot-minimal .scroll-mark:before{content:"";display:block;width:1px;height:20px;background:linear-gradient(to bottom,rgba(244,241,232,.62),rgba(244,241,232,0));animation:scroll-whisper 2.2s ease-in-out infinite}
+.hero-foot-minimal .scroll-mark i{display:none}
+@media(max-width:760px){.hero-content{transform:translateY(-1vh)}.hero h1{font-size:clamp(58px,13vw,96px)}.hero .eyebrow{font-size:6px;margin-bottom:19px}.hero-coordinate{left:6vw;top:auto;bottom:105px;transform:none;font-size:6px}.hero-side-note{display:none}.hero .enter{margin-top:34px}}
 </style>
 </head>
 
@@ -1314,11 +1328,11 @@ body,main{background:#090d11}
       <source src="aether-cloak.mp4" type="video/mp4">
     </video>
 
-    <div class="hero-shade"></div><div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-shade"></div><div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i></div><div class="hero-coordinate">46° 12′ N / 06° 08′ E<br>THE KNOWN WORLD / 001</div><div class="hero-side-note">A FIELD GUIDE TO CURIOSITY</div>
 
     <div class="hero-content">
       
-      <h1>Elsewhere</h1>
+      <div class="eyebrow">A COLLECTION BEYOND THE ORDINARY</div><h1>Elsewhere</h1>
       
       <button class="enter" id="enterButton">
         <span>ENTER</span>
