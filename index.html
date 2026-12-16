@@ -455,6 +455,53 @@
       animation: pageIn .7s var(--ease) both;
     }
 
+    /* A quiet, cursor-following invitation to fold the open collection */
+    .page.active { position: relative; isolation: isolate; }
+    .page.active::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      border: 1px solid rgba(190,214,205,.22);
+      background: radial-gradient(360px circle at var(--page-glow-x, 50%) var(--page-glow-y, 35%), rgba(153,190,180,.075), transparent 72%);
+      box-shadow: inset 0 0 70px rgba(130,174,166,.025);
+      transition: opacity .45s ease, border-color .45s ease;
+    }
+    .page.active.page-hover-hint::after {
+      opacity: 1;
+      border-color: rgba(190,214,205,.34);
+    }
+    .page-return-hint {
+      position: fixed;
+      z-index: 30;
+      right: 34px;
+      bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(221,229,219,.66);
+      font-size: 8px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(5px);
+      pointer-events: none;
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .page-return-hint::before {
+      content: "";
+      width: 20px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(195,220,207,.8));
+      box-shadow: 0 0 9px rgba(177,213,197,.5);
+    }
+    .page-return-hint.visible { opacity: 1; transform: translateY(0); }
+    @media (hover:none), (pointer:coarse) {
+      .page.active::after, .page-return-hint { display: none; }
+    }
+
     .page.page-closing {
       display: block;
       pointer-events: none;
@@ -1475,6 +1522,26 @@ body,main{background:#090d11}
       link.addEventListener('click', event => {
         event.preventDefault(); event.stopPropagation();
         navigateTo(link.dataset.open || link.dataset.section);
+      });
+    });
+
+    const pageReturnHint = document.createElement('div');
+    pageReturnHint.className = 'page-return-hint';
+    pageReturnHint.textContent = 'CLICK ANYWHERE TO RETURN';
+    document.body.appendChild(pageReturnHint);
+
+    pages.forEach(page => {
+      page.addEventListener('pointermove', event => {
+        if (!page.classList.contains('active') || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+        const rect = page.getBoundingClientRect();
+        page.style.setProperty('--page-glow-x', (event.clientX - rect.left) + 'px');
+        page.style.setProperty('--page-glow-y', (event.clientY - rect.top) + 'px');
+        page.classList.add('page-hover-hint');
+        pageReturnHint.classList.add('visible');
+      }, { passive: true });
+      page.addEventListener('pointerleave', () => {
+        page.classList.remove('page-hover-hint');
+        pageReturnHint.classList.remove('visible');
       });
     });
 
