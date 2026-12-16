@@ -2070,6 +2070,29 @@ body,main{background:#090d11}
   opacity:.9!important;width:3px!important;filter:blur(1.6px)!important;
 }
 
+
+/* Refine the portal silhouette: narrower, shorter, and more jewel-like */
+.hero .enter.enter-portal{
+  width:30px!important;height:44px!important;min-width:30px!important;
+  margin:25px auto 0!important;padding:0!important;
+}
+.enter-portal .enter-gateway{
+  width:29px!important;height:42px!important;flex:none!important;
+}
+.enter-portal .enter-gateway:after{
+  border-radius:14px 14px 1px 1px!important;
+}
+.enter-portal .enter-gateway b{
+  border-radius:13px 13px 0 0!important;
+}
+.enter-portal .enter-gateway i{
+  left:22px!important;top:22px!important;
+}
+@media(max-width:760px){
+  .hero .enter.enter-portal{width:30px!important;height:42px!important;margin-top:18px!important}
+  .enter-portal .enter-gateway{width:29px!important;height:40px!important}
+}
+
 </style>
 </head>
 
