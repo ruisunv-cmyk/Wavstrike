@@ -2533,6 +2533,121 @@ body,main{background:#090d11}
  .enter-portal .enter-gateway b,.enter-portal .enter-gateway b:before,.enter-portal .enter-gateway b:after{animation:none!important}
 }
 
+
+/* PORTAL FINAL PASS — readable pearl doorway, unmistakable opening, another world within */
+@keyframes portalNacreFlow{
+  0%,100%{background-position:0% 0%,100% 100%,50% 0%;opacity:.78}
+  50%{background-position:100% 0%,0% 100%,50% 0%;opacity:1}
+}
+@keyframes portalInteriorAwake{
+  0%{opacity:0;filter:blur(10px);transform:scale(.84)}
+  35%{opacity:1;filter:blur(5px);transform:scale(1.02)}
+  100%{opacity:.96;filter:blur(7px);transform:scale(1)}
+}
+@keyframes portalBeamShootFinal{
+  0%{opacity:0;transform:translateX(-50%) scaleY(0)}
+  12%{opacity:1}
+  76%{opacity:.95;transform:translateX(-50%) scaleY(1)}
+  100%{opacity:0;transform:translateX(-50%) scaleY(1)}
+}
+.hero .enter.enter-portal{
+  opacity:1!important;
+  overflow:visible!important;
+}
+.enter-portal .enter-gateway{
+  width:36px!important;height:50px!important;
+  opacity:1!important;isolation:isolate!important;
+  transform:perspective(180px) rotateY(-7deg)!important;
+  filter:drop-shadow(0 0 8px rgba(226,242,250,.24))!important;
+  animation:none!important;
+}
+/* The opening itself: softly illuminated arch, no drawn frame */
+.enter-portal .enter-gateway:before{
+  content:""!important;display:block!important;position:absolute!important;
+  z-index:0!important;inset:-1px -1px -2px!important;
+  border:0!important;border-radius:19px 19px 2px 2px!important;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.94) 0%,rgba(235,248,255,.78) 18%,rgba(204,231,246,.48) 42%,rgba(169,209,231,.16) 65%,transparent 82%),
+    linear-gradient(180deg,rgba(246,252,255,.3),rgba(222,241,251,.08) 70%,transparent)!important;
+  box-shadow:0 0 18px rgba(218,240,252,.16),inset 0 0 16px rgba(255,255,255,.12)!important;
+  opacity:.16!important;filter:blur(7px)!important;
+  transform:scale(.88)!important;transition:opacity .5s ease,filter .5s ease,transform .7s ease!important;
+}
+/* Pearl door leaf: recognizable arched surface, its shape comes from light, not an outline */
+.enter-portal .enter-gateway b{
+  display:block!important;position:absolute!important;z-index:3!important;
+  inset:0!important;overflow:hidden!important;
+  border:0!important;border-radius:17px 17px 1px 1px!important;
+  background:
+    linear-gradient(90deg,rgba(249,254,255,.78) 0%,rgba(244,251,255,.3) 5%,rgba(232,246,253,.1) 18%,rgba(226,242,250,.12) 78%,rgba(244,251,255,.32) 94%,rgba(255,255,255,.68) 100%),
+    linear-gradient(180deg,rgba(250,254,255,.48) 0%,rgba(234,246,252,.28) 42%,rgba(208,230,243,.18) 100%)!important;
+  box-shadow:inset 0 0 12px rgba(255,255,255,.2),inset 0 1px 2px rgba(255,255,255,.35),0 0 12px rgba(228,244,252,.14)!important;
+  opacity:.96!important;transform-origin:left center!important;
+  animation:portalNacreFlow 7s ease-in-out infinite!important;
+  transition:transform .9s cubic-bezier(.18,.72,.18,1),opacity .7s ease,box-shadow .7s ease!important;
+}
+/* Flowing mother-of-pearl sheen across the door face */
+.enter-portal .enter-gateway b:before{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;
+  border:0!important;border-radius:inherit!important;
+  background:
+    radial-gradient(ellipse at 26% 20%,rgba(255,255,255,.52),transparent 44%),
+    radial-gradient(ellipse at 78% 62%,rgba(184,222,241,.42),transparent 48%),
+    linear-gradient(112deg,transparent 18%,rgba(255,255,255,.32) 43%,rgba(238,250,255,.08) 54%,transparent 72%)!important;
+  background-size:155% 155%,165% 165%,230% 100%!important;
+  animation:portalNacreFlow 8s ease-in-out infinite reverse!important;
+}
+/* Moving glint */
+.enter-portal .enter-gateway b:after{
+  content:""!important;display:block!important;position:absolute!important;
+  top:-12%;bottom:-12%;left:-42%;width:34%!important;
+  border:0!important;border-radius:50%!important;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),rgba(245,252,255,.12),transparent)!important;
+  filter:blur(3px)!important;animation:nacreGlint 6s ease-in-out infinite!important;
+}
+/* Tiny pearl latch */
+.enter-portal .enter-gateway i{
+  z-index:5!important;left:68%!important;top:53%!important;
+  width:2.5px!important;height:2.5px!important;border:0!important;border-radius:50%!important;
+  background:rgba(255,255,255,.98)!important;
+  box-shadow:0 0 4px 2px rgba(255,255,255,.65),0 0 11px 4px rgba(221,241,252,.4)!important;
+  transition:opacity .5s ease,box-shadow .5s ease!important;
+}
+/* Hover: door swings inward and reveals a luminous world */
+.enter-portal .enter-gateway:hover{
+  transform:perspective(180px) rotateY(-7deg) scale(1.06)!important;
+  filter:drop-shadow(0 0 14px rgba(226,244,255,.38))!important;
+}
+.enter-portal .enter-gateway:hover:before{
+  opacity:1!important;filter:blur(3px)!important;transform:scale(1.08)!important;
+  animation:portalInteriorAwake 1s ease-out both!important;
+}
+.enter-portal .enter-gateway:hover b{
+  transform:perspective(220px) rotateY(-82deg)!important;
+  opacity:.78!important;
+  box-shadow:inset 0 0 9px rgba(255,255,255,.28),0 0 16px rgba(225,243,253,.2)!important;
+}
+.enter-portal .enter-gateway:hover b:after{animation-duration:2.8s!important}
+.enter-portal .enter-gateway:hover i{
+  opacity:.2!important;box-shadow:0 0 9px 5px rgba(255,255,255,.55)!important;
+}
+/* One precise vertical laser line, just below the threshold */
+.enter-portal .portal-beam{
+  top:50px!important;left:50%!important;width:1.5px!important;height:58px!important;
+  background:linear-gradient(180deg,#fff 0%,rgba(247,252,255,.96) 55%,rgba(224,241,252,.32) 100%)!important;
+  box-shadow:0 0 2px #fff,0 0 7px 1px rgba(229,245,255,.72),0 0 13px 2px rgba(217,238,252,.26)!important;
+}
+.enter-portal .enter-gateway:hover + .portal-beam{
+  animation:portalBeamShootFinal .58s cubic-bezier(.12,.72,.22,1) .06s 1 both!important;
+}
+@media(max-width:760px){
+ .enter-portal .enter-gateway{width:34px!important;height:47px!important}
+ .enter-portal .portal-beam{top:47px!important;height:50px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .enter-portal .enter-gateway b,.enter-portal .enter-gateway b:before,.enter-portal .enter-gateway b:after{animation:none!important}
+}
+
 </style>
 </head>
 
