@@ -2093,6 +2093,17 @@ body,main{background:#090d11}
   .enter-portal .enter-gateway{width:29px!important;height:40px!important}
 }
 
+
+/* Make the portal read unmistakably as a hinged door */
+.enter-portal .enter-gateway{perspective:420px!important;transform-style:preserve-3d!important}
+.enter-portal .enter-gateway:after{z-index:8!important;border:1.5px solid rgba(248,252,255,.88)!important;border-bottom:1px solid rgba(242,249,253,.62)!important;border-radius:15px 15px 1px 1px!important;box-shadow:0 0 10px rgba(241,249,255,.22),0 0 25px rgba(220,239,251,.14),inset 0 0 8px rgba(243,250,255,.08)!important}
+.enter-portal .enter-gateway b{z-index:3!important;inset:1.5px 1.5px 1px!important;border:1px solid rgba(250,253,255,.72)!important;border-bottom:0!important;border-radius:13px 13px 0 0!important;background:linear-gradient(105deg,rgba(250,253,255,.24),rgba(228,241,250,.10) 72%,rgba(210,230,244,.07))!important;box-shadow:inset 1px 0 0 rgba(255,255,255,.28),inset 0 0 12px rgba(244,250,255,.12)!important;transform-origin:left center!important;transform-style:preserve-3d!important;transition:transform 1.35s cubic-bezier(.2,.72,.16,1),opacity 1.1s ease,background 1.1s ease!important}
+.enter-portal .enter-gateway b:before{content:"";position:absolute;inset:5px 4px 0 4px;border:1px solid rgba(250,253,255,.35);border-bottom:0;border-radius:9px 9px 0 0;box-shadow:inset 0 0 9px rgba(255,255,255,.07)}
+.enter-portal .enter-gateway b:after{content:"";position:absolute;top:1px;bottom:0;right:-2px;width:3px;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(225,240,250,.5));box-shadow:0 0 7px rgba(239,248,255,.48);opacity:.65;transform:translateZ(2px);transition:opacity 1s ease}
+.enter-portal .enter-gateway:hover b{transform:rotateY(-78deg) translateZ(2px)!important;opacity:.88!important;background:linear-gradient(100deg,rgba(252,254,255,.28),rgba(228,241,250,.08))!important;box-shadow:inset 1px 0 0 rgba(255,255,255,.4),0 0 13px rgba(225,241,252,.18)!important}
+.enter-portal .enter-gateway:hover b:after{opacity:1}
+.enter-portal .enter-gateway:hover:after{border-color:rgba(255,255,255,1)!important;box-shadow:0 0 13px rgba(248,252,255,.48),0 0 34px rgba(220,239,251,.24),inset 0 0 10px rgba(245,251,255,.14)!important}
+
 </style>
 </head>
 
