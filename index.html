@@ -1104,44 +1104,44 @@ body,main{background:#090d11}
 .pointer-field{position:fixed;z-index:4;pointer-events:none;left:var(--px,-200px);top:var(--py,-200px);width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(169,197,196,.075),transparent 68%);opacity:0;transition:opacity .5s}
 .pointer-field.active{opacity:1}
 
-/* ELSEWHERE custom cursor — a quiet orbiting celestial instrument */
+/* ELSEWHERE signature cursor — THE ASTROLABE */
 @media (hover:hover) and (pointer:fine) {
-  body.has-elsewhere-cursor, body.has-elsewhere-cursor * { cursor: none !important; }
+  body.has-elsewhere-cursor, body.has-elsewhere-cursor * { cursor:none !important; }
   .elsewhere-cursor {
-    position: fixed; left: 0; top: 0; z-index: 9999; width: 34px; height: 34px;
-    pointer-events: none; opacity: 0; transform: translate3d(-50%,-50%,0);
-    transition: opacity .35s ease, width .35s ease, height .35s ease;
-    mix-blend-mode: screen;
+    position:fixed; left:0; top:0; z-index:9999; width:42px; height:42px;
+    pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0);
+    transition:opacity .4s ease, width .6s cubic-bezier(.2,.7,.2,1), height .6s cubic-bezier(.2,.7,.2,1);
+    will-change:left,top,transform; mix-blend-mode:screen;
   }
-  .elsewhere-cursor.is-visible { opacity: 1; }
-  .elsewhere-cursor .cursor-orbit {
-    position: absolute; inset: 5px 1px; border: 1px solid rgba(220,232,222,.72);
-    border-radius: 50%; transform: rotate(-32deg);
-    box-shadow: 0 0 12px rgba(173,211,205,.12);
+  .elsewhere-cursor.is-visible{opacity:1}
+  .elsewhere-cursor .cursor-orbit,
+  .elsewhere-cursor .cursor-orbit-two{
+    position:absolute; border:1px solid rgba(218,226,211,.66); border-radius:50%;
+    inset:8px 2px; transform:rotate(-34deg);
   }
-  .elsewhere-cursor .cursor-core {
-    position: absolute; width: 6px; height: 6px; left: 14px; top: 14px;
-    border-radius: 50%; background: #e9eee2;
-    box-shadow: 0 0 7px 2px rgba(211,239,221,.72), 0 0 20px 5px rgba(147,198,190,.3);
+  .elsewhere-cursor .cursor-orbit-two{
+    inset:4px 11px; border-color:rgba(191,207,197,.42); transform:rotate(48deg);
   }
-  .elsewhere-cursor .cursor-moon {
-    position: absolute; width: 4px; height: 4px; right: 1px; top: 4px;
-    border-radius: 50%; background: #c5d5ca;
-    box-shadow: 0 0 8px rgba(210,236,221,.8);
-    animation: cursorOrbit 5s linear infinite;
+  .elsewhere-cursor .cursor-core{
+    position:absolute; width:4px; height:4px; left:19px; top:19px; border-radius:50%;
+    background:#eee9d9; box-shadow:0 0 8px 2px rgba(219,228,207,.42);
   }
-  .elsewhere-cursor .cursor-tail {
-    position: absolute; width: 18px; height: 1px; left: -10px; top: 17px;
-    transform: rotate(-35deg); transform-origin: right center;
-    background: linear-gradient(90deg,transparent,rgba(211,229,220,.55));
-    filter: blur(.25px);
+  .elsewhere-cursor .cursor-satellite{
+    position:absolute; width:4px; height:4px; left:19px; top:19px; border-radius:50%;
+    background:#c9d7cb; box-shadow:0 0 7px rgba(207,225,211,.55);
+    transform-origin:2px 2px; animation:astrolabeOrbit 7s linear infinite;
   }
-  .elsewhere-cursor.is-hover { width: 48px; height: 48px; }
-  .elsewhere-cursor.is-hover .cursor-orbit { inset: 3px 0; border-color: rgba(230,235,218,.9); }
-  .elsewhere-cursor.is-hover .cursor-core { transform: scale(1.35); }
-  .elsewhere-cursor.is-down { transform: translate3d(-50%,-50%,0) scale(.82); }
+  .elsewhere-cursor .cursor-tick{
+    position:absolute; width:1px; height:5px; left:20px; top:1px;
+    background:rgba(225,229,214,.72); box-shadow:0 0 5px rgba(225,229,214,.2);
+  }
+  .elsewhere-cursor.is-hover{width:52px;height:52px}
+  .elsewhere-cursor.is-hover .cursor-orbit{border-color:rgba(236,231,211,.9);inset:9px 1px}
+  .elsewhere-cursor.is-hover .cursor-orbit-two{border-color:rgba(201,220,208,.68);inset:5px 13px}
+  .elsewhere-cursor.is-hover .cursor-core{transform:scale(1.35)}
+  .elsewhere-cursor.is-down{transform:translate3d(-50%,-50%,0) scale(.84)}
 }
-@keyframes cursorOrbit { to { transform: rotate(360deg) translateX(13px) rotate(-360deg); } }
+@keyframes astrolabeOrbit{from{transform:rotate(0deg) translateX(17px)}to{transform:rotate(360deg) translateX(17px)}}
 @media(max-width:760px){
  .hero-orbit{width:94vw}.hero-coordinate{top:auto;bottom:105px;left:6vw;font-size:7px}.hero-side-note{display:none}
  .hero h1{font-size:clamp(72px,18vw,138px)}
@@ -1671,7 +1671,7 @@ body,main{background:#090d11}
       const cursor = document.createElement('div');
       cursor.className = 'elsewhere-cursor';
       cursor.setAttribute('aria-hidden', 'true');
-      cursor.innerHTML = '<span class="cursor-tail"></span><span class="cursor-orbit"></span><span class="cursor-core"></span><span class="cursor-moon"></span>';
+      cursor.innerHTML = '<span class="cursor-orbit"></span><span class="cursor-orbit-two"></span><span class="cursor-core"></span><span class="cursor-satellite"></span><span class="cursor-tick"></span>';
       document.body.appendChild(cursor);
       document.body.classList.add('has-elsewhere-cursor');
 
