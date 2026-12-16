@@ -2415,6 +2415,11 @@ body,main{background:#090d11}
       .hero .hero-side-note { font-size: 7px !important; }
     }
 
+
+    /* Custom WAVSTRIKE wordmark — preserve the supplied letterforms and proportions */
+    .nav .brand{display:flex;align-items:center;gap:0;font-size:0;letter-spacing:0;line-height:0;width:auto}
+    .nav .brand img{display:block;width:auto;height:19px;max-width:none;object-fit:contain;opacity:.94}
+    @media (max-width:760px){.nav .brand img{height:16px}}
 </style>
 </head>
 
@@ -2423,7 +2428,7 @@ body,main{background:#090d11}
   <div class="topline"><span id="progress"></span></div>
 
   <header class="nav" id="nav">
-    <a class="brand" href="#home" aria-label="Wavstrike home" data-home><span>wavstrike</span><svg class="brand-symbol" viewBox="0 0 42 26" aria-hidden="true"><ellipse cx="20" cy="13" rx="17" ry="7.2" transform="rotate(-24 20 13)"/><circle cx="20" cy="13" r="2.5"/><circle cx="34.5" cy="5.5" r="1.7"/></svg></a>
+    <a class="brand" href="#home" aria-label="Wavstrike home" data-home><img src="wavstrike-wordmark.svg" alt="WAVSTRIKE"></a>
 
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation">
       MENU
