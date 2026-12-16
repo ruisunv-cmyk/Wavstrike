@@ -1111,14 +1111,22 @@ body,main{background:#090d11}
   .elsewhere-cursor { position:fixed; left:0; top:0; z-index:9999; width:58px; height:48px; pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0) rotate(var(--flight-angle,0deg)); transform-origin:50% 50%; transition:opacity .35s ease, transform .16s ease-out; will-change:left,top,transform; }
   .elsewhere-cursor.is-visible{opacity:1}
   .cursor-hero { display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 0 5px rgba(255,249,235,.2)); }
-  .cursor-hero .hero-cape { transform-origin:27px 22px; animation:cloak-flow 1.25s ease-in-out infinite; }
-  .cursor-hero .hero-aura { transform-origin:27px 22px; animation:cloak-aura 1.25s ease-in-out infinite; }
-  .elsewhere-cursor.is-hover { filter:brightness(1.14); }
+  .cursor-hero .hero-cape { transform-origin:38px 20px; animation:cloak-billow var(--air-speed, .72s) ease-in-out infinite; }
+  .cursor-hero .hero-cape-back { transform-origin:37px 22px; animation:cloak-backwash calc(var(--air-speed, .72s) * 1.16) ease-in-out infinite; }
+  .cursor-hero .hero-fold-one { transform-origin:30px 23px; animation:cloak-fold var(--air-speed, .72s) ease-in-out infinite reverse; }
+  .cursor-hero .hero-fold-two { transform-origin:37px 24px; animation:cloak-fold calc(var(--air-speed, .72s) * .83) ease-in-out infinite; }
+  .cursor-hero .hero-fold-line { transform-origin:27px 25px; animation:cloak-line calc(var(--air-speed, .72s) * 1.1) ease-in-out infinite; }
+  .cursor-hero .hero-body { transform-origin:41px 18px; animation:flight-lean 1.8s ease-in-out infinite; }
+  .cursor-hero .hero-head { transform-origin:42px 11px; animation:flight-lean 1.8s ease-in-out infinite; }
+  .elsewhere-cursor.is-hover { filter:brightness(1.12); }
   .elsewhere-cursor.is-down { transform:translate3d(-50%,-50%,0) rotate(var(--flight-angle,0deg)) scale(.88); }
   .elsewhere-cursor.is-down .cursor-hero { filter:drop-shadow(0 0 9px rgba(255,250,237,.48)); }
 }
-@keyframes cloak-flow { 0%,100%{transform:translate(0,0) scaleY(1)} 50%{transform:translate(-1.5px,1px) scaleY(.94)} }
-@keyframes cloak-aura { 0%,100%{opacity:.18;transform:translateX(0)} 50%{opacity:.34;transform:translateX(-2px)} }
+@keyframes cloak-billow { 0%,100%{transform:translate(-.3px,0) rotate(0deg) scaleY(1)} 24%{transform:translate(-1.2px,1.1px) rotate(-2deg) scaleY(.94)} 58%{transform:translate(-2.2px,-.6px) rotate(1.7deg) scaleY(1.035)} 82%{transform:translate(-.8px,.7px) rotate(-1deg) scaleY(.97)} }
+@keyframes cloak-backwash { 0%,100%{transform:translate(0,0) skewY(0)} 50%{transform:translate(-2px,1px) skewY(3deg)} }
+@keyframes cloak-fold { 0%,100%{transform:translate(0,0) scaleX(1) skewY(0)} 50%{transform:translate(-1.5px,1px) scaleX(.91) skewY(4deg)} }
+@keyframes cloak-line { 0%,100%{opacity:.28;transform:translate(0,0)} 50%{opacity:.48;transform:translate(-1.4px,1px)} }
+@keyframes flight-lean { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(-2deg)} }
 /* A soft celestial bloom: no hard-edged click circle */
 .click-flare { position:fixed; z-index:10000; left:0; top:0; width:1px; height:1px; pointer-events:none; }
 .click-flare:before { content:""; position:absolute; left:0; top:0; width:54px; height:54px; border-radius:50%; transform:translate(-50%,-50%) scale(.28); background:radial-gradient(circle,rgba(255,255,248,.34) 0,rgba(255,251,235,.16) 19%,rgba(236,231,215,.075) 42%,transparent 72%); filter:blur(5px); animation:flare-bloom 1.25s cubic-bezier(.16,.72,.2,1) forwards; }
@@ -1697,7 +1705,7 @@ body,main{background:#090d11}
       const cursor = document.createElement('div');
       cursor.className = 'elsewhere-cursor';
       cursor.setAttribute('aria-hidden', 'true');
-      cursor.innerHTML = '<svg class="cursor-hero" viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cloak-shimmer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf5" stop-opacity=".68"/><stop offset=".55" stop-color="#e9e5d9" stop-opacity=".24"/><stop offset="1" stop-color="#d7d4ca" stop-opacity=".04"/></linearGradient><filter id="hero-soft"><feGaussianBlur stdDeviation="1.15"/></filter></defs><path class="hero-aura" d="M23 21 C15 17 8 13 2 8 C5 21 8 31 17 37 C21 34 25 29 30 25Z" fill="#f5f0e4" opacity=".22" filter="url(#hero-soft)"/><path class="hero-cape" d="M25 20 C17 16 10 11 2 7 C6 18 7 30 17 39 C23 35 28 29 34 24Z" fill="url(#cloak-shimmer)" stroke="#fffaf0" stroke-opacity=".38" stroke-width=".65"/><path d="M19 22 C13 21 9 18 5 14 C9 25 12 31 18 34" fill="none" stroke="#fffdf5" stroke-opacity=".28" stroke-width=".7"/><circle cx="39" cy="11" r="4.1" fill="#fffdf5" fill-opacity=".78" stroke="#fff" stroke-opacity=".72" stroke-width=".7"/><path d="M35 16 C31 17 26 19 21 21 C27 25 34 26 41 21 L45 16 C42 15 38 15 35 16Z" fill="#f5f1e8" fill-opacity=".62" stroke="#fffdf5" stroke-opacity=".56" stroke-width=".7"/><path d="M33 18 L24 14 L20 13 M42 18 L49 15 L53 14" fill="none" stroke="#fffdf5" stroke-opacity=".7" stroke-width="1.15" stroke-linecap="round"/><path d="M34 23 L28 31 L23 34 M40 23 L46 29 L51 31" fill="none" stroke="#eee9dc" stroke-opacity=".66" stroke-width="1.45" stroke-linecap="round"/><path d="M44 16 L55 13" fill="none" stroke="#fffdf5" stroke-opacity=".3" stroke-width=".6"/></svg>';
+      cursor.innerHTML = '<svg class="cursor-hero" viewBox="0 0 72 56" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cloak-shimmer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f1e8" stop-opacity=".72"/><stop offset=".48" stop-color="#d9d6cd" stop-opacity=".38"/><stop offset="1" stop-color="#aaa99f" stop-opacity=".12"/></linearGradient><linearGradient id="cloak-edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf5" stop-opacity=".54"/><stop offset="1" stop-color="#d8d4c8" stop-opacity=".08"/></linearGradient></defs><path class="hero-cape-back" d="M34 18 C25 14 14 10 3 4 C8 17 8 31 17 44 C25 40 33 31 43 25Z" fill="#d9d5ca" fill-opacity=".16"/><path class="hero-cape" d="M36 17 C25 14 13 9 2 5 C7 17 7 32 17 47 C28 41 37 31 48 23 C44 20 40 18 36 17Z" fill="url(#cloak-shimmer)" stroke="url(#cloak-edge)" stroke-width=".75"/><path class="hero-fold-one" d="M30 19 C22 18 13 13 5 9 C11 23 12 34 19 42 C24 35 28 27 30 19Z" fill="#fffdf5" fill-opacity=".13"/><path class="hero-fold-two" d="M35 21 C27 24 23 33 18 43 C28 38 37 29 45 23 C41 21 38 20 35 21Z" fill="#f7f3e9" fill-opacity=".19"/><path class="hero-fold-line" d="M8 13 C15 23 17 33 19 40 M14 14 C23 21 26 28 27 34" fill="none" stroke="#fffdf5" stroke-opacity=".32" stroke-width=".65" stroke-linecap="round"/><path class="hero-body" d="M38 16 C35 19 34 25 36 31 C39 34 44 33 47 29 L49 20 C46 17 42 15 38 16Z" fill="#e9e5da" fill-opacity=".78"/><circle class="hero-head" cx="42" cy="10.5" r="4.1" fill="#f4f0e6" fill-opacity=".86"/><path d="M38 14.5 C36 16 35 18 34 20" fill="none" stroke="#fffdf5" stroke-opacity=".4" stroke-width=".8"/><path class="hero-trailing-edge" d="M4 7 C8 19 9 34 17 46" fill="none" stroke="#fffdf5" stroke-opacity=".38" stroke-width=".65" stroke-linecap="round"/></svg>';
       document.body.appendChild(cursor);
       document.body.classList.add('has-elsewhere-cursor');
 
@@ -1773,7 +1781,12 @@ body,main{background:#090d11}
         cursorY = event.clientY;
         const dx = previousCursorX === null ? 1 : cursorX - previousCursorX;
         const dy = previousCursorY === null ? 0 : cursorY - previousCursorY;
-        if (Math.hypot(dx, dy) > 1.2) cursor.style.setProperty('--flight-angle', (Math.atan2(dy, dx) * 180 / Math.PI) + 'deg');
+        const velocity = Math.hypot(dx, dy);
+        if (velocity > 1.2) {
+          cursor.style.setProperty('--flight-angle', (Math.atan2(dy, dx) * 180 / Math.PI) + 'deg');
+          const flutter = Math.max(.42, Math.min(.9, .92 - velocity * .012));
+          cursor.style.setProperty('--air-speed', flutter.toFixed(2) + 's');
+        }
         previousCursorX = cursorX; previousCursorY = cursorY;
         if (cursorFrame) cancelAnimationFrame(cursorFrame);
         cursorFrame = requestAnimationFrame(() => {
