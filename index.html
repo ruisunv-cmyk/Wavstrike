@@ -1666,6 +1666,91 @@ body,main{background:#090d11}
   opacity:.48;
 }
 
+
+/* A finer threshold: small doorway, deep warm light, and a quiet invitation */
+.hero .enter.enter-portal{
+  width:76px;height:88px;min-width:0;margin:25px auto 0;padding:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:9px;opacity:1;overflow:visible;transform:none;
+}
+.enter-portal .enter-gateway{
+  position:relative;display:block;flex:0 0 48px;
+  width:34px;height:48px;overflow:visible;
+  transform:none!important;perspective:none!important;isolation:isolate;
+}
+/* Light wells behind the doorway, like a passage opening into a bright elsewhere */
+.enter-portal .enter-gateway:before{
+  content:"";position:absolute;z-index:0;
+  left:-35px;right:-35px;top:-16px;bottom:-31px;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse at 50% 62%,rgba(255,250,225,.92) 0%,rgba(255,239,190,.52) 17%,rgba(255,226,166,.22) 38%,rgba(226,235,224,.08) 57%,transparent 74%);
+  filter:blur(13px);opacity:.68;transform:scale(.92);
+  transition:opacity 1.25s ease,transform 1.5s cubic-bezier(.16,.7,.15,1),filter 1.2s ease;
+}
+.enter-portal .enter-gateway:after{
+  content:"";position:absolute;z-index:3;inset:0;
+  border:1px solid rgba(255,248,222,.78);
+  border-radius:18px 18px 1px 1px;
+  border-bottom-color:rgba(255,245,215,.55);
+  box-shadow:0 0 8px rgba(255,244,207,.2),0 0 22px rgba(255,239,196,.11),inset 0 0 8px rgba(255,244,207,.08);
+  pointer-events:none;transition:box-shadow 1.1s ease,border-color 1.1s ease;
+}
+.enter-portal .enter-gateway b{
+  position:absolute;z-index:2;inset:1px 1px 0;
+  display:block;border:1px solid rgba(255,248,225,.68);
+  border-bottom:0;border-radius:16px 16px 0 0;
+  background:linear-gradient(180deg,rgba(255,252,232,.42),rgba(255,244,211,.25) 55%,rgba(15,19,18,.2));
+  box-shadow:inset 0 0 12px rgba(255,244,210,.18),0 0 8px rgba(255,241,205,.12);
+  transform:none!important;transform-origin:left center;opacity:1;
+  transition:transform 1.45s cubic-bezier(.16,.7,.15,1),opacity 1.2s ease,background 1.2s ease,box-shadow 1.2s ease;
+}
+.enter-portal .enter-gateway i{
+  position:absolute;z-index:4;left:27px;top:25px;
+  width:3px;height:3px;border-radius:50%;transform:translate(-50%,-50%);
+  background:#fffef2;
+  box-shadow:0 0 5px 2px rgba(255,251,224,.95),0 0 15px 7px rgba(255,235,179,.68);
+  transition:box-shadow 1s ease;
+}
+.enter-portal .enter-label{
+  display:block;width:34px;max-width:34px;white-space:nowrap;
+  text-align:center;box-sizing:border-box;
+  font-family:"Jost",sans-serif;font-size:6px;font-weight:400;
+  line-height:1;letter-spacing:.2em;padding-left:.2em;
+  color:rgba(255,251,239,.84);
+  text-shadow:0 0 9px rgba(255,247,220,.2);
+  transition:color .8s ease,text-shadow .8s ease,letter-spacing .8s ease;
+}
+.enter-portal:hover,.enter-portal.is-near{opacity:1;transform:translateY(-1px)}
+.enter-portal:hover .enter-gateway:before,.enter-portal.is-near .enter-gateway:before{
+  opacity:1;transform:scale(1.42);filter:blur(16px);
+}
+.enter-portal:hover .enter-gateway:after,.enter-portal.is-near .enter-gateway:after{
+  border-color:rgba(255,255,247,.98);
+  box-shadow:0 0 13px rgba(255,249,222,.5),0 0 34px rgba(255,235,183,.32),inset 0 0 12px rgba(255,247,220,.2);
+}
+/* The leaf glides aside; the bright passage remains upright and visible behind it */
+.enter-portal:hover .enter-gateway b,.enter-portal.is-near .enter-gateway b{
+  transform:translateX(19px) scaleX(.28)!important;
+  opacity:.42;
+  background:linear-gradient(90deg,rgba(255,252,232,.76),rgba(255,239,193,.38),rgba(255,239,193,0));
+  box-shadow:0 0 18px rgba(255,239,196,.4),inset 0 0 12px rgba(255,245,210,.3);
+}
+.enter-portal:hover .enter-gateway i,.enter-portal.is-near .enter-gateway i{
+  box-shadow:0 0 7px 3px rgba(255,255,240,1),0 0 25px 12px rgba(255,231,164,.95);
+}
+.enter-portal:hover .enter-label,.enter-portal.is-near .enter-label{
+  color:#fffdf4;text-shadow:0 0 13px rgba(255,246,216,.52);
+}
+@media(max-width:760px){
+ .hero .enter.enter-portal{width:72px;height:84px;margin-top:21px}
+ .enter-portal .enter-gateway{width:32px;height:46px;flex-basis:46px}
+ .enter-portal .enter-label{width:32px;max-width:32px;font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .enter-portal .enter-gateway:before,.enter-portal .enter-gateway b{transition:none}
+}
+
 </style>
 </head>
 
