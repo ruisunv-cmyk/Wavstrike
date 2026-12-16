@@ -1343,6 +1343,76 @@ body,main{background:#090d11}
   .hero .hero-orbit{opacity:.58}
 }
 
+
+/* A wider field of attraction around the hero annotations */
+.hero .eyebrow.is-near,
+.hero .hero-coordinate.is-near,
+.hero .hero-side-note.is-near{
+  color:rgba(255,255,250,.96);
+  text-shadow:0 0 22px rgba(255,255,245,.2),0 0 52px rgba(231,240,235,.12);
+  opacity:1;
+}
+.hero .hero-orbit.is-near{
+  opacity:1;
+  filter:drop-shadow(0 0 10px rgba(255,255,245,.2)) drop-shadow(0 0 28px rgba(231,240,235,.12));
+}
+/* The invitation: a small, breathing aperture rather than a button */
+.hero .enter.enter-portal{
+  width:112px;height:104px;gap:10px;margin-top:29px;
+  opacity:.72;transform:none;overflow:visible;
+}
+.enter-portal .enter-gateway{
+  position:relative;display:block;width:39px;height:48px;
+  border:1px solid rgba(240,241,233,.34);border-radius:50%;
+  transform:perspective(70px) rotateY(-13deg) scaleX(.76);
+  box-shadow:0 0 18px rgba(235,240,232,.035),inset 0 0 15px rgba(235,240,232,.035);
+  transition:all .8s cubic-bezier(.2,.7,.2,1);
+  animation:gateway-breathe 4.8s ease-in-out infinite alternate;
+}
+.enter-portal .enter-gateway:before,
+.enter-portal .enter-gateway:after{
+  content:"";position:absolute;inset:-7px -10px;border:1px solid rgba(240,241,233,.13);
+  border-radius:50%;transform:rotate(-18deg) scaleX(1.12);
+  transition:all .8s cubic-bezier(.2,.7,.2,1);
+}
+.enter-portal .enter-gateway:after{
+  inset:7px -2px;border-color:rgba(240,241,233,.19);transform:rotate(12deg) scaleX(.82);
+}
+.enter-portal .enter-gateway i{
+  position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;
+  transform:translate(-50%,-50%);background:#fffdf4;
+  box-shadow:0 0 8px 3px rgba(255,252,235,.28),0 0 24px 8px rgba(225,238,230,.13);
+}
+.enter-portal .enter-gateway b{
+  position:absolute;inset:-17px -21px;border:1px solid rgba(240,241,233,.075);
+  border-radius:50%;transform:scale(.82);opacity:0;
+  animation:gateway-wave 3.6s ease-out infinite;
+}
+@keyframes gateway-breathe{
+  from{box-shadow:0 0 12px rgba(235,240,232,.025),inset 0 0 10px rgba(235,240,232,.025)}
+  to{box-shadow:0 0 24px rgba(235,240,232,.11),inset 0 0 18px rgba(235,240,232,.07)}
+}
+@keyframes gateway-wave{
+  0%{transform:scale(.72);opacity:0}
+  22%{opacity:.48}
+  100%{transform:scale(1.22);opacity:0}
+}
+.enter-portal .enter-label{
+  font-family:"Jost",sans-serif;font-size:6px;font-weight:200;
+  letter-spacing:.34em;padding-left:.34em;color:rgba(245,243,235,.52);
+  transition:all .65s ease;
+}
+.enter-portal:hover{opacity:1;transform:translateY(-3px)}
+.enter-portal:hover .enter-gateway{
+  border-color:rgba(255,255,250,.82);transform:perspective(70px) rotateY(-13deg) scaleX(.84) scale(1.08);
+  box-shadow:0 0 25px rgba(245,242,230,.15),inset 0 0 20px rgba(245,242,230,.11);
+}
+.enter-portal:hover .enter-gateway:before{inset:-11px -15px;border-color:rgba(255,253,244,.3)}
+.enter-portal:hover .enter-gateway:after{border-color:rgba(255,253,244,.42)}
+.enter-portal:hover .enter-label{color:rgba(255,255,249,.96);letter-spacing:.4em;text-shadow:0 0 14px rgba(255,255,245,.24)}
+@media(max-width:760px){.hero .enter.enter-portal{margin-top:25px}}
+@media(prefers-reduced-motion:reduce){.enter-portal .enter-gateway,.enter-portal .enter-gateway b{animation:none}}
+
 </style>
 </head>
 
@@ -1379,9 +1449,9 @@ body,main{background:#090d11}
       
       <div class="eyebrow">A COLLECTION BEYOND THE ORDINARY</div><h1>Elsewhere</h1>
       
-      <button class="enter enter-portal" id="enterButton" aria-label="Enter ELSEWHERE">
-        <span class="enter-orbit" aria-hidden="true"><i></i></span>
-        <span class="enter-label">ENTER</span>
+      <button class="enter enter-portal" id="enterButton" aria-label="Step inside ELSEWHERE">
+        <span class="enter-gateway" aria-hidden="true"><i></i><b></b></span>
+        <span class="enter-label">STEP INSIDE</span>
       </button>
     </div>
 
@@ -1851,6 +1921,21 @@ body,main{background:#090d11}
         el.addEventListener('pointerleave',()=>field.classList.remove('active'));
       });
     }
+    // Soft proximity glow: the annotations respond before the pointer reaches the letters.
+    if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      const responsiveMarks = [...document.querySelectorAll('.hero .eyebrow,.hero .hero-coordinate,.hero .hero-side-note,.hero .hero-orbit')];
+      window.addEventListener('pointermove', event => {
+        responsiveMarks.forEach(mark => {
+          const rect = mark.getBoundingClientRect();
+          const reach = mark.classList.contains('hero-orbit') ? 82 : 58;
+          const dx = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right);
+          const dy = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom);
+          mark.classList.toggle('is-near', Math.hypot(dx, dy) <= reach);
+        });
+      }, { passive: true });
+      window.addEventListener('pointerleave', () => responsiveMarks.forEach(mark => mark.classList.remove('is-near')));
+    }
+
     // A quiet pulse of light at every click, anywhere on the page.
     document.addEventListener('pointerdown', event => {
       if (event.button !== 0) return;
