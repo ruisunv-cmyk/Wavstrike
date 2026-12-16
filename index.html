@@ -2962,8 +2962,32 @@ body,main{background:#090d11}
         previous={x:e.clientX,y:e.clientY}; pointer.x=e.clientX; pointer.y=e.clientY; pointer.active=true;
       },{passive:true});
       window.addEventListener('pointerleave',()=>{pointer.active=false});
-      window.addEventListener('resize',measure,{passive:true});
-      measure(); frame=requestAnimationFrame(animate);
+      // Establish the letter anchors only after web fonts and layout have settled.
+      // Re-measurement always stops the old loop first, preventing stale coordinates
+      // from being mixed with a newly laid-out wordmark.
+      function rebuildLayout() {
+        if(frame) cancelAnimationFrame(frame);
+        frame=0;
+        measure();
+        lastTime=0;
+        frame=requestAnimationFrame(animate);
+      }
+      let layoutFrame=0;
+      function scheduleLayout() {
+        if(layoutFrame) cancelAnimationFrame(layoutFrame);
+        layoutFrame=requestAnimationFrame(()=>{
+          layoutFrame=requestAnimationFrame(()=>{
+            layoutFrame=0;
+            rebuildLayout();
+          });
+        });
+      }
+      window.addEventListener('resize',scheduleLayout,{passive:true});
+      if(document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(scheduleLayout);
+        document.fonts.addEventListener?.('loadingdone',scheduleLayout);
+      }
+      scheduleLayout();
       document.addEventListener('visibilitychange',()=>{
         if(document.hidden){cancelAnimationFrame(frame);frame=0}
         else if(!frame){lastTime=0;frame=requestAnimationFrame(animate)}
