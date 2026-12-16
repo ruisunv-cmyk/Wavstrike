@@ -1272,6 +1272,18 @@ body,main{background:#090d11}
       .brand-symbol { width: 20px; height: 13px; flex-basis: 20px; }
     }
 
+
+/* Quiet opening: let the landscape carry the first impression */
+.hero-content{gap:0}
+.hero h1{font-size:clamp(104px,15vw,230px);letter-spacing:-.075em;line-height:.82;font-weight:200}
+.enter{margin-top:42px;gap:0;min-width:74px;justify-content:center;opacity:.72}
+.enter:hover{opacity:1}
+.hero-foot-minimal{justify-content:center;bottom:34px}
+.hero-foot-minimal .scroll-mark{display:flex;align-items:center;justify-content:center;width:34px;height:34px}
+.hero-foot-minimal .scroll-mark:before{content:"";display:block;width:1px;height:24px;background:linear-gradient(to bottom,rgba(244,241,232,.75),rgba(244,241,232,0));animation:scroll-whisper 2.2s ease-in-out infinite}
+.hero-foot-minimal .scroll-mark i{display:none}
+@keyframes scroll-whisper{0%,100%{transform:scaleY(.72);opacity:.45}50%{transform:scaleY(1);opacity:.9}}
+@media(max-width:760px){.hero h1{font-size:clamp(76px,18vw,138px)}.enter{margin-top:34px}}
 </style>
 </head>
 
@@ -1302,26 +1314,19 @@ body,main{background:#090d11}
       <source src="aether-cloak.mp4" type="video/mp4">
     </video>
 
-    <div class="hero-shade"></div><div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i></div><div class="hero-coordinate">46° 12′ N / 06° 08′ E<br>THE KNOWN WORLD / 001</div><div class="hero-side-note">A FIELD GUIDE TO CURIOSITY</div>
+    <div class="hero-shade"></div><div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
 
     <div class="hero-content">
-      <div class="eyebrow">A collection beyond the ordinary</div>
+      
       <h1>Elsewhere</h1>
-      <p class="hero-sub">
-        Worlds to wander. Ideas to follow.<br>
-        Things that make you look twice.
-      </p>
+      
       <button class="enter" id="enterButton">
         <span>ENTER</span>
-        <span>↗</span>
+        
       </button>
     </div>
 
-    <div class="hero-foot">
-      <span>AN OPEN-ENDED COLLECTION</span>
-      <span class="scroll-mark">SCROLL TO EXPLORE</span>
-      <span>EST. MMXXVI</span>
-    </div>
+    <div class="hero-foot hero-foot-minimal"><span class="scroll-mark" aria-label="Scroll to explore"><i></i></span></div>
   </section>
 
   <main id="mainContent">
