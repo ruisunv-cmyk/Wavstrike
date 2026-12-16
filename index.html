@@ -437,7 +437,12 @@
       text-align: right;
     }
 
-    /* COLLECTION PAGES */
+    /* Collection view: remove the video landing screen while a portal is open */
+    body.collection-open .hero {
+      display: none;
+    }
+
+        /* COLLECTION PAGES */
 
     .page {
       display: none;
@@ -1367,6 +1372,7 @@ body,main{background:#090d11}
     updateScrollUI();
 
     function showHome(scroll = true) {
+      document.body.classList.remove('collection-open');
       pages.forEach(page => page.classList.remove('active'));
       homeContent.style.display = '';
 
@@ -1386,6 +1392,7 @@ body,main{background:#090d11}
       const page = document.querySelector(`[data-page="${name}"]`);
       if (!page) return;
 
+      document.body.classList.add('collection-open');
       homeContent.style.display = 'none';
 
       pages.forEach(item => {
