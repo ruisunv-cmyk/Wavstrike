@@ -2264,6 +2264,24 @@ body,main{background:#090d11}
  .enter-portal .enter-path:before,.enter-portal .enter-path:after{height:52px!important}
 }
 
+
+/* Subtle refinement: soften only the doorway contours, preserve the door's presence */
+.enter-portal .enter-gateway:after{
+  border-color:rgba(246,250,253,.56)!important;
+  border-bottom-color:rgba(246,250,253,.30)!important;
+  box-shadow:0 0 8px rgba(237,246,252,.085)!important;
+}
+.enter-portal .enter-gateway b{
+  border-color:rgba(244,249,252,.38)!important;
+}
+.enter-portal .enter-gateway:hover:after{
+  border-color:rgba(250,253,255,.76)!important;
+  border-bottom-color:rgba(250,253,255,.48)!important;
+}
+.enter-portal .enter-gateway:hover b{
+  border-color:rgba(250,253,255,.52)!important;
+}
+
 </style>
 </head>
 
