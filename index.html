@@ -1817,6 +1817,43 @@ body,main{background:#090d11}
  .enter-portal .enter-path i{transition:none}
 }
 
+
+/* Replace the scattered stones with a single fine, cool-white luminous path */
+.enter-portal .enter-path{
+  width:78px;height:96px;margin-top:1px;
+  transform:perspective(150px) rotateX(43deg) scaleY(.94);
+  transform-origin:top center;
+}
+.enter-portal .enter-path i{display:none!important}
+.enter-portal .enter-path:before{
+  content:"";position:absolute;z-index:0;
+  left:50%;top:0;bottom:0;width:44px;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 12%,rgba(248,251,255,.2),rgba(235,243,251,.1) 34%,rgba(222,235,247,.045) 58%,transparent 76%);
+  filter:blur(9px);opacity:0;
+  transition:opacity 1.4s ease,filter 1.4s ease;
+}
+.enter-portal .enter-path:after{
+  content:"";position:absolute;z-index:1;
+  left:50%;top:1px;bottom:3px;width:2px;
+  transform:translateX(-50%);
+  clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(244,249,255,.3) 52%,rgba(230,241,251,.08));
+  filter:blur(1.2px);
+  opacity:0;
+  box-shadow:0 0 9px rgba(241,248,255,.28),0 0 22px rgba(224,238,252,.12);
+  transition:opacity 1.5s ease,filter 1.5s ease,width 1.5s ease;
+}
+.enter-portal:hover .enter-path:before,.enter-portal.is-near .enter-path:before{
+  opacity:.88;filter:blur(12px);
+}
+.enter-portal:hover .enter-path:after,.enter-portal.is-near .enter-path:after{
+  opacity:.9;filter:blur(1.6px);width:3px;
+}
+@media(max-width:760px){
+ .enter-portal .enter-path{width:72px;height:88px}
+}
+
 </style>
 </head>
 
