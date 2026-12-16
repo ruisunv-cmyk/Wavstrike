@@ -1890,6 +1890,108 @@ body,main{background:#090d11}
 @media(max-width:760px){.hero-content{top:-8px}.hero .eyebrow{font-size:6px;letter-spacing:.3em}.hero h1{font-size:clamp(70px,16vw,112px)}.hero-coordinate{color:rgba(248,249,246,.76);font-size:6px}.hero .enter.enter-portal{width:80px;height:130px;margin-top:18px}.enter-portal .enter-path{height:78px;width:56px}}
 @media(prefers-reduced-motion:reduce){.enter-portal .enter-gateway b,.enter-portal .enter-gateway:before,.enter-portal .enter-path:before,.enter-portal .enter-path:after{transition:none}}
 
+
+/* REAL INWARD-OPENING PORTAL — fixed arch, hinged leaf, interior light and floor spill */
+.hero .enter.enter-portal{height:148px;overflow:visible}
+.enter-portal .enter-gateway{
+  perspective:190px!important;
+  transform:none!important;
+  transform-style:preserve-3d;
+  overflow:visible;
+}
+/* The opening itself becomes a bright room beyond the leaf */
+.enter-portal .enter-gateway:before{
+  z-index:1!important;
+  left:-19px!important;right:-19px!important;top:3px!important;bottom:-13px!important;
+  border-radius:48% 48% 2px 2px!important;
+  background:
+    radial-gradient(ellipse at 50% 43%,rgba(255,255,255,.96) 0%,rgba(248,252,255,.72) 18%,rgba(225,239,250,.38) 42%,rgba(194,219,239,.13) 66%,transparent 82%)!important;
+  filter:blur(8px)!important;opacity:.2!important;
+  transform:scale(.84)!important;
+  transition:opacity 1.15s ease,transform 1.5s cubic-bezier(.18,.72,.16,1),filter 1.15s ease!important;
+}
+/* Static architectural arch; never rotates */
+.enter-portal .enter-gateway:after{
+  z-index:5!important;
+  border:1px solid rgba(248,251,255,.82)!important;
+  border-bottom-color:rgba(232,243,251,.5)!important;
+  border-radius:18px 18px 1px 1px!important;
+  box-shadow:0 0 7px rgba(239,247,253,.2),0 0 20px rgba(221,238,250,.1),inset 0 0 8px rgba(241,248,253,.12)!important;
+  transition:box-shadow 1.2s ease,border-color 1.2s ease!important;
+}
+/* Door slab: solid enough to read as a real leaf, with a bevel and a shaded hinge edge */
+.enter-portal .enter-gateway b{
+  z-index:3!important;inset:1px 1px 0!important;
+  display:block!important;
+  border:1px solid rgba(248,251,255,.7)!important;
+  border-bottom:0!important;
+  border-radius:16px 16px 0 0!important;
+  background:
+    linear-gradient(90deg,rgba(10,23,32,.38) 0%,rgba(191,211,225,.18) 8%,rgba(241,248,252,.3) 48%,rgba(114,145,166,.28) 100%),
+    linear-gradient(180deg,rgba(246,251,255,.5),rgba(177,201,218,.24) 56%,rgba(15,30,42,.42))!important;
+  box-shadow:inset 2px 0 5px rgba(255,255,255,.22),inset -5px 0 10px rgba(4,15,24,.3),0 3px 9px rgba(2,10,16,.25)!important;
+  transform:rotateY(0deg)!important;
+  transform-origin:left center!important;
+  transform-style:preserve-3d!important;
+  backface-visibility:visible!important;
+  opacity:1!important;
+  transition:transform 1.65s cubic-bezier(.2,.72,.12,1),box-shadow 1.5s ease,filter 1.5s ease!important;
+}
+/* Small luminous handle on the free edge */
+.enter-portal .enter-gateway i{
+  z-index:6!important;left:27px!important;top:25px!important;
+  width:3px!important;height:3px!important;
+  background:#fff!important;
+  box-shadow:0 0 4px 2px rgba(255,255,255,.95),0 0 10px 4px rgba(224,240,251,.55)!important;
+  transition:transform 1.55s ease,box-shadow 1.2s ease!important;
+}
+/* Inward swing: the hinge stays on the left, the free edge recedes into the bright interior */
+.enter-portal:hover .enter-gateway b,
+.enter-portal.is-near .enter-gateway b{
+  transform:rotateY(-72deg)!important;
+  opacity:1!important;
+  filter:brightness(1.12);
+  box-shadow:inset 2px 0 6px rgba(255,255,255,.26),inset -5px 0 12px rgba(4,15,24,.42),8px 3px 18px rgba(1,9,16,.42)!important;
+}
+.enter-portal:hover .enter-gateway:before,
+.enter-portal.is-near .enter-gateway:before{
+  opacity:1!important;transform:scale(1.28)!important;filter:blur(12px)!important;
+}
+.enter-portal:hover .enter-gateway:after,
+.enter-portal.is-near .enter-gateway:after{
+  border-color:rgba(255,255,255,.99)!important;
+  box-shadow:0 0 13px rgba(248,252,255,.55),0 0 42px rgba(218,237,251,.34),inset 0 0 14px rgba(245,251,255,.2)!important;
+}
+.enter-portal:hover .enter-gateway i,
+.enter-portal.is-near .enter-gateway i{
+  transform:translate(-50%,-50%) translateZ(1px)!important;
+  box-shadow:0 0 6px 3px #fff,0 0 19px 9px rgba(225,241,252,.95)!important;
+}
+/* Light spills out of the threshold and travels down the ground plane */
+.enter-portal .enter-path{height:94px!important;width:76px!important;transform:perspective(170px) rotateX(38deg) scaleY(.96)!important;transform-origin:top center!important}
+.enter-portal .enter-path:before{
+  inset:-1px -22px!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.32),rgba(237,246,253,.17) 36%,rgba(220,237,250,.075) 65%,transparent 82%)!important;
+  filter:blur(12px)!important;opacity:0!important;
+  transition:opacity 1.6s ease,filter 1.6s ease!important;
+}
+.enter-portal .enter-path:after{
+  top:0!important;bottom:0!important;width:2px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(242,249,255,.46) 42%,rgba(224,240,252,.12))!important;
+  filter:blur(1.2px)!important;opacity:0!important;
+  box-shadow:0 0 12px rgba(244,250,255,.35),0 0 34px rgba(220,238,252,.2)!important;
+  transition:opacity 1.6s ease,filter 1.6s ease,width 1.6s ease!important;
+}
+.enter-portal:hover .enter-path:before,.enter-portal.is-near .enter-path:before{opacity:1!important;filter:blur(15px)!important}
+.enter-portal:hover .enter-path:after,.enter-portal.is-near .enter-path:after{opacity:.96!important;width:4px!important;filter:blur(1.8px)!important}
+@media(max-width:760px){
+ .hero .enter.enter-portal{height:132px}
+ .enter-portal .enter-path{height:82px!important;width:68px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .enter-portal .enter-gateway b,.enter-portal .enter-gateway:before,.enter-portal .enter-path:before,.enter-portal .enter-path:after{transition:none!important}
+}
+
 </style>
 </head>
 
