@@ -2855,6 +2855,15 @@ body,main{background:#090d11}
       }
 
       function measure() {
+        // Resize/re-measure must start from the true, untransformed word layout.
+        // Otherwise the previous scattered transforms become the new baseline,
+        // causing the letters to stack or overlap after the viewport changes.
+        wordmark.classList.remove('is-gathered');
+        letters.forEach(el=>{
+          el.style.transform='none';
+          el.style.opacity='1';
+          el.style.textShadow='';
+        });
         const bounds=field();
         items=letters.map((el,index)=>{
           const rect=el.getBoundingClientRect(), bx=rect.left+rect.width/2, by=rect.top+rect.height/2;
