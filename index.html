@@ -2648,6 +2648,102 @@ body,main{background:#090d11}
  .enter-portal .enter-gateway b,.enter-portal .enter-gateway b:before,.enter-portal .enter-gateway b:after{animation:none!important}
 }
 
+
+/* REBUILT PORTAL: a clearly shaped door leaf; crisp luminous world behind it */
+@keyframes portalWorldLight{
+  0%,100%{opacity:.82;background-position:50% 0%,50% 100%,0% 50%}
+  50%{opacity:1;background-position:50% 0%,50% 100%,100% 50%}
+}
+@keyframes portalDoorSheen{
+  0%,100%{background-position:0% 0%,50% 0%}
+  50%{background-position:100% 0%,50% 0%}
+}
+.enter-portal .enter-gateway{
+  width:36px!important;height:50px!important;
+  position:relative!important;isolation:isolate!important;
+  transform:none!important;filter:drop-shadow(0 0 5px rgba(225,241,249,.16))!important;
+}
+/* The portal aperture is a distinct opening, not a blurred cloud */
+.enter-portal .enter-gateway:before{
+  content:""!important;display:block!important;position:absolute!important;
+  z-index:1!important;inset:1px 1px 0!important;
+  border:0!important;border-radius:17px 17px 1px 1px!important;
+  background:
+    radial-gradient(ellipse at 50% 28%,rgba(255,255,255,.98) 0%,rgba(240,249,255,.88) 20%,rgba(211,235,248,.64) 48%,rgba(167,211,235,.22) 76%,rgba(132,190,220,.06) 100%),
+    linear-gradient(180deg,rgba(245,252,255,.25),rgba(219,240,251,.12) 48%,rgba(194,224,241,.04))!important;
+  box-shadow:inset 0 0 0 1px rgba(248,253,255,.28),inset 0 0 12px rgba(255,255,255,.26)!important;
+  opacity:.13!important;filter:none!important;transform:none!important;
+  transition:opacity .45s ease!important;
+}
+/* The closed door: solid, readable arched leaf with pearlescent surface */
+.enter-portal .enter-gateway b{
+  display:block!important;position:absolute!important;z-index:3!important;
+  inset:0!important;overflow:hidden!important;
+  border:0!important;border-radius:17px 17px 1px 1px!important;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.82) 0%,rgba(247,252,255,.32) 4%,rgba(231,244,251,.15) 16%,rgba(224,240,249,.16) 82%,rgba(247,252,255,.34) 96%,rgba(255,255,255,.76) 100%),
+    linear-gradient(180deg,rgba(249,254,255,.62) 0%,rgba(236,247,252,.42) 48%,rgba(208,231,244,.28) 100%)!important;
+  box-shadow:inset 0 0 0 1px rgba(250,254,255,.18),inset 0 0 10px rgba(255,255,255,.24),0 0 8px rgba(225,242,251,.14)!important;
+  opacity:1!important;transform-origin:left center!important;
+  animation:portalDoorSheen 8s ease-in-out infinite!important;
+  transition:transform .85s cubic-bezier(.2,.72,.16,1),opacity .65s ease!important;
+}
+/* Controlled nacre highlights, kept sharp enough to read as a door surface */
+.enter-portal .enter-gateway b:before{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;
+  border:0!important;border-radius:inherit!important;
+  background:
+    radial-gradient(ellipse at 25% 20%,rgba(255,255,255,.55),transparent 43%),
+    radial-gradient(ellipse at 78% 70%,rgba(190,225,242,.36),transparent 46%),
+    linear-gradient(110deg,transparent 28%,rgba(255,255,255,.3) 48%,transparent 66%)!important;
+  background-size:150% 150%,160% 160%,220% 100%!important;
+  animation:portalDoorSheen 7s ease-in-out infinite reverse!important;
+}
+.enter-portal .enter-gateway b:after{
+  content:""!important;display:block!important;position:absolute!important;
+  top:0;bottom:0;left:-45%;width:30%!important;
+  border:0!important;border-radius:50%!important;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),transparent)!important;
+  filter:blur(1.5px)!important;animation:nacreGlint 7s ease-in-out infinite!important;
+}
+/* The door swings inward on hover; the aperture reveals a crisp, bright inner world */
+.enter-portal .enter-gateway:hover:before{
+  opacity:1!important;filter:none!important;
+  background:
+    radial-gradient(ellipse at 50% 22%,#fff 0%,rgba(248,253,255,.98) 12%,rgba(225,243,253,.9) 34%,rgba(184,222,243,.62) 66%,rgba(125,185,218,.24) 100%),
+    linear-gradient(180deg,rgba(255,255,255,.65),rgba(215,239,252,.18) 58%,rgba(157,205,232,.12))!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 0 16px rgba(255,255,255,.38),0 0 14px rgba(223,243,255,.28)!important;
+  animation:portalWorldLight 5s ease-in-out infinite!important;
+}
+.enter-portal .enter-gateway:hover b{
+  transform:perspective(240px) rotateY(-76deg)!important;
+  opacity:.9!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 0 9px rgba(225,243,253,.18)!important;
+}
+.enter-portal .enter-gateway:hover{
+  filter:drop-shadow(0 0 11px rgba(226,244,255,.3))!important;
+}
+.enter-portal .enter-gateway i{
+  left:68%!important;top:53%!important;width:2px!important;height:2px!important;
+  background:#fff!important;box-shadow:0 0 4px 2px rgba(255,255,255,.68),0 0 9px 3px rgba(222,241,252,.38)!important;
+}
+.enter-portal .enter-gateway:hover i{opacity:0!important}
+.enter-portal .portal-beam{
+  top:50px!important;height:58px!important;width:1.5px!important;
+  background:linear-gradient(180deg,#fff,rgba(245,251,255,.95) 62%,rgba(220,240,252,.2))!important;
+  box-shadow:0 0 2px #fff,0 0 6px 1px rgba(229,245,255,.68)!important;
+}
+.enter-portal .enter-gateway:hover + .portal-beam{
+  animation:portalBeamShootFinal .58s cubic-bezier(.12,.72,.22,1) .06s 1 both!important;
+}
+@media(max-width:760px){
+ .enter-portal .enter-gateway{width:34px!important;height:47px!important}
+ .enter-portal .portal-beam{top:47px!important;height:50px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .enter-portal .enter-gateway b,.enter-portal .enter-gateway b:before,.enter-portal .enter-gateway b:after{animation:none!important}
+}
+
 </style>
 </head>
 
