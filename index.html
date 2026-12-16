@@ -2851,17 +2851,20 @@ body,main{background:#090d11}
           const side=Math.random();
           const sx=side<.48?random(20,w-20):(Math.random()<.5?random(12,w*.2):random(w*.8,w-12));
           const sy=random(42,h-42), a=random(-155,155);
-          return {el,index,bx,by,x:sx-bx,y:sy-by,vx:random(-.65,.65),vy:random(-.55,.55),angle:a,va:random(-.16,.16),
-            scatterA:a,phase:random(0,Math.PI*2),rate:random(.00028,.00072),radius:Math.max(13,rect.width*.34),glow:0};
+          return {el,index,bx,by,x:sx-bx,y:sy-by,vx:random(-.22,.22),vy:random(-.19,.19),angle:a,va:random(-.07,.07),
+            scatterA:a,phase:random(0,Math.PI*2),rate:random(.00016,.00038),radius:Math.max(13,rect.width*.34),glow:0};
         });
         items.forEach(o=>o.el.style.transform='translate3d('+o.x+'px,'+o.y+'px,0) rotate('+o.angle+'deg)');
       }
 
       function attraction() {
-        const title=wordmark.getBoundingClientRect(), tx=title.left+title.width/2, ty=title.top+title.height/2;
-        const door=gateway?gateway.getBoundingClientRect():title, dx=door.left+door.width/2, dy=door.top+door.height/2;
-        const d=Math.min(Math.hypot(pointer.x-tx,pointer.y-ty),Math.hypot(pointer.x-dx,pointer.y-dy));
-        return pointer.active?1-smooth((d-95)/460):0;
+        const title=wordmark.getBoundingClientRect();
+        const door=gateway?gateway.getBoundingClientRect():title;
+        // One clear circular field, centred between the wordmark and the portal.
+        const cx=(title.left+title.width/2+door.left+door.width/2)/2;
+        const cy=(title.top+title.height/2+door.top+door.height/2)/2;
+        const inside=pointer.active && Math.hypot(pointer.x-cx,pointer.y-cy)<=270;
+        return inside?1:0;
       }
 
       function collide() {
@@ -2889,17 +2892,17 @@ body,main{background:#090d11}
         items.forEach(o=>{
           if(gather>.015) {
             // Strong, monotonic convergence: no spring overshoot or rubber-band bounce.
-            const pull=1-Math.exp(-(0.095+gather*.19)*dt);
+            const pull=1-Math.exp(-(0.065+gather*.13)*dt);
             o.x+=(0-o.x)*pull; o.y+=(0-o.y)*pull; o.angle+=(0-o.angle)*pull;
             o.vx*=Math.pow(.48,dt); o.vy*=Math.pow(.48,dt); o.va*=Math.pow(.5,dt);
           } else {
             // Continuous low-gravity drift with changing orbital currents.
             const t=time*o.rate+o.phase;
-            o.vx+=(Math.sin(t*1.17)+Math.cos(t*.63)*.62)*.035*dt;
-            o.vy+=(Math.cos(t*.91)+Math.sin(t*.57)*.7)*.031*dt;
-            o.va+=Math.sin(t*.72)*.0025*dt;
-            o.vx*=Math.pow(.997,dt); o.vy*=Math.pow(.997,dt); o.va*=Math.pow(.994,dt);
-            o.x+=o.vx*dt*2.1; o.y+=o.vy*dt*2.1; o.angle+=o.va*dt;
+            o.vx+=(Math.sin(t*1.17)+Math.cos(t*.63)*.62)*.012*dt;
+            o.vy+=(Math.cos(t*.91)+Math.sin(t*.57)*.7)*.011*dt;
+            o.va+=Math.sin(t*.72)*.0011*dt;
+            o.vx*=Math.pow(.998,dt); o.vy*=Math.pow(.998,dt); o.va*=Math.pow(.996,dt);
+            o.x+=o.vx*dt*1.25; o.y+=o.vy*dt*1.25; o.angle+=o.va*dt;
             const sx=o.bx+o.x, sy=o.by+o.y, pad=o.radius+5;
             if(sx<pad){o.x=pad-o.bx;o.vx=Math.abs(o.vx)*.82;o.glow=Math.max(o.glow,.65)}
             if(sx>innerWidth-pad){o.x=innerWidth-pad-o.bx;o.vx=-Math.abs(o.vx)*.82;o.glow=Math.max(o.glow,.65)}
