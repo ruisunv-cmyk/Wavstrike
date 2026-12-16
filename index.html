@@ -1486,7 +1486,67 @@ body,main{background:#090d11}
   .enter-portal .enter-gateway b,.enter-portal .enter-gateway:before{transition:none}
 }
 
-  </style>
+  
+/* Refined door geometry: one clear arch, one visible handle, one readable word */
+.hero .enter.enter-portal{
+  width:100px;height:104px;gap:11px;margin-top:28px;
+  display:flex;align-items:center;justify-content:flex-start;
+  opacity:.86;
+}
+.enter-portal .enter-gateway{
+  width:42px;height:54px;flex:0 0 42px;
+  perspective:none;isolation:isolate;
+}
+.enter-portal .enter-gateway:before{
+  z-index:0;left:-19px;right:-19px;top:9px;bottom:-18px;
+  opacity:.3;filter:blur(12px);
+  background:radial-gradient(ellipse at 50% 58%,rgba(255,244,210,.3),rgba(224,231,219,.1) 42%,transparent 74%);
+}
+.enter-portal .enter-gateway:after{
+  z-index:2;inset:0;border:1px solid rgba(238,237,225,.62);
+  border-radius:22px 22px 1px 1px;
+  box-shadow:0 0 10px rgba(236,237,222,.08),inset 0 0 10px rgba(236,237,222,.035);
+}
+.enter-portal .enter-gateway b{
+  z-index:1;inset:1px 1px 0;
+  border:1px solid rgba(239,238,226,.42);
+  border-bottom:0;border-radius:20px 20px 0 0;
+  background:linear-gradient(180deg,rgba(233,232,214,.07),rgba(9,13,15,.13) 80%);
+  transform:none;transform-origin:left center;
+  box-shadow:inset 0 0 10px rgba(230,235,220,.04);
+}
+.enter-portal .enter-gateway i{
+  z-index:3;left:31px;top:29px;width:3px;height:3px;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 4px 2px rgba(255,249,218,.62),0 0 12px 5px rgba(245,237,202,.34);
+}
+.enter-portal .enter-label{
+  display:block;white-space:nowrap;
+  font-family:"Jost",sans-serif;font-size:8px;font-weight:300;
+  line-height:1;letter-spacing:.24em;padding:0 0 0 .24em;
+  color:rgba(245,243,235,.62);
+}
+.enter-portal:hover .enter-gateway b,.enter-portal.is-near .enter-gateway b{
+  transform:perspective(180px) rotateY(-38deg);
+  border-color:rgba(255,252,235,.62);
+  background:linear-gradient(90deg,rgba(255,244,210,.23),rgba(9,13,15,.08));
+}
+.enter-portal:hover .enter-gateway:before,.enter-portal.is-near .enter-gateway:before{
+  opacity:1;transform:scale(1.14);
+}
+.enter-portal:hover .enter-gateway:after,.enter-portal.is-near .enter-gateway:after{
+  border-color:rgba(255,253,240,.9);
+  box-shadow:0 0 16px rgba(246,243,222,.22),0 0 34px rgba(232,238,218,.14),inset 0 0 14px rgba(246,243,222,.08);
+}
+.enter-portal:hover .enter-label,.enter-portal.is-near .enter-label{
+  letter-spacing:.27em;color:rgba(255,255,249,.94);
+}
+@media(max-width:760px){
+ .hero .enter.enter-portal{width:100px;height:100px}
+ .enter-portal .enter-label{font-size:8px}
+}
+
+</style>
 </head>
 
 <body>
@@ -1524,7 +1584,7 @@ body,main{background:#090d11}
       
       <button class="enter enter-portal" id="enterButton" aria-label="Step inside ELSEWHERE">
         <span class="enter-gateway" aria-hidden="true"><i></i><b></b></span>
-        <span class="enter-label">STEP INSIDE</span>
+        <span class="enter-label">ENTER</span>
       </button>
     </div>
 
