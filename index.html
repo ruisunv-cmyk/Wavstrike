@@ -2465,6 +2465,74 @@ body,main{background:#090d11}
  .enter-portal .enter-gateway b,.enter-portal .enter-gateway b:before,.enter-portal .enter-gateway b:after{animation:none!important}
 }
 
+
+/* Defined doorway, not a fog: a translucent pearl door leaf with moving nacre */
+@keyframes nacreSurface{
+  0%{background-position:0% 0%,15% 30%,50% 0%;opacity:.72}
+  50%{background-position:100% 0%,82% 68%,50% 0%;opacity:1}
+  100%{background-position:0% 0%,15% 30%,50% 0%;opacity:.72}
+}
+@keyframes nacreGlint{
+  0%,18%{transform:translateX(-135%) skewX(-18deg);opacity:0}
+  34%{opacity:.55}
+  68%{transform:translateX(135%) skewX(-18deg);opacity:.2}
+  82%,100%{transform:translateX(135%) skewX(-18deg);opacity:0}
+}
+.enter-portal .enter-gateway{
+  width:32px!important;height:46px!important;
+  filter:drop-shadow(0 1px 8px rgba(226,241,248,.16))!important;
+}
+.enter-portal .enter-gateway:before{
+  inset:0 -9px -5px!important;
+  border-radius:50% 50% 3px 3px!important;
+  background:radial-gradient(ellipse at 50% 58%,rgba(230,244,249,.17),rgba(215,235,244,.07) 48%,transparent 76%)!important;
+  filter:blur(8px)!important;opacity:.55!important;
+}
+.enter-portal .enter-gateway:after{
+  content:none!important;display:none!important;
+}
+.enter-portal .enter-gateway b{
+  display:block!important;position:absolute!important;z-index:3!important;
+  inset:0!important;overflow:hidden!important;
+  border:0!important;border-radius:16px 16px 1.5px 1.5px!important;
+  background:
+    linear-gradient(90deg,rgba(250,254,255,.52) 0%,rgba(245,251,254,.12) 5%,transparent 19%,transparent 78%,rgba(244,251,254,.13) 94%,rgba(250,254,255,.38) 100%),
+    linear-gradient(180deg,rgba(247,253,255,.32) 0%,rgba(228,241,248,.16) 45%,rgba(206,226,239,.09) 100%)!important;
+  box-shadow:inset 0 0 13px rgba(246,252,255,.14),0 0 10px rgba(225,240,248,.09)!important;
+  animation:nacreSurface 8s ease-in-out infinite!important;
+  opacity:.88!important;transform-origin:left center!important;
+}
+.enter-portal .enter-gateway b:before{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:0!important;border:0!important;border-radius:inherit!important;
+  background:
+    radial-gradient(ellipse at 28% 22%,rgba(255,255,255,.36),transparent 46%),
+    radial-gradient(ellipse at 76% 62%,rgba(195,226,239,.24),transparent 48%),
+    linear-gradient(180deg,rgba(255,255,255,.16),transparent 40%,rgba(255,255,255,.08))!important;
+  background-size:160% 160%,170% 170%,100% 100%!important;
+  animation:nacreSurface 7s ease-in-out infinite reverse!important;
+}
+.enter-portal .enter-gateway b:after{
+  content:""!important;display:block!important;position:absolute!important;
+  top:-12%;bottom:-12%;left:0;width:34%!important;
+  border:0!important;border-radius:50%!important;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.26),rgba(246,253,255,.08),transparent)!important;
+  filter:blur(4px)!important;animation:nacreGlint 7.5s ease-in-out infinite!important;
+}
+.enter-portal .enter-gateway i{
+  z-index:5!important;left:24px!important;top:24px!important;
+  width:2px!important;height:2px!important;border-radius:50%!important;
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 0 4px 2px rgba(248,253,255,.48),0 0 10px 4px rgba(225,242,250,.26)!important;
+}
+.enter-portal .enter-gateway:hover b{
+  opacity:1!important;animation-duration:4s!important;
+}
+.enter-portal .enter-gateway:hover b:after{animation-duration:3.2s!important}
+@media(prefers-reduced-motion:reduce){
+ .enter-portal .enter-gateway b,.enter-portal .enter-gateway b:before,.enter-portal .enter-gateway b:after{animation:none!important}
+}
+
 </style>
 </head>
 
