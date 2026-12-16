@@ -2291,6 +2291,32 @@ body,main{background:#090d11}
  .enter-portal .enter-path i:first-child{height:54px!important}
 }
 
+
+/* Dedicated beam element: one straight vertical streak below the doorway */
+.hero .enter.enter-portal{position:relative!important;overflow:visible!important}
+.enter-portal .portal-beam{
+  display:block!important;position:absolute!important;z-index:8!important;
+  top:42px!important;left:50%!important;
+  width:1.5px!important;height:44px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:2px!important;
+  background:linear-gradient(to bottom,rgba(255,255,255,1) 0%,rgba(245,251,255,.96) 65%,rgba(226,241,251,.55) 100%)!important;
+  box-shadow:0 0 2px rgba(255,255,255,.95),0 0 6px 1px rgba(232,246,255,.58)!important;
+  opacity:0!important;transform:translateX(-50%) scaleY(0)!important;
+  transform-origin:top center!important;pointer-events:none!important;
+}
+.enter-portal .enter-gateway:hover + .portal-beam{
+  animation:portalBeamShoot .48s cubic-bezier(.12,.72,.22,1) .04s 1 forwards!important;
+}
+@keyframes portalBeamShoot{
+  0%{opacity:0;transform:translateX(-50%) scaleY(0)}
+  12%{opacity:1}
+  72%{opacity:1;transform:translateX(-50%) scaleY(1)}
+  100%{opacity:0;transform:translateX(-50%) scaleY(1)}
+}
+@media(max-width:760px){
+ .enter-portal .portal-beam{top:40px!important;height:40px!important}
+}
+
 </style>
 </head>
 
@@ -2329,6 +2355,7 @@ body,main{background:#090d11}
       
       <button class="enter enter-portal" id="enterButton" aria-label="Step inside ELSEWHERE">
         <span class="enter-gateway" aria-hidden="true"><i></i><b></b></span>
+        <span class="portal-beam" aria-hidden="true"></span>
         <span class="enter-path" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       </button>
     </div>
