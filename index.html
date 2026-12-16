@@ -1104,25 +1104,28 @@ body,main{background:#090d11}
 .pointer-field{position:fixed;z-index:4;pointer-events:none;left:var(--px,-200px);top:var(--py,-200px);width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(169,197,196,.075),transparent 68%);opacity:0;transition:opacity .5s}
 .pointer-field.active{opacity:1}
 
-/* ELSEWHERE — a small, translucent Earth */
+/* ELSEWHERE — a pale, atmospheric Jupiter with a feathered comet wake */
 @media (hover:hover) and (pointer:fine) {
   body.has-elsewhere-cursor, body.has-elsewhere-cursor * { cursor:none !important; }
-  .elsewhere-trail { position:fixed; inset:0; width:100%; height:100%; z-index:9998; pointer-events:none; opacity:.9; }
-  .elsewhere-cursor { position:fixed; left:0; top:0; z-index:9999; width:28px; height:28px; pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0); transition:opacity .35s ease, transform .35s ease; will-change:left,top,transform; }
+  .elsewhere-trail { position:fixed; inset:0; width:100%; height:100%; z-index:9998; pointer-events:none; opacity:.78; }
+  .elsewhere-cursor { position:fixed; left:0; top:0; z-index:9999; width:26px; height:26px; pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0); transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1); will-change:left,top,transform; }
   .elsewhere-cursor.is-visible{opacity:1}
   .elsewhere-cursor .cursor-earth {
-    position:absolute; inset:3px; border-radius:50%; overflow:hidden; opacity:.9;
-    background:radial-gradient(ellipse at 29% 23%,rgba(245,250,244,.72) 0%,rgba(196,218,218,.28) 13%,transparent 33%),radial-gradient(circle at 34% 30%,#789da0 0%,#426c78 38%,#254653 70%,#152d3b 100%);
-    box-shadow:inset -4px -2px 7px rgba(3,15,25,.58),inset 1px 1px 3px rgba(238,248,244,.5);
+    position:absolute; inset:2px; border-radius:50%; overflow:hidden; opacity:.88;
+    background:
+      radial-gradient(ellipse at 29% 22%,rgba(255,255,251,.98) 0%,rgba(255,250,237,.38) 24%,transparent 53%),
+      repeating-linear-gradient(178deg,rgba(255,255,250,.92) 0 2px,rgba(224,215,198,.58) 2.5px 4px,rgba(248,242,229,.84) 5px 7px,rgba(206,194,174,.42) 8px 9px),
+      linear-gradient(145deg,#f8f4e9,#d9d0c0 72%,#bdb4a7);
+    box-shadow:inset -4px -2px 7px rgba(91,79,65,.24),inset 1px 1px 3px rgba(255,255,255,.8);
   }
   .elsewhere-cursor .cursor-earth:before {
     content:""; position:absolute; inset:0; border-radius:50%;
-    background:radial-gradient(ellipse 22% 15% at 31% 36%,rgba(184,194,157,.9) 0 58%,transparent 65%),radial-gradient(ellipse 15% 23% at 61% 28%,rgba(165,187,157,.88) 0 58%,transparent 66%),radial-gradient(ellipse 13% 19% at 67% 64%,rgba(173,190,160,.82) 0 54%,transparent 63%),radial-gradient(ellipse 18% 12% at 34% 72%,rgba(158,181,157,.76) 0 55%,transparent 65%);
-    filter:blur(.35px); opacity:.9;
+    background:radial-gradient(ellipse 36% 11% at 58% 48%,rgba(174,145,119,.32),transparent 72%),radial-gradient(ellipse 24% 8% at 35% 68%,rgba(191,167,143,.34),transparent 75%);
+    filter:blur(1px); opacity:.8;
   }
-  .elsewhere-cursor .cursor-earth:after { content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(112deg,transparent 25%,rgba(5,22,34,.04) 42%,rgba(3,13,24,.55) 100%); box-shadow:inset 0 0 0 .55px rgba(223,238,233,.38); }
-  .elsewhere-cursor.is-hover { transform:translate3d(-50%,-50%,0) scale(1.12); }
-  .elsewhere-cursor.is-down { transform:translate3d(-50%,-50%,0) scale(.94); }
+  .elsewhere-cursor .cursor-earth:after { content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(112deg,transparent 22%,rgba(255,255,255,.04) 43%,rgba(91,78,66,.34) 100%); box-shadow:inset 0 0 0 .45px rgba(255,252,244,.72); }
+  .elsewhere-cursor.is-hover { transform:translate3d(-50%,-50%,0) scale(1.1); }
+  .elsewhere-cursor.is-down { transform:translate3d(-50%,-50%,0) scale(.96); }
 }
 @media(prefers-reduced-motion:reduce){.elsewhere-trail{display:none}}
 
@@ -1729,15 +1732,24 @@ body,main{background:#090d11}
         for (let i = 1; i < trailPoints.length; i++) {
           const a = trailPoints[i - 1], b = trailPoints[i];
           const progress = i / trailPoints.length;
+          const fade = Math.pow(progress, 1.7);
           trailContext.beginPath();
           trailContext.moveTo(a.x, a.y); trailContext.lineTo(b.x, b.y);
-          trailContext.lineCap = 'round'; trailContext.lineWidth = .35 + progress * 2.0;
-          const glow = trailContext.createLinearGradient(a.x, a.y, b.x, b.y);
-          glow.addColorStop(0, 'rgba(185,211,214,0)');
-          glow.addColorStop(1, 'rgba(218,234,231,' + (progress * .42) + ')');
-          trailContext.strokeStyle = glow;
-          trailContext.shadowColor = 'rgba(175,211,216,.28)'; trailContext.shadowBlur = 5;
-          trailContext.shadowColor = 'rgba(210,226,226,.22)'; trailContext.shadowBlur = 3;
+          trailContext.lineCap = 'round';
+          trailContext.lineWidth = .7 + fade * 5.8;
+          trailContext.strokeStyle = 'rgba(245,239,226,' + (fade * .12) + ')';
+          trailContext.shadowColor = 'rgba(245,239,226,.38)';
+          trailContext.shadowBlur = 15;
+          trailContext.stroke();
+          trailContext.beginPath();
+          trailContext.moveTo(a.x, a.y); trailContext.lineTo(b.x, b.y);
+          trailContext.lineCap = 'round';
+          trailContext.lineWidth = .45 + fade * 1.35;
+          const veil = trailContext.createLinearGradient(a.x, a.y, b.x, b.y);
+          veil.addColorStop(0, 'rgba(255,250,239,0)');
+          veil.addColorStop(1, 'rgba(255,249,237,' + (fade * .42) + ')');
+          trailContext.strokeStyle = veil;
+          trailContext.shadowBlur = 5;
           trailContext.stroke();
         }
         trailContext.shadowBlur = 0;
