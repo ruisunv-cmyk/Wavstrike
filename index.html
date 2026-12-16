@@ -2370,7 +2370,52 @@ body,main{background:#090d11}
       }
     }
 
-  </style>
+  
+    /* HERO TYPE HIERARCHY — preserve the Megrim wordmark, clarify its supporting details */
+    .nav-links a {
+      font-size: 9.2px !important;
+      color: rgba(248,249,247,.88) !important;
+      text-shadow: 0 1px 14px rgba(3,8,12,.42);
+    }
+    .hero .eyebrow {
+      font-size: 7.2px !important;
+      letter-spacing: .34em !important;
+      color: rgba(250,250,247,.82) !important;
+      text-shadow: 0 1px 18px rgba(3,8,12,.42);
+    }
+    .hero .hero-coordinate,
+    .hero .hero-side-note {
+      color: rgba(248,249,246,.82) !important;
+      text-shadow: 0 1px 16px rgba(3,8,12,.48);
+    }
+    .hero .hero-coordinate {
+      font-size: 8.4px !important;
+      letter-spacing: .2em !important;
+    }
+    .hero .hero-side-note {
+      font-size: 8.4px !important;
+      letter-spacing: .3em !important;
+    }
+    .hero .hero-orbit {
+      opacity: .23 !important;
+      filter: drop-shadow(0 0 5px rgba(235,244,245,.055)) !important;
+    }
+    .hero .hero-orbit:before,
+    .hero .hero-orbit:after {
+      border-color: rgba(240,244,240,.055) !important;
+    }
+    .hero .hero-orbit.is-near {
+      opacity: .82 !important;
+      filter: drop-shadow(0 0 12px rgba(255,255,255,.22)) drop-shadow(0 0 30px rgba(230,242,248,.13)) !important;
+    }
+    @media (max-width: 760px) {
+      .nav-links a { font-size: 9px !important; }
+      .hero .eyebrow { font-size: 6.5px !important; }
+      .hero .hero-coordinate,
+      .hero .hero-side-note { font-size: 7px !important; }
+    }
+
+</style>
 </head>
 
 <body>
