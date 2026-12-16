@@ -1413,7 +1413,80 @@ body,main{background:#090d11}
 @media(max-width:760px){.hero .enter.enter-portal{margin-top:25px}}
 @media(prefers-reduced-motion:reduce){.enter-portal .enter-gateway,.enter-portal .enter-gateway b{animation:none}}
 
-</style>
+
+/* THE LITTLE DOOR — a quiet threshold into Elsewhere */
+.hero .enter.enter-portal{
+  width:118px;height:112px;margin-top:28px;gap:12px;
+  opacity:.82;overflow:visible;transform:none;
+}
+.enter-portal .enter-gateway{
+  position:relative;display:block;width:38px;height:52px;
+  border:0;border-radius:0;transform:none;overflow:visible;
+  background:transparent;box-shadow:none;animation:none;
+  perspective:500px;isolation:isolate;
+}
+.enter-portal .enter-gateway:before{
+  content:"";position:absolute;z-index:-2;left:-25px;right:-25px;top:5px;bottom:-22px;
+  background:radial-gradient(ellipse at 50% 58%,rgba(239,235,213,.23),rgba(218,226,218,.09) 34%,transparent 72%);
+  opacity:.28;filter:blur(13px);transition:opacity .8s ease,transform .8s ease;
+}
+.enter-portal .enter-gateway:after{
+  content:"";position:absolute;z-index:2;inset:0;
+  border:1px solid rgba(238,237,225,.56);
+  border-bottom-color:rgba(238,237,225,.28);
+  border-radius:21px 21px 2px 2px / 25px 25px 2px 2px;
+  box-shadow:0 0 12px rgba(236,237,222,.07),inset 0 0 12px rgba(236,237,222,.035);
+  pointer-events:none;transition:box-shadow .8s ease,border-color .8s ease;
+}
+.enter-portal .enter-gateway b{
+  position:absolute;z-index:1;inset:2px 2px 1px;
+  border:1px solid rgba(239,238,226,.32);
+  border-bottom-color:rgba(239,238,226,.18);
+  border-radius:18px 18px 1px 1px / 22px 22px 1px 1px;
+  background:linear-gradient(180deg,rgba(222,227,217,.035),rgba(8,12,14,.12) 72%);
+  transform:none;opacity:1;animation:none;
+  transform-origin:left center;
+  transition:transform .95s cubic-bezier(.2,.72,.18,1),background .8s ease,border-color .8s ease;
+  box-shadow:inset 0 0 12px rgba(230,235,220,.035);
+}
+.enter-portal .enter-gateway i{
+  position:absolute;z-index:3;left:27px;top:28px;width:4px;height:4px;
+  border-radius:50%;transform:none;background:rgba(255,252,232,.96);
+  box-shadow:0 0 4px 2px rgba(255,249,218,.42),0 0 13px 5px rgba(245,237,202,.28);
+  transition:left .95s ease,box-shadow .8s ease;
+}
+.enter-portal .enter-label{
+  font-family:"Jost",sans-serif;font-size:6px;font-weight:200;
+  letter-spacing:.34em;padding-left:.34em;color:rgba(245,243,235,.48);
+  transition:color .7s ease,text-shadow .7s ease;
+}
+.enter-portal:hover,.enter-portal.is-near{opacity:1;transform:translateY(-2px)}
+.enter-portal:hover .enter-gateway:before,.enter-portal.is-near .enter-gateway:before{
+  opacity:1;transform:scale(1.2);
+}
+.enter-portal:hover .enter-gateway:after,.enter-portal.is-near .enter-gateway:after{
+  border-color:rgba(255,253,240,.88);
+  box-shadow:0 0 18px rgba(246,243,222,.2),0 0 42px rgba(232,238,218,.12),inset 0 0 17px rgba(246,243,222,.08);
+}
+.enter-portal:hover .enter-gateway b,.enter-portal.is-near .enter-gateway b{
+  transform:perspective(180px) rotateY(-48deg);
+  border-color:rgba(255,252,235,.55);
+  background:linear-gradient(90deg,rgba(246,241,218,.2),rgba(9,13,15,.1));
+}
+.enter-portal:hover .enter-gateway i,.enter-portal.is-near .enter-gateway i{
+  left:25px;box-shadow:0 0 6px 3px rgba(255,250,222,.72),0 0 20px 9px rgba(255,244,204,.5);
+}
+.enter-portal:hover .enter-label,.enter-portal.is-near .enter-label{
+  color:rgba(255,255,249,.9);text-shadow:0 0 14px rgba(255,250,225,.24);
+}
+@media (hover:none),(pointer:coarse){
+  .enter-portal .enter-gateway:before{opacity:.68}
+}
+@media (prefers-reduced-motion:reduce){
+  .enter-portal .enter-gateway b,.enter-portal .enter-gateway:before{transition:none}
+}
+
+  </style>
 </head>
 
 <body>
@@ -1934,6 +2007,20 @@ body,main{background:#090d11}
         });
       }, { passive: true });
       window.addEventListener('pointerleave', () => responsiveMarks.forEach(mark => mark.classList.remove('is-near')));
+    }
+
+    // The small arched door responds to a generous field around it.
+    if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      const door = document.querySelector('.enter-portal');
+      if (door) {
+        window.addEventListener('pointermove', event => {
+          const rect = door.getBoundingClientRect();
+          const dx = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right);
+          const dy = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom);
+          door.classList.toggle('is-near', Math.hypot(dx, dy) < 92);
+        }, { passive: true });
+        window.addEventListener('pointerleave', () => door.classList.remove('is-near'));
+      }
     }
 
     // A quiet pulse of light at every click, anywhere on the page.
