@@ -1402,18 +1402,40 @@ body,main{background:#090d11}
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function navigateTo(name, addHistory = true) {
+      const validPage = pages.some(page => page.dataset.page === name);
+      const destination = validPage ? name : 'home';
+
+      if (addHistory) {
+        const nextUrl = destination === 'home'
+          ? location.pathname + location.search
+          : location.pathname + location.search + '#' + destination;
+        history.pushState({ page: destination }, '', nextUrl);
+      }
+
+      if (destination === 'home') showHome();
+      else showPage(destination);
+    }
+
     document.querySelectorAll('[data-open], [data-section]').forEach(link => {
       link.addEventListener('click', event => {
         event.preventDefault();
-        showPage(link.dataset.open || link.dataset.section);
+        event.stopPropagation();
+        navigateTo(link.dataset.open || link.dataset.section);
       });
     });
 
     document.querySelectorAll('[data-home], [data-back]').forEach(link => {
       link.addEventListener('click', event => {
         event.preventDefault();
-        showHome();
+        event.stopPropagation();
+        navigateTo('home');
       });
+    });
+
+    window.addEventListener('popstate', () => {
+      const name = location.hash.replace('#', '');
+      navigateTo(name || 'home', false);
     });
 
     document.getElementById('enterButton').addEventListener('click', () => {
