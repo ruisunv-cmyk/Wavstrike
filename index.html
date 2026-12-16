@@ -1061,6 +1061,47 @@ body,main{background:#090d11}
 }
 @media(prefers-reduced-motion:reduce){.hero-video,.hero-orbit,.interlude-mark{animation:none!important}html{scroll-behavior:auto}}
 
+
+    /* THE FIVE WORLDS — editorial field notes */
+    .collection-world{position:relative;min-height:clamp(340px,48vw,610px);margin:42px 0 0;overflow:hidden;background:#11191d;border:1px solid rgba(230,232,222,.09)}
+    .collection-world:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,12,15,.22),transparent 55%,rgba(7,12,15,.18)),linear-gradient(0deg,rgba(7,12,15,.48),transparent 38%);pointer-events:none}
+    .world-art{position:absolute;inset:0;overflow:hidden}
+    .world-caption{position:absolute;z-index:2;left:28px;right:28px;bottom:22px;display:flex;justify-content:space-between;gap:20px;font:8px "Inter",sans-serif;letter-spacing:.2em;color:rgba(237,238,229,.66)}
+    .art-worlds{background:radial-gradient(ellipse at 50% 42%,rgba(185,173,147,.2),transparent 20%),linear-gradient(160deg,#29363a 0%,#172329 46%,#10171c 100%)}
+    .world-sun{position:absolute;width:clamp(100px,17vw,220px);aspect-ratio:1;border-radius:50%;left:52%;top:17%;transform:translateX(-50%);background:radial-gradient(circle at 38% 34%,#e4d8b8,#a9a58f 48%,rgba(173,166,143,.05) 72%);box-shadow:0 0 100px rgba(215,201,163,.17)}
+    .world-ridge{position:absolute;left:-5%;right:-5%;bottom:-22%;height:68%;border-radius:50% 50% 0 0/24% 24% 0 0;transform:rotate(-7deg);background:linear-gradient(145deg,#64716b,#27383b 65%)}
+    .ridge-b{bottom:-35%;left:24%;height:65%;transform:rotate(9deg);background:linear-gradient(150deg,#43565a,#131e24 70%)}
+    .world-orbit{position:absolute;width:65%;height:50%;left:18%;top:22%;border:1px solid rgba(233,226,202,.22);border-radius:50%;transform:rotate(-22deg) scaleY(.45)}
+    .art-experiments{background:radial-gradient(ellipse at 50% 50%,#34434a,#151d24 55%,#0e1419)}
+    .experiment-core{position:absolute;width:clamp(90px,14vw,180px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#e5dfc9,#8caaa6 22%,#354e55 53%,transparent 70%);filter:drop-shadow(0 0 55px rgba(134,180,177,.3))}
+    .experiment-ring{position:absolute;width:55%;height:55%;left:23%;top:22%;border:1px solid rgba(194,220,213,.55);border-radius:50%;transform:rotate(-28deg) scaleY(.42);box-shadow:0 0 0 28px rgba(190,216,207,.025),0 0 0 70px rgba(190,216,207,.018)}
+    .experiment-fragment{position:absolute;width:18%;height:1px;background:#c4d4cb;left:58%;top:36%;transform:rotate(38deg);box-shadow:0 0 25px 3px rgba(190,220,210,.3)}
+    .experiment-dot{position:absolute;width:5px;height:5px;left:31%;top:65%;background:#e7ddc5;border-radius:50%;box-shadow:0 0 20px 5px rgba(231,221,197,.5)}
+    .art-objects{background:radial-gradient(ellipse at 50% 60%,#5b5144,#252a29 42%,#11181c 78%)}
+    .object-shadow{position:absolute;width:42%;height:12%;left:30%;bottom:22%;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(18px)}
+    .object-form{position:absolute;width:clamp(110px,18vw,220px);height:clamp(150px,23vw,280px);left:50%;top:46%;transform:translate(-50%,-50%) rotate(-12deg);border-radius:48% 48% 38% 38%/25% 25% 18% 18%;background:linear-gradient(110deg,#d0c2a5 0%,#8b897d 22%,#353f40 54%,#b1a78f 78%,#4a514c 100%);box-shadow:inset 14px 0 22px rgba(255,255,255,.12),inset -22px 0 35px rgba(0,0,0,.35),0 35px 70px rgba(0,0,0,.35)}
+    .object-highlight{position:absolute;width:8%;height:32%;left:53%;top:25%;border-radius:50%;background:rgba(255,255,255,.25);filter:blur(12px);transform:rotate(-12deg)}
+    .art-elsewhere{background:linear-gradient(180deg,#25383e 0%,#17282e 52%,#10191e 100%)}
+    .travel-disc{position:absolute;width:clamp(130px,22vw,270px);aspect-ratio:1;border-radius:50%;left:50%;top:36%;transform:translate(-50%,-50%);background:radial-gradient(circle at 38% 34%,#d7cdb2,#8f9d94 42%,#40545a 72%);box-shadow:0 0 90px rgba(190,194,165,.16)}
+    .travel-path{position:absolute;width:76%;height:65%;left:12%;top:22%;border:1px solid rgba(220,224,208,.48);border-radius:50%;transform:rotate(-28deg) scaleY(.34)}
+    .travel-pin{position:absolute;width:9px;height:9px;left:66%;top:31%;border:1px solid #eee5cf;border-radius:50%;box-shadow:0 0 0 8px rgba(238,229,207,.08),0 0 25px rgba(238,229,207,.6)}
+    .travel-horizon{position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(180deg,transparent,rgba(9,18,22,.8))}
+    .art-thoughts{background:radial-gradient(ellipse at 48% 48%,#3c4148,#1a2027 54%,#10161b)}
+    .thought-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(199,208,204,.65),transparent);transform-origin:left center}
+    .line-one{width:65%;left:18%;top:40%;transform:rotate(19deg)}.line-two{width:58%;left:23%;top:67%;transform:rotate(-28deg)}
+    .thought-node{position:absolute;width:clamp(35px,5vw,65px);aspect-ratio:1;border:1px solid rgba(215,220,210,.7);border-radius:50%;background:radial-gradient(circle,rgba(199,214,208,.22),transparent 70%);box-shadow:0 0 40px rgba(185,206,199,.1)}
+    .node-one{left:21%;top:28%}.node-two{left:61%;top:48%;width:clamp(55px,8vw,100px)}.node-three{left:38%;top:62%;width:24px}
+    .specimen-list{margin:10px 0 90px;border-top:1px solid rgba(225,230,220,.16)}
+    .specimen{display:grid;grid-template-columns:1fr 2.1fr 1fr;gap:25px;align-items:start;padding:34px 12px;border-bottom:1px solid rgba(225,230,220,.13)}
+    .specimen-no,.specimen-tag{font:8px "Inter",sans-serif;letter-spacing:.19em;color:rgba(220,225,216,.48);padding-top:10px}
+    .specimen-tag{text-align:right}
+    .specimen h3{margin:0;font:clamp(25px,3.3vw,43px)/1.06 "Instrument Serif",serif;font-weight:400;color:#e7e5dc}
+    .specimen h3 em{font-weight:400;color:#9eafad}
+    .specimen p{max-width:470px;margin:14px 0 0;font:12px/1.9 "Inter",sans-serif;color:rgba(207,214,209,.62)}
+    .specimen-feature{padding-top:48px;padding-bottom:48px}
+    .specimen-feature h3{font-size:clamp(38px,5.8vw,76px);letter-spacing:-.025em}
+    @media(max-width:760px){.collection-world{min-height:390px;margin-top:28px}.world-caption{left:15px;right:15px;bottom:15px;font-size:6px;letter-spacing:.12em}.specimen{grid-template-columns:1fr;gap:12px;padding:25px 3px}.specimen-no,.specimen-tag{padding:0;text-align:left}.specimen h3{font-size:34px}.specimen-feature h3{font-size:48px}.specimen-list{margin-bottom:65px}}
+
 </style>
 </head>
 
@@ -1200,9 +1241,14 @@ body,main{background:#090d11}
         </div>
         <button class="back-home" data-back>← BACK TO THE COLLECTION</button>
       </div>
-      <div class="empty-note">
-        <p>Somewhere between what exists and what could exist.</p>
-        <span>THE COLLECTION IS TAKING SHAPE</span>
+      <div class="collection-world world-worlds">
+        <div class="world-art art-worlds" aria-hidden="true"><span class="world-sun"></span><span class="world-ridge ridge-a"></span><span class="world-ridge ridge-b"></span><span class="world-orbit"></span></div>
+        <div class="world-caption"><span>FIELD RECORD 001</span><span>LANDSCAPES / ARCHITECTURES / IMPOSSIBLE PLACES</span></div>
+      </div>
+      <div class="specimen-list">
+        <article class="specimen specimen-feature"><span class="specimen-no">01 — THE LIMINAL</span><div><h3>Places that<br><em>almost exist.</em></h3><p>Worlds built from atmosphere, memory and the strange feeling that you have been somewhere before.</p></div><span class="specimen-tag">VISUAL WORLDS</span></article>
+        <article class="specimen"><span class="specimen-no">02 — TERRAIN</span><div><h3>Landforms of the imagination</h3><p>Quiet horizons, impossible geology and architecture at the edge of nature.</p></div><span class="specimen-tag">LANDSCAPE STUDY</span></article>
+        <article class="specimen"><span class="specimen-no">03 — AFTERLIGHT</span><div><h3>The shape of a distant place</h3><p>A study of scale, silence and the human instinct to search for a way through.</p></div><span class="specimen-tag">IN PROGRESS</span></article>
       </div>
     </section>
 
@@ -1215,9 +1261,14 @@ body,main{background:#090d11}
         </div>
         <button class="back-home" data-back>← BACK TO THE COLLECTION</button>
       </div>
-      <div class="empty-note">
-        <p>Ideas are more interesting when you make something with them.</p>
-        <span>THE COLLECTION IS TAKING SHAPE</span>
+      <div class="collection-world world-experiments">
+        <div class="world-art art-experiments" aria-hidden="true"><span class="experiment-core"></span><span class="experiment-ring"></span><span class="experiment-fragment"></span><span class="experiment-dot"></span></div>
+        <div class="world-caption"><span>LAB NOTE 002</span><span>GENERATIVE ART / SOUND / CREATIVE CODE</span></div>
+      </div>
+      <div class="specimen-list">
+        <article class="specimen specimen-feature"><span class="specimen-no">01 — SYNTHESIS</span><div><h3>When an idea<br><em>becomes a world.</em></h3><p>Experiments at the meeting point of machine imagination, human taste and moving image.</p></div><span class="specimen-tag">GENERATIVE</span></article>
+        <article class="specimen"><span class="specimen-no">02 — MOTION</span><div><h3>Images that refuse to stay still</h3><p>Loops, visual systems and small digital organisms with a life of their own.</p></div><span class="specimen-tag">MOVING IMAGE</span></article>
+        <article class="specimen"><span class="specimen-no">03 — FREQUENCY</span><div><h3>Finding a signal in the noise</h3><p>Sound, texture and unexpected combinations made tangible.</p></div><span class="specimen-tag">SOUND STUDY</span></article>
       </div>
     </section>
 
@@ -1230,9 +1281,14 @@ body,main{background:#090d11}
         </div>
         <button class="back-home" data-back>← BACK TO THE COLLECTION</button>
       </div>
-      <div class="empty-note">
-        <p>Small things. Unexpected stories. Better questions.</p>
-        <span>THE COLLECTION IS TAKING SHAPE</span>
+      <div class="collection-world world-objects">
+        <div class="world-art art-objects" aria-hidden="true"><span class="object-shadow"></span><span class="object-form"></span><span class="object-highlight"></span></div>
+        <div class="world-caption"><span>OBJECT STUDY 003</span><span>INDUSTRIAL DESIGN / EVERYDAY INVENTIONS</span></div>
+      </div>
+      <div class="specimen-list">
+        <article class="specimen specimen-feature"><span class="specimen-no">01 — FORM & FUNCTION</span><div><h3>Useful things,<br><em>beautifully strange.</em></h3><p>Objects that solve a problem, change a ritual or simply make everyday life more interesting.</p></div><span class="specimen-tag">DESIGN</span></article>
+        <article class="specimen"><span class="specimen-no">02 — MATERIAL</span><div><h3>The poetry of the made thing</h3><p>Surfaces, processes and details that reward a closer look.</p></div><span class="specimen-tag">MATERIAL CULTURE</span></article>
+        <article class="specimen"><span class="specimen-no">03 — INVENTION</span><div><h3>A better answer to an old question</h3><p>Ingenious mechanisms and fresh perspectives on familiar objects.</p></div><span class="specimen-tag">INVENTIONS</span></article>
       </div>
     </section>
 
@@ -1245,9 +1301,14 @@ body,main{background:#090d11}
         </div>
         <button class="back-home" data-back>← BACK TO THE COLLECTION</button>
       </div>
-      <div class="empty-note">
-        <p>There is always another way to get there.</p>
-        <span>THE COLLECTION IS TAKING SHAPE</span>
+      <div class="collection-world world-elsewhere">
+        <div class="world-art art-elsewhere" aria-hidden="true"><span class="travel-disc"></span><span class="travel-path"></span><span class="travel-pin"></span><span class="travel-horizon"></span></div>
+        <div class="world-caption"><span>ROUTE LOG 004</span><span>PLACES / JOURNEYS / ENCOUNTERS</span></div>
+      </div>
+      <div class="specimen-list">
+        <article class="specimen specimen-feature"><span class="specimen-no">01 — OFF THE MAP</span><div><h3>The art of<br><em>getting lost.</em></h3><p>Journeys guided by curiosity rather than checklists. Detours, thresholds and places that stay with you.</p></div><span class="specimen-tag">FIELD JOURNAL</span></article>
+        <article class="specimen"><span class="specimen-no">02 — ARRIVAL</span><div><h3>A city in a single detail</h3><p>Reading a place through its light, its textures and the small things people leave behind.</p></div><span class="specimen-tag">PLACE NOTES</span></article>
+        <article class="specimen"><span class="specimen-no">03 — BETWEEN</span><div><h3>Somewhere along the way</h3><p>Stations, coastlines, late trains and the beautiful in-between.</p></div><span class="specimen-tag">TRAVEL STUDY</span></article>
       </div>
     </section>
 
@@ -1260,9 +1321,14 @@ body,main{background:#090d11}
         </div>
         <button class="back-home" data-back>← BACK TO THE COLLECTION</button>
       </div>
-      <div class="empty-note">
-        <p>Follow a thought. See where it takes you.</p>
-        <span>THE COLLECTION IS TAKING SHAPE</span>
+      <div class="collection-world world-thoughts">
+        <div class="world-art art-thoughts" aria-hidden="true"><span class="thought-line line-one"></span><span class="thought-line line-two"></span><span class="thought-node node-one"></span><span class="thought-node node-two"></span><span class="thought-node node-three"></span></div>
+        <div class="world-caption"><span>NOTEBOOK 005</span><span>QUESTIONS / CONNECTIONS / OPEN ENDS</span></div>
+      </div>
+      <div class="specimen-list">
+        <article class="specimen specimen-feature"><span class="specimen-no">01 — OPEN QUESTIONS</span><div><h3>Ideas are<br><em>doors, not answers.</em></h3><p>Observations and questions that open up more interesting questions. A notebook without a final page.</p></div><span class="specimen-tag">ESSAYS & NOTES</span></article>
+        <article class="specimen"><span class="specimen-no">02 — CONNECTIONS</span><div><h3>Things that shouldn't belong together</h3><p>Unexpected links between culture, technology, design and the way we live.</p></div><span class="specimen-tag">RABBIT HOLES</span></article>
+        <article class="specimen"><span class="specimen-no">03 — PERSPECTIVE</span><div><h3>A different angle changes everything</h3><p>Small shifts in perspective with surprisingly long shadows.</p></div><span class="specimen-tag">FRAGMENTS</span></article>
       </div>
     </section>
   </main>
