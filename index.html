@@ -2443,6 +2443,17 @@ body,main{background:#090d11}
     .nav .brand .wavstrike-megrim{display:block!important;font-family:'Megrim',sans-serif!important;font-size:22px!important;font-weight:400!important;letter-spacing:.075em!important;line-height:1!important;color:rgba(250,250,246,.96)!important;white-space:nowrap!important}
     .nav .brand .wavstrike-wordmark,.nav .brand .brand-symbol{display:none!important}
     @media(max-width:760px){.nav .brand .wavstrike-megrim{font-size:18px!important;letter-spacing:.065em!important}}
+
+    /* ELSEWHERE wordmark: preserve clear spacing when letters return from the orbit */
+    .hero h1.hero-wordmark {
+      font-size: clamp(82px, 14vw, 190px) !important;
+      letter-spacing: .015em !important;
+      padding-inline: .12em;
+      width: 100%;
+      max-width: 100%;
+      white-space: nowrap;
+      text-align: center;
+    }
 </style>
 </head>
 
