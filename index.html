@@ -9,7 +9,7 @@
   <title>ELSEWHERE — A world of unexpected things</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -790,6 +790,191 @@
       color: rgba(255, 255, 255, 0.96);
       border-bottom-color: rgba(255, 255, 255, 0.72);
       text-shadow: 0 1px 8px rgba(5, 9, 13, 0.55);
+    }
+
+
+    /* ==========================================
+       ELSEWHERE — INVESTOR PRESENTATION IDENTITY
+       Editorial serif + precise modern grotesk
+    ========================================== */
+
+    :root {
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", Arial, sans-serif;
+    }
+
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      font-weight: 300;
+      letter-spacing: 0;
+    }
+
+    /* Brand: restrained, ownable, clearly separate from the hero title */
+    .brand,
+    .footer-brand {
+      font-family: "Jost", Arial, sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.30em;
+      color: rgba(250, 250, 247, 0.90);
+    }
+
+    .brand {
+      font-size: 11px;
+    }
+
+    /* Hero: keep the signature hairline character, improve optical strength */
+    .hero h1 {
+      font-family: "Jost", Arial, sans-serif;
+      font-weight: 200;
+      font-size: clamp(88px, 15.8vw, 204px);
+      line-height: 0.88;
+      letter-spacing: -0.018em;
+      color: rgba(255, 255, 253, 0.97);
+      text-shadow: 0 2px 28px rgba(5, 9, 13, 0.24);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation: clean and legible, never competing with the title */
+    .nav-links a,
+    .menu-toggle {
+      font-family: "Inter", Arial, sans-serif;
+      font-weight: 400;
+      font-size: 9px;
+      letter-spacing: 0.17em;
+      color: rgba(250, 250, 247, 0.82);
+      transition: color .3s ease, opacity .3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+    }
+
+    /* Supporting hero copy: crisp enough over moving imagery */
+    .eyebrow {
+      font-family: "Inter", Arial, sans-serif;
+      font-weight: 400;
+      font-size: 9px;
+      letter-spacing: 0.24em;
+      color: rgba(255, 255, 252, 0.88);
+      text-shadow: 0 1px 12px rgba(5, 9, 13, 0.5);
+    }
+
+    .hero-sub {
+      font-family: "Inter", Arial, sans-serif;
+      font-weight: 300;
+      font-size: 10px;
+      line-height: 2.05;
+      letter-spacing: 0.20em;
+      color: rgba(255, 255, 252, 0.90);
+      text-shadow: 0 1px 12px rgba(5, 9, 13, 0.52);
+    }
+
+    .enter {
+      font-family: "Inter", Arial, sans-serif;
+      font-weight: 400;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      color: rgba(255, 255, 252, 0.98);
+      border-bottom-color: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-foot {
+      font-family: "Inter", Arial, sans-serif;
+      font-weight: 400;
+      font-size: 8px;
+      letter-spacing: 0.16em;
+      color: rgba(250, 250, 247, 0.82);
+      text-shadow: 0 1px 10px rgba(5, 9, 13, 0.48);
+    }
+
+    /* Editorial section headings: a deliberate contrast to the geometric hero */
+    .intro h2,
+    .collections-head h2,
+    .collection h3,
+    .manifesto blockquote,
+    .page h2,
+    .empty-note p {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      color: rgba(244, 242, 235, 0.96);
+    }
+
+    .intro h2 {
+      line-height: 0.98;
+    }
+
+    .collection h3 {
+      line-height: 0.94;
+      transition: color .4s ease;
+    }
+
+    .collection:hover h3 {
+      color: #fff;
+    }
+
+    /* Body copy and metadata: readable, calm, consistent */
+    .section-index,
+    .collections-head span,
+    .collection-no,
+    .manifesto small,
+    .footer-note,
+    .back-home,
+    .empty-note span {
+      font-family: "Inter", Arial, sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+    }
+
+    .intro-copy,
+    .collection p,
+    .page-description {
+      font-family: "Inter", Arial, sans-serif;
+      font-weight: 300;
+      color: rgba(210, 214, 213, 0.82);
+      line-height: 1.95;
+    }
+
+    /* A controlled cinematic veil protects legibility without flattening the film */
+    .hero-shade {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(5, 9, 13, 0.40) 0%,
+          rgba(5, 9, 13, 0.16) 35%,
+          rgba(5, 9, 13, 0.14) 62%,
+          rgba(5, 9, 13, 0.48) 100%
+        ),
+        linear-gradient(
+          90deg,
+          rgba(5, 9, 13, 0.13),
+          transparent 54%,
+          rgba(5, 9, 13, 0.12)
+        );
+    }
+
+    .nav.scrolled {
+      background: rgba(13, 18, 22, 0.82);
+      backdrop-filter: blur(18px);
+    }
+
+    @media (max-width: 760px) {
+      .brand { font-size: 10px; }
+
+      .hero h1 {
+        font-size: clamp(72px, 18vw, 138px);
+        letter-spacing: -0.012em;
+      }
+
+      .hero-sub {
+        font-size: 8px;
+        letter-spacing: 0.14em;
+      }
+
+      .nav-links a {
+        font-size: 10px;
+      }
     }
 
 </style>
