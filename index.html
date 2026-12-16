@@ -465,7 +465,7 @@
       pointer-events: none;
       opacity: 0;
       border: 1px solid rgba(190,214,205,.22);
-      background: radial-gradient(360px circle at var(--page-glow-x, 50%) var(--page-glow-y, 35%), rgba(153,190,180,.075), transparent 72%);
+      background: linear-gradient(135deg, rgba(166,198,187,.025), transparent 38%, rgba(166,198,187,.018));
       box-shadow: inset 0 0 70px rgba(130,174,166,.025);
       transition: opacity .45s ease, border-color .45s ease;
     }
@@ -1166,9 +1166,7 @@ body,main{background:#090d11}
     /* THE FIVE WORLDS — editorial field notes */
     .collection-world{position:relative;min-height:clamp(340px,48vw,610px);margin:42px 0 0;overflow:hidden;background:#11191d;border:1px solid rgba(230,232,222,.09)}
     .collection-world {
-      --frame-glow-x: 50%;
-      --frame-glow-y: 50%;
-      transition: border-color .55s ease, box-shadow .55s ease, transform .55s cubic-bezier(.2,.7,.2,1);
+      transition: border-color .7s ease, box-shadow .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
     }
     .collection-world::before {
       content: "";
@@ -1177,21 +1175,26 @@ body,main{background:#090d11}
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(420px circle at var(--frame-glow-x) var(--frame-glow-y), rgba(170,207,197,.17), rgba(134,174,171,.055) 34%, transparent 72%);
-      transition: opacity .55s ease;
+      background:
+        linear-gradient(118deg, rgba(188,215,202,.055), transparent 32%, transparent 68%, rgba(155,188,183,.035)),
+        linear-gradient(0deg, rgba(167,199,190,.035), transparent 48%);
+      transition: opacity .8s ease;
+    }
+    .collection-world::after {
+      transition: opacity .8s ease, border-color .8s ease;
     }
     .collection-world.is-awake {
-      border-color: rgba(190,220,208,.42);
-      box-shadow: 0 0 0 1px rgba(190,220,208,.06), 0 18px 65px rgba(95,143,137,.10), inset 0 0 55px rgba(164,203,191,.045);
-      transform: translateY(-2px);
+      border-color: rgba(190,213,202,.32);
+      box-shadow: 0 0 0 1px rgba(190,213,202,.045), 0 18px 60px rgba(95,143,137,.065), inset 0 0 85px rgba(164,203,191,.025);
+      transform: translateY(-1px);
     }
     .collection-world.is-awake::before { opacity: 1; }
     .collection-world.is-awake .world-art {
-      filter: brightness(1.12) saturate(1.08);
-      transition: filter .65s ease;
+      filter: brightness(1.045) saturate(1.025);
+      transition: filter .9s ease;
     }
-    .collection-world .world-art { transition: filter .65s ease; }
-    .collection-world.is-awake .world-caption { color: rgba(239,241,230,.9); transition: color .45s ease; }
+    .collection-world .world-art { transition: filter .9s ease; }
+    .collection-world.is-awake .world-caption { color: rgba(239,241,230,.82); transition: color .7s ease; }
 
     .collection-world:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,12,15,.22),transparent 55%,rgba(7,12,15,.18)),linear-gradient(0deg,rgba(7,12,15,.48),transparent 38%);pointer-events:none}
     .world-art{position:absolute;inset:0;overflow:hidden}
@@ -1557,11 +1560,8 @@ body,main{background:#090d11}
       frame.addEventListener('pointerenter', () => {
         if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) frame.classList.add('is-awake');
       });
-      frame.addEventListener('pointermove', event => {
+      frame.addEventListener('pointermove', () => {
         if (!frame.classList.contains('is-awake')) return;
-        const rect = frame.getBoundingClientRect();
-        frame.style.setProperty('--frame-glow-x', (event.clientX - rect.left) + 'px');
-        frame.style.setProperty('--frame-glow-y', (event.clientY - rect.top) + 'px');
       }, { passive: true });
       frame.addEventListener('pointerleave', () => frame.classList.remove('is-awake'));
     });
@@ -1572,11 +1572,8 @@ body,main{background:#090d11}
     document.body.appendChild(pageReturnHint);
 
     pages.forEach(page => {
-      page.addEventListener('pointermove', event => {
+      page.addEventListener('pointermove', () => {
         if (!page.classList.contains('active') || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-        const rect = page.getBoundingClientRect();
-        page.style.setProperty('--page-glow-x', (event.clientX - rect.left) + 'px');
-        page.style.setProperty('--page-glow-y', (event.clientY - rect.top) + 'px');
         page.classList.add('page-hover-hint');
         pageReturnHint.classList.add('visible');
       }, { passive: true });
