@@ -2858,7 +2858,8 @@ body,main{background:#090d11}
         const bounds=field();
         items=letters.map((el,index)=>{
           const rect=el.getBoundingClientRect(), bx=rect.left+rect.width/2, by=rect.top+rect.height/2;
-          const radius=Math.max(13,rect.width*.34), limit=bounds.radius-radius-8;
+          // Half-diagonal keeps the entire rotated glyph inside the circle.
+          const radius=Math.hypot(rect.width,rect.height)/2+2, limit=Math.max(0,bounds.radius-radius);
           const angle=random(0,Math.PI*2), distance=Math.sqrt(Math.random())*limit;
           const sx=bounds.x+Math.cos(angle)*distance, sy=bounds.y+Math.sin(angle)*distance, a=random(-155,155);
           return {el,index,bx,by,x:sx-bx,y:sy-by,vx:random(-.12,.12),vy:random(-.11,.11),angle:a,va:random(-.045,.045),
@@ -2872,20 +2873,39 @@ body,main{background:#090d11}
         return pointer.active && Math.hypot(pointer.x-bounds.x,pointer.y-bounds.y)<=bounds.radius ? 1 : 0;
       }
 
-      function collide() {
-        for(let i=0;i<items.length;i++) for(let j=i+1;j<items.length;j++) {
-          const a=items[i],b=items[j], dx=(a.bx+a.x)-(b.bx+b.x),dy=(a.by+a.y)-(b.by+b.y);
-          const dist=Math.hypot(dx,dy)||.001, min=a.radius+b.radius;
-          if(dist>=min) continue;
-          const nx=dx/dist,ny=dy/dist,overlap=min-dist;
-          a.x+=nx*overlap*.5; a.y+=ny*overlap*.5; b.x-=nx*overlap*.5; b.y-=ny*overlap*.5;
-          const closing=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;
-          if(closing<0) {
-            const impulse=-closing*.72;
-            a.vx+=nx*impulse*.5; a.vy+=ny*impulse*.5;
-            b.vx-=nx*impulse*.5; b.vy-=ny*impulse*.5;
+      // Keep the complete glyph bounds inside the circular field at all times.
+      function contain(o,bounds,reflect=true) {
+        const dx=(o.bx+o.x)-bounds.x, dy=(o.by+o.y)-bounds.y;
+        const dist=Math.hypot(dx,dy)||.001;
+        const limit=Math.max(0,bounds.radius-o.radius);
+        if(dist<=limit) return;
+        const nx=dx/dist, ny=dy/dist;
+        const excess=dist-limit;
+        o.x-=nx*excess; o.y-=ny*excess;
+        if(reflect) {
+          const outward=o.vx*nx+o.vy*ny;
+          if(outward>0) { o.vx-=1.65*outward*nx; o.vy-=1.65*outward*ny; }
+        }
+        o.glow=Math.max(o.glow,.55);
+      }
+
+      function collide(bounds) {
+        for(let pass=0;pass<3;pass++) {
+          for(let i=0;i<items.length;i++) for(let j=i+1;j<items.length;j++) {
+            const a=items[i],b=items[j], dx=(a.bx+a.x)-(b.bx+b.x),dy=(a.by+a.y)-(b.by+b.y);
+            const dist=Math.hypot(dx,dy)||.001, min=a.radius+b.radius;
+            if(dist>=min) continue;
+            const nx=dx/dist,ny=dy/dist,overlap=min-dist;
+            a.x+=nx*overlap*.5; a.y+=ny*overlap*.5; b.x-=nx*overlap*.5; b.y-=ny*overlap*.5;
+            const closing=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;
+            if(closing<0) {
+              const impulse=-closing*.72;
+              a.vx+=nx*impulse*.5; a.vy+=ny*impulse*.5;
+              b.vx-=nx*impulse*.5; b.vy-=ny*impulse*.5;
+            }
+            a.glow=Math.max(a.glow,.9); b.glow=Math.max(b.glow,.9);
           }
-          a.glow=Math.max(a.glow,.9); b.glow=Math.max(b.glow,.9);
+          items.forEach(o=>contain(o,bounds));
         }
       }
 
@@ -2912,23 +2932,10 @@ body,main{background:#090d11}
           o.glow*=Math.pow(.91,dt);
         });
 
-        if(gather<.12) {
-          collide();
-          // Circular boundary: letters rebound softly from the inside of the field.
-          const bounds=field();
-          items.forEach(o=>{
-            const px=o.bx+o.x, py=o.by+o.y, dx=px-bounds.x, dy=py-bounds.y;
-            const dist=Math.hypot(dx,dy)||.001, limit=bounds.radius-o.radius-8;
-            if(dist>limit) {
-              const nx=dx/dist, ny=dy/dist;
-              const excess=dist-limit;
-              o.x-=nx*excess; o.y-=ny*excess;
-              const outward=o.vx*nx+o.vy*ny;
-              if(outward>0) {o.vx-=1.65*outward*nx;o.vy-=1.65*outward*ny;}
-              o.glow=Math.max(o.glow,.55);
-            }
-          });
-        }
+        const bounds=field();
+        if(gather<.12) collide(bounds);
+        // Enforce the boundary on every frame, even during gathering.
+        items.forEach(o=>contain(o,bounds,gather<.12));
         items.forEach(o=>{
           o.el.style.transform='translate3d('+o.x.toFixed(2)+'px,'+o.y.toFixed(2)+'px,0) rotate('+o.angle.toFixed(2)+'deg)';
           // Fade from translucent drift to the full pearl-white title as each letter returns.
