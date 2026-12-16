@@ -9,7 +9,7 @@
   <title>ELSEWHERE — A world of unexpected things</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -620,46 +620,61 @@
       }
     }
   
-    /* =================================
-       ELSEWHERE — MODERN ART GALLERY
-       Instrument Serif + Inter
+    /* =======================    /* =================================
+       ELSEWHERE — HAIRLINE TYPOGRAPHY
+       Jost Thin / Ultra-Light
     ================================= */
 
-    /* Distinct wordmark: quiet, architectural sans-serif */
+    body,
+    .nav-links a,
+    .menu-toggle,
+    .enter,
+    .eyebrow,
+    .hero-sub,
+    .hero-foot,
+    .section-index,
+    .intro-copy,
+    .collections-head span,
+    .collection p,
+    .page-description,
+    .back-home,
+    .manifesto small,
+    .footer-note,
+    .empty-note span {
+      font-family: "Jost", Arial, sans-serif;
+      font-weight: 200;
+    }
+
+    /* Small upper-left wordmark: delicate and widely tracked */
     .brand,
     .footer-brand {
-      font-family: "Inter", Arial, sans-serif;
-      font-weight: 300;
-      letter-spacing: 0.24em;
+      font-family: "Jost", Arial, sans-serif;
+      font-weight: 200;
+      letter-spacing: 0.30em;
       color: rgba(235, 239, 240, 0.76);
     }
 
     .brand {
-      font-size: 13px;
+      font-size: 12px;
     }
 
-    /* Main title: expressive gallery-style serif */
+    /* Main title: very thin strokes, generous scale and air */
     .hero h1 {
-      font-family: "Instrument Serif", "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(88px, 15vw, 196px);
-      letter-spacing: -0.045em;
-      line-height: 0.82;
-      color: rgba(238, 239, 237, 0.84);
-      text-shadow: 0 0 42px rgba(220, 230, 232, 0.10);
+      font-family: "Jost", Arial, sans-serif;
+      font-weight: 100;
+      font-size: clamp(82px, 15vw, 190px);
+      letter-spacing: 0.015em;
+      line-height: 0.92;
+      color: rgba(242, 243, 241, 0.82);
+      text-shadow: 0 0 34px rgba(220, 230, 232, 0.08);
       -webkit-font-smoothing: antialiased;
     }
 
     .nav-links a,
-    .menu-toggle,
-    .enter {
-      font-family: "Inter", Arial, sans-serif;
-      font-weight: 300;
-      letter-spacing: 0.22em;
-    }
-
-    .nav-links a {
-      color: rgba(231, 237, 238, 0.65);
+    .menu-toggle {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      color: rgba(231, 237, 238, 0.62);
     }
 
     .nav-links a:hover,
@@ -670,12 +685,15 @@
     .eyebrow,
     .hero-sub,
     .hero-foot {
-      color: rgba(231, 237, 238, 0.58);
+      color: rgba(231, 237, 238, 0.56);
+      letter-spacing: 0.28em;
     }
 
     .enter {
-      color: rgba(242, 244, 242, 0.86);
-      border-bottom-color: rgba(224, 232, 235, 0.46);
+      font-size: 9px;
+      letter-spacing: 0.34em;
+      color: rgba(242, 244, 242, 0.82);
+      border-bottom-color: rgba(224, 232, 235, 0.42);
     }
 
     .enter:hover {
@@ -683,19 +701,20 @@
       border-bottom-color: rgba(255,255,255,.9);
     }
 
+    /* Keep all editorial headings light rather than bold */
     .intro h2,
     .collections-head h2,
     .collection h3,
     .manifesto blockquote,
     .page h2,
     .empty-note p {
-      font-family: "Instrument Serif", "Times New Roman", serif;
-      font-weight: 400;
-      color: rgba(235, 237, 234, 0.91);
+      font-family: "Jost", Arial, sans-serif;
+      font-weight: 200;
+      color: rgba(235, 237, 234, 0.90);
     }
 
     .collection h3 {
-      letter-spacing: -0.025em;
+      letter-spacing: 0.005em;
       transition: color 0.4s ease;
     }
 
@@ -706,7 +725,7 @@
     .intro-copy,
     .collection p,
     .page-description {
-      color: rgba(205, 210, 210, 0.68);
+      color: rgba(205, 210, 210, 0.66);
     }
 
     .hero-shade {
@@ -726,19 +745,15 @@
     }
 
     @media (max-width: 760px) {
-      .brand { font-size: 12px; }
+      .brand { font-size: 11px; }
 
       .hero h1 {
-        font-size: clamp(76px, 19vw, 138px);
-        letter-spacing: -0.035em;
+        font-size: clamp(68px, 17vw, 132px);
+        letter-spacing: 0.005em;
       }
     }
 
-</style>
-</head>
-
-<body>
-  <div class="grain"></div>
+v class="grain"></div>
   <div class="topline"><span id="progress"></span></div>
 
   <header class="nav" id="nav">
