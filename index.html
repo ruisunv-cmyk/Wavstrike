@@ -1104,29 +1104,37 @@ body,main{background:#090d11}
 .pointer-field{position:fixed;z-index:4;pointer-events:none;left:var(--px,-200px);top:var(--py,-200px);width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(169,197,196,.075),transparent 68%);opacity:0;transition:opacity .5s}
 .pointer-field.active{opacity:1}
 
-/* ELSEWHERE — a pale, atmospheric Jupiter with a feathered comet wake */
+/* ELSEWHERE — a translucent, minimal Saturn */
 @media (hover:hover) and (pointer:fine) {
   body.has-elsewhere-cursor, body.has-elsewhere-cursor * { cursor:none !important; }
-  .elsewhere-trail { position:fixed; inset:0; width:100%; height:100%; z-index:9998; pointer-events:none; opacity:.78; }
-  .elsewhere-cursor { position:fixed; left:0; top:0; z-index:9999; width:26px; height:26px; pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0); transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1); will-change:left,top,transform; }
+  .elsewhere-trail { position:fixed; inset:0; width:100%; height:100%; z-index:9998; pointer-events:none; opacity:.68; }
+  .elsewhere-cursor { position:fixed; left:0; top:0; z-index:9999; width:32px; height:32px; pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0); transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1); will-change:left,top,transform; }
   .elsewhere-cursor.is-visible{opacity:1}
   .elsewhere-cursor .cursor-earth {
-    position:absolute; inset:2px; border-radius:50%; overflow:hidden; opacity:.88;
-    background:
-      radial-gradient(ellipse at 29% 22%,rgba(255,255,251,.98) 0%,rgba(255,250,237,.38) 24%,transparent 53%),
-      repeating-linear-gradient(178deg,rgba(255,255,250,.92) 0 2px,rgba(224,215,198,.58) 2.5px 4px,rgba(248,242,229,.84) 5px 7px,rgba(206,194,174,.42) 8px 9px),
-      linear-gradient(145deg,#f8f4e9,#d9d0c0 72%,#bdb4a7);
-    box-shadow:inset -4px -2px 7px rgba(91,79,65,.24),inset 1px 1px 3px rgba(255,255,255,.8);
+    position:absolute; left:7px; top:7px; width:18px; height:18px; border-radius:50%; overflow:visible;
+    background:radial-gradient(circle at 32% 27%,rgba(255,255,255,.88),rgba(239,237,228,.34) 42%,rgba(203,198,187,.16) 76%,rgba(255,255,255,.05));
+    border: .6px solid rgba(255,252,242,.72);
+    box-shadow:inset -3px -2px 5px rgba(220,214,201,.16),0 0 8px rgba(255,250,237,.1);
   }
   .elsewhere-cursor .cursor-earth:before {
-    content:""; position:absolute; inset:0; border-radius:50%;
-    background:radial-gradient(ellipse 36% 11% at 58% 48%,rgba(174,145,119,.32),transparent 72%),radial-gradient(ellipse 24% 8% at 35% 68%,rgba(191,167,143,.34),transparent 75%);
-    filter:blur(1px); opacity:.8;
+    content:""; position:absolute; z-index:-1; left:-8px; top:4px; width:34px; height:10px;
+    border:1px solid rgba(244,239,225,.72); border-left-color:rgba(244,239,225,.25); border-right-color:rgba(244,239,225,.3);
+    border-radius:50%; transform:rotate(-24deg);
+    box-shadow:0 0 5px rgba(255,250,238,.12);
   }
-  .elsewhere-cursor .cursor-earth:after { content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(112deg,transparent 22%,rgba(255,255,255,.04) 43%,rgba(91,78,66,.34) 100%); box-shadow:inset 0 0 0 .45px rgba(255,252,244,.72); }
-  .elsewhere-cursor.is-hover { transform:translate3d(-50%,-50%,0) scale(1.1); }
-  .elsewhere-cursor.is-down { transform:translate3d(-50%,-50%,0) scale(.96); }
+  .elsewhere-cursor .cursor-earth:after {
+    content:""; position:absolute; left:1px; top:2px; width:15px; height:12px; border-radius:50%;
+    background:linear-gradient(145deg,rgba(255,255,255,.32),transparent 72%);
+  }
+  .elsewhere-cursor.is-hover { transform:translate3d(-50%,-50%,0) scale(1.13); }
+  .elsewhere-cursor.is-down { transform:translate3d(-50%,-50%,0) scale(.94); }
 }
+.click-flare { position:fixed; z-index:10000; left:0; top:0; width:1px; height:1px; pointer-events:none; }
+.click-flare:before { content:""; position:absolute; left:0; top:0; width:9px; height:9px; border-radius:50%; transform:translate(-50%,-50%); background:rgba(255,253,244,.95); box-shadow:0 0 8px 2px rgba(255,250,236,.55),0 0 24px 8px rgba(223,226,211,.2); animation:flare-core .72s ease-out forwards; }
+.click-flare:after { content:""; position:absolute; left:0; top:0; width:16px; height:16px; border:1px solid rgba(255,250,235,.72); border-radius:50%; transform:translate(-50%,-50%) scale(.25); box-shadow:0 0 18px rgba(255,250,235,.18); animation:flare-ring .9s cubic-bezier(.16,.7,.2,1) forwards; }
+@keyframes flare-core { 0%{opacity:0;transform:translate(-50%,-50%) scale(.25)} 18%{opacity:1} 100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)} }
+@keyframes flare-ring { 0%{opacity:0;transform:translate(-50%,-50%) scale(.25)} 15%{opacity:.8} 100%{opacity:0;transform:translate(-50%,-50%) scale(5.8)} }
+@media(prefers-reduced-motion:reduce){.click-flare{display:none}}
 @media(prefers-reduced-motion:reduce){.elsewhere-trail{display:none}}
 
 @media(max-width:760px){
@@ -1789,6 +1797,17 @@ body,main{background:#090d11}
         el.addEventListener('pointerleave',()=>field.classList.remove('active'));
       });
     }
+    // A quiet pulse of light at every click, anywhere on the page.
+    document.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      const flare = document.createElement('span');
+      flare.className = 'click-flare';
+      flare.style.left = event.clientX + 'px';
+      flare.style.top = event.clientY + 'px';
+      document.body.appendChild(flare);
+      window.setTimeout(() => flare.remove(), 950);
+    }, { passive: true });
+
     const initial = location.hash.replace('#', '');
 
     if (pages.some(page => page.dataset.page === initial)) {
