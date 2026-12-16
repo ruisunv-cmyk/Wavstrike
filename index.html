@@ -2852,7 +2852,7 @@ body,main{background:#090d11}
           const sx=side<.48?random(20,w-20):(Math.random()<.5?random(12,w*.2):random(w*.8,w-12));
           const sy=random(42,h-42), a=random(-155,155);
           return {el,index,bx,by,x:sx-bx,y:sy-by,vx:random(-.22,.22),vy:random(-.19,.19),angle:a,va:random(-.07,.07),
-            scatterA:a,phase:random(0,Math.PI*2),rate:random(.00016,.00038),radius:Math.max(13,rect.width*.34),glow:0};
+            scatterA:a,scatterDistance:Math.hypot(sx-bx,sy-by),phase:random(0,Math.PI*2),rate:random(.00016,.00038),radius:Math.max(13,rect.width*.34),glow:0};
         });
         items.forEach(o=>o.el.style.transform='translate3d('+o.x+'px,'+o.y+'px,0) rotate('+o.angle+'deg)');
       }
@@ -2915,6 +2915,9 @@ body,main{background:#090d11}
         if(gather<.12) collide();
         items.forEach(o=>{
           o.el.style.transform='translate3d('+o.x.toFixed(2)+'px,'+o.y.toFixed(2)+'px,0) rotate('+o.angle.toFixed(2)+'deg)';
+          // Fade from translucent drift to the full pearl-white title as each letter returns.
+          const remaining=Math.min(1,Math.hypot(o.x,o.y)/(o.scatterDistance||1));
+          o.el.style.opacity=(1-.52*remaining).toFixed(3);
           const glow=o.glow;
           o.el.style.textShadow=glow>.025?'0 0 '+(8+glow*22)+'px rgba(235,246,255,'+(glow*.82)+'),0 0 '+(24+glow*38)+'px rgba(205,231,255,'+(glow*.42)+')':'';
         });
