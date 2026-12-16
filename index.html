@@ -2844,27 +2844,32 @@ body,main{background:#090d11}
       const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
       const smooth = v => { v=clamp(v,0,1); return v*v*(3-2*v); };
 
+      function field() {
+        const title=wordmark.getBoundingClientRect();
+        const door=gateway?gateway.getBoundingClientRect():title;
+        return {
+          x:(title.left+title.width/2+door.left+door.width/2)/2,
+          y:(title.top+title.height/2+door.top+door.height/2)/2,
+          radius:270
+        };
+      }
+
       function measure() {
-        const w=innerWidth,h=innerHeight;
+        const bounds=field();
         items=letters.map((el,index)=>{
           const rect=el.getBoundingClientRect(), bx=rect.left+rect.width/2, by=rect.top+rect.height/2;
-          const side=Math.random();
-          const sx=side<.48?random(20,w-20):(Math.random()<.5?random(12,w*.2):random(w*.8,w-12));
-          const sy=random(42,h-42), a=random(-155,155);
-          return {el,index,bx,by,x:sx-bx,y:sy-by,vx:random(-.22,.22),vy:random(-.19,.19),angle:a,va:random(-.07,.07),
-            scatterA:a,scatterDistance:Math.hypot(sx-bx,sy-by),phase:random(0,Math.PI*2),rate:random(.00016,.00038),radius:Math.max(13,rect.width*.34),glow:0};
+          const radius=Math.max(13,rect.width*.34), limit=bounds.radius-radius-8;
+          const angle=random(0,Math.PI*2), distance=Math.sqrt(Math.random())*limit;
+          const sx=bounds.x+Math.cos(angle)*distance, sy=bounds.y+Math.sin(angle)*distance, a=random(-155,155);
+          return {el,index,bx,by,x:sx-bx,y:sy-by,vx:random(-.12,.12),vy:random(-.11,.11),angle:a,va:random(-.045,.045),
+            scatterA:a,scatterDistance:Math.hypot(sx-bx,sy-by),phase:random(0,Math.PI*2),rate:random(.00014,.0003),radius,glow:0};
         });
         items.forEach(o=>o.el.style.transform='translate3d('+o.x+'px,'+o.y+'px,0) rotate('+o.angle+'deg)');
       }
 
       function attraction() {
-        const title=wordmark.getBoundingClientRect();
-        const door=gateway?gateway.getBoundingClientRect():title;
-        // One clear circular field, centred between the wordmark and the portal.
-        const cx=(title.left+title.width/2+door.left+door.width/2)/2;
-        const cy=(title.top+title.height/2+door.top+door.height/2)/2;
-        const inside=pointer.active && Math.hypot(pointer.x-cx,pointer.y-cy)<=270;
-        return inside?1:0;
+        const bounds=field();
+        return pointer.active && Math.hypot(pointer.x-bounds.x,pointer.y-bounds.y)<=bounds.radius ? 1 : 0;
       }
 
       function collide() {
@@ -2898,21 +2903,32 @@ body,main{background:#090d11}
           } else {
             // Continuous low-gravity drift with changing orbital currents.
             const t=time*o.rate+o.phase;
-            o.vx+=(Math.sin(t*1.17)+Math.cos(t*.63)*.62)*.012*dt;
-            o.vy+=(Math.cos(t*.91)+Math.sin(t*.57)*.7)*.011*dt;
-            o.va+=Math.sin(t*.72)*.0011*dt;
-            o.vx*=Math.pow(.998,dt); o.vy*=Math.pow(.998,dt); o.va*=Math.pow(.996,dt);
-            o.x+=o.vx*dt*1.25; o.y+=o.vy*dt*1.25; o.angle+=o.va*dt;
-            const sx=o.bx+o.x, sy=o.by+o.y, pad=o.radius+5;
-            if(sx<pad){o.x=pad-o.bx;o.vx=Math.abs(o.vx)*.82;o.glow=Math.max(o.glow,.65)}
-            if(sx>innerWidth-pad){o.x=innerWidth-pad-o.bx;o.vx=-Math.abs(o.vx)*.82;o.glow=Math.max(o.glow,.65)}
-            if(sy<pad){o.y=pad-o.by;o.vy=Math.abs(o.vy)*.82;o.glow=Math.max(o.glow,.65)}
-            if(sy>innerHeight-pad){o.y=innerHeight-pad-o.by;o.vy=-Math.abs(o.vy)*.82;o.glow=Math.max(o.glow,.65)}
+            o.vx+=(Math.sin(t*1.17)+Math.cos(t*.63)*.62)*.007*dt;
+            o.vy+=(Math.cos(t*.91)+Math.sin(t*.57)*.7)*.0065*dt;
+            o.va+=Math.sin(t*.72)*.0007*dt;
+            o.vx*=Math.pow(.9985,dt); o.vy*=Math.pow(.9985,dt); o.va*=Math.pow(.996,dt);
+            o.x+=o.vx*dt*.9; o.y+=o.vy*dt*.9; o.angle+=o.va*dt;
           }
           o.glow*=Math.pow(.91,dt);
         });
 
-        if(gather<.12) collide();
+        if(gather<.12) {
+          collide();
+          // Circular boundary: letters rebound softly from the inside of the field.
+          const bounds=field();
+          items.forEach(o=>{
+            const px=o.bx+o.x, py=o.by+o.y, dx=px-bounds.x, dy=py-bounds.y;
+            const dist=Math.hypot(dx,dy)||.001, limit=bounds.radius-o.radius-8;
+            if(dist>limit) {
+              const nx=dx/dist, ny=dy/dist;
+              const excess=dist-limit;
+              o.x-=nx*excess; o.y-=ny*excess;
+              const outward=o.vx*nx+o.vy*ny;
+              if(outward>0) {o.vx-=1.65*outward*nx;o.vy-=1.65*outward*ny;}
+              o.glow=Math.max(o.glow,.55);
+            }
+          });
+        }
         items.forEach(o=>{
           o.el.style.transform='translate3d('+o.x.toFixed(2)+'px,'+o.y.toFixed(2)+'px,0) rotate('+o.angle.toFixed(2)+'deg)';
           // Fade from translucent drift to the full pearl-white title as each letter returns.
