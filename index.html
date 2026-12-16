@@ -1104,42 +1104,21 @@ body,main{background:#090d11}
 .pointer-field{position:fixed;z-index:4;pointer-events:none;left:var(--px,-200px);top:var(--py,-200px);width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(169,197,196,.075),transparent 68%);opacity:0;transition:opacity .5s}
 .pointer-field.active{opacity:1}
 
-/* ELSEWHERE — living miniature Saturn */
+/* ELSEWHERE — translucent cloaked flyer, aligned to pointer velocity */
 @media (hover:hover) and (pointer:fine) {
   body.has-elsewhere-cursor, body.has-elsewhere-cursor * { cursor:none !important; }
-  .elsewhere-trail { position:fixed; inset:0; width:100%; height:100%; z-index:9998; pointer-events:none; opacity:.62; }
-  .elsewhere-cursor { position:fixed; left:0; top:0; z-index:9999; width:42px; height:42px; pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0); transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1); will-change:left,top,transform; }
+  .elsewhere-trail { position:fixed; inset:0; width:100%; height:100%; z-index:9998; pointer-events:none; opacity:.48; }
+  .elsewhere-cursor { position:fixed; left:0; top:0; z-index:9999; width:58px; height:48px; pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0) rotate(var(--flight-angle,0deg)); transform-origin:50% 50%; transition:opacity .35s ease, transform .16s ease-out; will-change:left,top,transform; }
   .elsewhere-cursor.is-visible{opacity:1}
-  .elsewhere-cursor .cursor-earth {
-    position:absolute; left:12px; top:12px; width:18px; height:18px; border-radius:50%; overflow:visible;
-    background:
-      radial-gradient(ellipse at 31% 24%,rgba(255,255,255,.98) 0,rgba(255,255,255,.5) 12%,transparent 34%),
-      radial-gradient(ellipse at 38% 34%,rgba(247,244,234,.64),rgba(216,211,198,.24) 48%,rgba(151,151,143,.08) 76%,rgba(255,255,255,.02));
-    border: .65px solid rgba(255,252,242,.66);
-    box-shadow:inset -4px -3px 7px rgba(178,174,164,.2),inset 2px 2px 4px rgba(255,255,255,.26),0 0 10px rgba(255,250,237,.13);
-    animation: saturn-breathe 5.8s ease-in-out infinite;
-  }
-  .elsewhere-cursor .cursor-earth:before {
-    content:""; position:absolute; z-index:-1; left:-11px; top:3px; width:39px; height:12px;
-    border:1px solid rgba(247,242,229,.64); border-left-color:rgba(244,239,225,.18); border-right-color:rgba(244,239,225,.28);
-    border-radius:50%; transform:rotate(-24deg);
-    box-shadow:0 0 7px rgba(255,250,238,.13),inset 0 0 4px rgba(255,255,255,.12);
-    animation:saturn-ring-drift 11s ease-in-out infinite;
-  }
-  .elsewhere-cursor .cursor-earth:after {
-    content:""; position:absolute; left:2px; top:3px; width:13px; height:10px; border-radius:50%;
-    background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.08) 48%,transparent 76%);
-    filter:blur(.25px);
-  }
-  .cursor-moon-orbit { position:absolute; inset:-7px; border-radius:50%; animation:moon-orbit 7.4s linear infinite; }
-  .cursor-moon-orbit:before { content:""; position:absolute; width:3px; height:3px; left:50%; top:-1px; border-radius:50%; background:rgba(255,252,241,.94); box-shadow:0 0 5px 1px rgba(255,248,226,.42); }
-  .elsewhere-cursor.is-hover { transform:translate3d(-50%,-50%,0) scale(1.16); }
-  .elsewhere-cursor.is-hover .cursor-moon-orbit { animation-duration:4.8s; }
-  .elsewhere-cursor.is-down { transform:translate3d(-50%,-50%,0) scale(.92); }
+  .cursor-hero { display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 0 5px rgba(255,249,235,.2)); }
+  .cursor-hero .hero-cape { transform-origin:27px 22px; animation:cloak-flow 1.25s ease-in-out infinite; }
+  .cursor-hero .hero-aura { transform-origin:27px 22px; animation:cloak-aura 1.25s ease-in-out infinite; }
+  .elsewhere-cursor.is-hover { filter:brightness(1.14); }
+  .elsewhere-cursor.is-down { transform:translate3d(-50%,-50%,0) rotate(var(--flight-angle,0deg)) scale(.88); }
+  .elsewhere-cursor.is-down .cursor-hero { filter:drop-shadow(0 0 9px rgba(255,250,237,.48)); }
 }
-@keyframes moon-orbit { to { transform:rotate(360deg); } }
-@keyframes saturn-ring-drift { 0%,100%{transform:rotate(-24deg) scaleX(1)} 50%{transform:rotate(-19deg) scaleX(1.045)} }
-@keyframes saturn-breathe { 0%,100%{filter:brightness(.96)} 50%{filter:brightness(1.08)} }
+@keyframes cloak-flow { 0%,100%{transform:translate(0,0) scaleY(1)} 50%{transform:translate(-1.5px,1px) scaleY(.94)} }
+@keyframes cloak-aura { 0%,100%{opacity:.18;transform:translateX(0)} 50%{opacity:.34;transform:translateX(-2px)} }
 /* A soft celestial bloom: no hard-edged click circle */
 .click-flare { position:fixed; z-index:10000; left:0; top:0; width:1px; height:1px; pointer-events:none; }
 .click-flare:before { content:""; position:absolute; left:0; top:0; width:54px; height:54px; border-radius:50%; transform:translate(-50%,-50%) scale(.28); background:radial-gradient(circle,rgba(255,255,248,.34) 0,rgba(255,251,235,.16) 19%,rgba(236,231,215,.075) 42%,transparent 72%); filter:blur(5px); animation:flare-bloom 1.25s cubic-bezier(.16,.72,.2,1) forwards; }
@@ -1718,7 +1697,7 @@ body,main{background:#090d11}
       const cursor = document.createElement('div');
       cursor.className = 'elsewhere-cursor';
       cursor.setAttribute('aria-hidden', 'true');
-      cursor.innerHTML = '<span class="cursor-earth"><span class="cursor-moon-orbit"></span></span>';
+      cursor.innerHTML = '<svg class="cursor-hero" viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cloak-shimmer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf5" stop-opacity=".68"/><stop offset=".55" stop-color="#e9e5d9" stop-opacity=".24"/><stop offset="1" stop-color="#d7d4ca" stop-opacity=".04"/></linearGradient><filter id="hero-soft"><feGaussianBlur stdDeviation="1.15"/></filter></defs><path class="hero-aura" d="M23 21 C15 17 8 13 2 8 C5 21 8 31 17 37 C21 34 25 29 30 25Z" fill="#f5f0e4" opacity=".22" filter="url(#hero-soft)"/><path class="hero-cape" d="M25 20 C17 16 10 11 2 7 C6 18 7 30 17 39 C23 35 28 29 34 24Z" fill="url(#cloak-shimmer)" stroke="#fffaf0" stroke-opacity=".38" stroke-width=".65"/><path d="M19 22 C13 21 9 18 5 14 C9 25 12 31 18 34" fill="none" stroke="#fffdf5" stroke-opacity=".28" stroke-width=".7"/><circle cx="39" cy="11" r="4.1" fill="#fffdf5" fill-opacity=".78" stroke="#fff" stroke-opacity=".72" stroke-width=".7"/><path d="M35 16 C31 17 26 19 21 21 C27 25 34 26 41 21 L45 16 C42 15 38 15 35 16Z" fill="#f5f1e8" fill-opacity=".62" stroke="#fffdf5" stroke-opacity=".56" stroke-width=".7"/><path d="M33 18 L24 14 L20 13 M42 18 L49 15 L53 14" fill="none" stroke="#fffdf5" stroke-opacity=".7" stroke-width="1.15" stroke-linecap="round"/><path d="M34 23 L28 31 L23 34 M40 23 L46 29 L51 31" fill="none" stroke="#eee9dc" stroke-opacity=".66" stroke-width="1.45" stroke-linecap="round"/><path d="M44 16 L55 13" fill="none" stroke="#fffdf5" stroke-opacity=".3" stroke-width=".6"/></svg>';
       document.body.appendChild(cursor);
       document.body.classList.add('has-elsewhere-cursor');
 
@@ -1788,10 +1767,14 @@ body,main{background:#090d11}
       }
 
       let cursorFrame = null;
-      let cursorX = -100, cursorY = -100;
+      let cursorX = -100, cursorY = -100, previousCursorX = null, previousCursorY = null;
       window.addEventListener('pointermove', event => {
         cursorX = event.clientX;
         cursorY = event.clientY;
+        const dx = previousCursorX === null ? 1 : cursorX - previousCursorX;
+        const dy = previousCursorY === null ? 0 : cursorY - previousCursorY;
+        if (Math.hypot(dx, dy) > 1.2) cursor.style.setProperty('--flight-angle', (Math.atan2(dy, dx) * 180 / Math.PI) + 'deg');
+        previousCursorX = cursorX; previousCursorY = cursorY;
         if (cursorFrame) cancelAnimationFrame(cursorFrame);
         cursorFrame = requestAnimationFrame(() => {
           cursor.style.left = cursorX + 'px';
