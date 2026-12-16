@@ -2203,6 +2203,45 @@ body,main{background:#090d11}
   .enter-portal .enter-gateway:hover:before{animation:none!important}
 }
 
+
+/* A single vertical pearl laser sweeps down from the threshold */
+@keyframes portalLaserSweep{
+  0%{transform:scaleY(0);opacity:0}
+  8%{opacity:1}
+  24%{transform:scaleY(1);opacity:.96}
+  42%{transform:scaleY(1);opacity:.72}
+  58%{transform:scaleY(0);opacity:0}
+  100%{transform:scaleY(0);opacity:0}
+}
+.enter-portal .enter-path{
+  width:54px!important;height:108px!important;margin-top:0!important;
+  transform:none!important;transform-origin:top center!important;
+}
+.enter-portal .enter-path:before{
+  content:""!important;position:absolute!important;top:0!important;left:50%!important;
+  width:1px!important;height:100%!important;border-radius:100%!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.98) 0%,rgba(247,252,255,.88) 28%,rgba(231,243,252,.42) 72%,transparent 100%)!important;
+  box-shadow:0 0 2px rgba(255,255,255,.9),0 0 7px 1px rgba(233,246,255,.48),0 0 16px 2px rgba(220,239,252,.2)!important;
+  filter:blur(.35px)!important;opacity:0!important;transform:scaleY(0)!important;
+  transform-origin:top center!important;animation:none!important;
+}
+.enter-portal .enter-path:after{
+  content:""!important;position:absolute!important;top:0!important;left:calc(50% - 4px)!important;
+  width:9px!important;height:100%!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(231,244,255,.08) 48%,transparent)!important;
+  filter:blur(5px)!important;opacity:0!important;transform:scaleY(0)!important;
+  transform-origin:top center!important;
+}
+.enter-portal .enter-gateway:hover ~ .enter-path:before,
+.enter-portal .enter-gateway:hover ~ .enter-path:after{
+  animation:portalLaserSweep .82s cubic-bezier(.18,.72,.22,1) .08s 1 both!important;
+}
+@media(max-width:760px){.enter-portal .enter-path{width:48px!important;height:92px!important}}
+@media(prefers-reduced-motion:reduce){
+ .enter-portal .enter-gateway:hover ~ .enter-path:before,
+ .enter-portal .enter-gateway:hover ~ .enter-path:after{animation:none!important}
+}
+
 </style>
 </head>
 
