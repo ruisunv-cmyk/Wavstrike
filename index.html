@@ -2829,102 +2829,106 @@ body,main{background:#090d11}
     }, { passive: true });
 
 
-    // Weightless title: letters drift across the hero, then gather around the portal.
+    // Weightless title: free drift, luminous impacts, and decisive orbital attraction.
     (() => {
       const wordmark = document.querySelector('.hero-wordmark');
       const letters = wordmark ? [...wordmark.querySelectorAll('.hero-letter')] : [];
-      const hero = document.querySelector('.hero');
       const gateway = document.querySelector('.enter-gateway');
       const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!wordmark || !letters.length || !hero || !finePointer || reducedMotion) return;
+      if (!wordmark || !letters.length || !finePointer || reducedMotion) return;
 
-      let pointer = { x: -1000, y: -1000, vx: 0, vy: 0, active: false };
-      let previous = { x: -1000, y: -1000 };
-      let items = [];
-      let frame = 0;
-      let lastTime = 0;
-      const random = (min, max) => min + Math.random() * (max - min);
-      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-      const smooth = v => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
+      let pointer = { x:-1000, y:-1000, vx:0, vy:0, active:false };
+      let previous = { x:-1000, y:-1000 }, items = [], frame = 0, lastTime = 0;
+      const random = (a,b) => a + Math.random() * (b-a);
+      const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+      const smooth = v => { v=clamp(v,0,1); return v*v*(3-2*v); };
 
       function measure() {
-        const w = window.innerWidth, h = window.innerHeight;
-        items = letters.map((el, index) => {
-          const rect = el.getBoundingClientRect();
-          const targetX = rect.left + rect.width / 2;
-          const targetY = rect.top + rect.height / 2;
-          const angle = random(-155, 155);
-          const edge = Math.random();
-          const x = edge < .5 ? random(18, w - 18) : (Math.random() < .5 ? random(12, w * .18) : random(w * .82, w - 12));
-          const y = random(35, h - 35);
-          return {
-            el, index, x: x - targetX, y: y - targetY, angle,
-            vx: random(-.12, .12), vy: random(-.12, .12), va: random(-.025, .025),
-            scatterX: x - targetX, scatterY: y - targetY, scatterA: angle,
-            phase: random(0, Math.PI * 2), drift: random(3, 11)
-          };
+        const w=innerWidth,h=innerHeight;
+        items=letters.map((el,index)=>{
+          const rect=el.getBoundingClientRect(), bx=rect.left+rect.width/2, by=rect.top+rect.height/2;
+          const side=Math.random();
+          const sx=side<.48?random(20,w-20):(Math.random()<.5?random(12,w*.2):random(w*.8,w-12));
+          const sy=random(42,h-42), a=random(-155,155);
+          return {el,index,bx,by,x:sx-bx,y:sy-by,vx:random(-.65,.65),vy:random(-.55,.55),angle:a,va:random(-.16,.16),
+            scatterA:a,phase:random(0,Math.PI*2),rate:random(.00028,.00072),radius:Math.max(13,rect.width*.34),glow:0};
         });
-        items.forEach(item => item.el.style.transform =
-          'translate3d(' + item.x + 'px,' + item.y + 'px,0) rotate(' + item.angle + 'deg)');
+        items.forEach(o=>o.el.style.transform='translate3d('+o.x+'px,'+o.y+'px,0) rotate('+o.angle+'deg)');
       }
 
       function attraction() {
-        const title = wordmark.getBoundingClientRect();
-        const titleX = title.left + title.width / 2;
-        const titleY = title.top + title.height / 2;
-        const door = gateway ? gateway.getBoundingClientRect() : title;
-        const doorX = door.left + door.width / 2;
-        const doorY = door.top + door.height / 2;
-        const dTitle = Math.hypot(pointer.x - titleX, pointer.y - titleY);
-        const dDoor = Math.hypot(pointer.x - doorX, pointer.y - doorY);
-        const distance = Math.min(dTitle, dDoor);
-        return pointer.active ? 1 - smooth((distance - 100) / 430) : 0;
+        const title=wordmark.getBoundingClientRect(), tx=title.left+title.width/2, ty=title.top+title.height/2;
+        const door=gateway?gateway.getBoundingClientRect():title, dx=door.left+door.width/2, dy=door.top+door.height/2;
+        const d=Math.min(Math.hypot(pointer.x-tx,pointer.y-ty),Math.hypot(pointer.x-dx,pointer.y-dy));
+        return pointer.active?1-smooth((d-95)/460):0;
+      }
+
+      function collide() {
+        for(let i=0;i<items.length;i++) for(let j=i+1;j<items.length;j++) {
+          const a=items[i],b=items[j], dx=(a.bx+a.x)-(b.bx+b.x),dy=(a.by+a.y)-(b.by+b.y);
+          const dist=Math.hypot(dx,dy)||.001, min=a.radius+b.radius;
+          if(dist>=min) continue;
+          const nx=dx/dist,ny=dy/dist,overlap=min-dist;
+          a.x+=nx*overlap*.5; a.y+=ny*overlap*.5; b.x-=nx*overlap*.5; b.y-=ny*overlap*.5;
+          const closing=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;
+          if(closing<0) {
+            const impulse=-closing*.72;
+            a.vx+=nx*impulse*.5; a.vy+=ny*impulse*.5;
+            b.vx-=nx*impulse*.5; b.vy-=ny*impulse*.5;
+          }
+          a.glow=Math.max(a.glow,.9); b.glow=Math.max(b.glow,.9);
+        }
       }
 
       function animate(time) {
-        const dt = Math.min(2.2, Math.max(.5, (time - (lastTime || time)) / 16.67));
-        lastTime = time;
-        const gather = attraction();
-        wordmark.classList.toggle('is-gathered', gather > .72);
+        const dt=Math.min(2,Math.max(.5,(time-(lastTime||time))/16.67)); lastTime=time;
+        const gather=attraction(), gathered=gather>.76;
+        wordmark.classList.toggle('is-gathered',gathered);
 
-        items.forEach(item => {
-          const bob = Math.sin(time * .00042 + item.phase) * item.drift * (1 - gather);
-          const swirl = Math.cos(time * .00031 + item.phase) * 2.8 * (1 - gather);
-          const pointerWake = gather * clamp(Math.hypot(pointer.vx, pointer.vy) / 34, 0, 1);
-          const wakeX = pointerWake * clamp((item.index - 4) * 1.35, -6, 6);
-          const wakeY = pointerWake * Math.sin(item.phase + time * .001) * 5;
-          const targetX = item.scatterX * (1 - gather) + wakeX;
-          const targetY = item.scatterY * (1 - gather) + bob + wakeY;
-          const targetA = item.scatterA * (1 - gather) + swirl;
-
-          const stiffness = .018 + gather * .045;
-          item.vx += (targetX - item.x) * stiffness * dt;
-          item.vy += (targetY - item.y) * stiffness * dt;
-          item.va += (targetA - item.angle) * stiffness * dt;
-          const damping = Math.pow(.82, dt);
-          item.vx *= damping; item.vy *= damping; item.va *= damping;
-          item.x += item.vx * dt; item.y += item.vy * dt; item.angle += item.va * dt;
-          item.el.style.transform = 'translate3d(' + item.x.toFixed(2) + 'px,' + item.y.toFixed(2) + 'px,0) rotate(' + item.angle.toFixed(2) + 'deg)';
+        items.forEach(o=>{
+          if(gather>.015) {
+            // Strong, monotonic convergence: no spring overshoot or rubber-band bounce.
+            const pull=1-Math.exp(-(0.095+gather*.19)*dt);
+            o.x+=(0-o.x)*pull; o.y+=(0-o.y)*pull; o.angle+=(0-o.angle)*pull;
+            o.vx*=Math.pow(.48,dt); o.vy*=Math.pow(.48,dt); o.va*=Math.pow(.5,dt);
+          } else {
+            // Continuous low-gravity drift with changing orbital currents.
+            const t=time*o.rate+o.phase;
+            o.vx+=(Math.sin(t*1.17)+Math.cos(t*.63)*.62)*.035*dt;
+            o.vy+=(Math.cos(t*.91)+Math.sin(t*.57)*.7)*.031*dt;
+            o.va+=Math.sin(t*.72)*.0025*dt;
+            o.vx*=Math.pow(.997,dt); o.vy*=Math.pow(.997,dt); o.va*=Math.pow(.994,dt);
+            o.x+=o.vx*dt*2.1; o.y+=o.vy*dt*2.1; o.angle+=o.va*dt;
+            const sx=o.bx+o.x, sy=o.by+o.y, pad=o.radius+5;
+            if(sx<pad){o.x=pad-o.bx;o.vx=Math.abs(o.vx)*.82;o.glow=Math.max(o.glow,.65)}
+            if(sx>innerWidth-pad){o.x=innerWidth-pad-o.bx;o.vx=-Math.abs(o.vx)*.82;o.glow=Math.max(o.glow,.65)}
+            if(sy<pad){o.y=pad-o.by;o.vy=Math.abs(o.vy)*.82;o.glow=Math.max(o.glow,.65)}
+            if(sy>innerHeight-pad){o.y=innerHeight-pad-o.by;o.vy=-Math.abs(o.vy)*.82;o.glow=Math.max(o.glow,.65)}
+          }
+          o.glow*=Math.pow(.91,dt);
         });
-        pointer.vx *= .86; pointer.vy *= .86;
-        frame = requestAnimationFrame(animate);
+
+        if(gather<.12) collide();
+        items.forEach(o=>{
+          o.el.style.transform='translate3d('+o.x.toFixed(2)+'px,'+o.y.toFixed(2)+'px,0) rotate('+o.angle.toFixed(2)+'deg)';
+          const glow=o.glow;
+          o.el.style.textShadow=glow>.025?'0 0 '+(8+glow*22)+'px rgba(235,246,255,'+(glow*.82)+'),0 0 '+(24+glow*38)+'px rgba(205,231,255,'+(glow*.42)+')':'';
+        });
+        pointer.vx*=.82; pointer.vy*=.82;
+        frame=requestAnimationFrame(animate);
       }
 
-      window.addEventListener('pointermove', event => {
-        pointer.vx = event.clientX - previous.x;
-        pointer.vy = event.clientY - previous.y;
-        previous = { x: event.clientX, y: event.clientY };
-        pointer.x = event.clientX; pointer.y = event.clientY; pointer.active = true;
-      }, { passive: true });
-      window.addEventListener('pointerleave', () => { pointer.active = false; });
-      window.addEventListener('resize', () => { measure(); }, { passive: true });
-
-      measure();
-      frame = requestAnimationFrame(animate);
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
-        else if (!frame) { lastTime = 0; frame = requestAnimationFrame(animate); }
+      window.addEventListener('pointermove',e=>{
+        pointer.vx=e.clientX-previous.x; pointer.vy=e.clientY-previous.y;
+        previous={x:e.clientX,y:e.clientY}; pointer.x=e.clientX; pointer.y=e.clientY; pointer.active=true;
+      },{passive:true});
+      window.addEventListener('pointerleave',()=>{pointer.active=false});
+      window.addEventListener('resize',measure,{passive:true});
+      measure(); frame=requestAnimationFrame(animate);
+      document.addEventListener('visibilitychange',()=>{
+        if(document.hidden){cancelAnimationFrame(frame);frame=0}
+        else if(!frame){lastTime=0;frame=requestAnimationFrame(animate)}
       });
     })();
 
