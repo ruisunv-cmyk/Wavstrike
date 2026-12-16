@@ -1751,6 +1751,72 @@ body,main{background:#090d11}
  .enter-portal .enter-gateway:before,.enter-portal .enter-gateway b{transition:none}
 }
 
+
+/* A path of luminous stepping stones unfolds from the threshold */
+.hero .enter.enter-portal{
+  width:118px;height:164px;margin:18px auto 0;padding:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:0;overflow:visible;opacity:1;
+}
+.enter-portal .enter-gateway{
+  flex:0 0 48px;width:34px;height:48px;
+}
+.enter-portal .enter-path{
+  position:relative;display:block;width:100px;height:91px;
+  margin-top:0;pointer-events:none;
+  transform:perspective(130px) rotateX(48deg) scaleY(.9);
+  transform-origin:top center;
+}
+.enter-portal .enter-path i{
+  position:absolute;display:block;height:5px;border-radius:50%;
+  background:rgba(255,244,205,.92);
+  opacity:0;filter:blur(1.5px);
+  box-shadow:0 0 5px 2px rgba(255,240,192,.5),0 0 13px 5px rgba(255,225,164,.22);
+  transform:translateY(-8px) scale(.55);
+  transition:opacity .85s ease,transform 1.15s cubic-bezier(.16,.72,.18,1),filter .9s ease,box-shadow .9s ease;
+}
+.enter-portal .enter-path i:nth-child(1){left:47px;top:2px;width:7px}
+.enter-portal .enter-path i:nth-child(2){left:39px;top:12px;width:9px}
+.enter-portal .enter-path i:nth-child(3){left:53px;top:12px;width:8px}
+.enter-portal .enter-path i:nth-child(4){left:30px;top:25px;width:12px}
+.enter-portal .enter-path i:nth-child(5){left:47px;top:24px;width:13px}
+.enter-portal .enter-path i:nth-child(6){left:65px;top:26px;width:11px}
+.enter-portal .enter-path i:nth-child(7){left:23px;top:40px;width:13px}
+.enter-portal .enter-path i:nth-child(8){left:41px;top:39px;width:15px}
+.enter-portal .enter-path i:nth-child(9){left:62px;top:41px;width:14px}
+.enter-portal .enter-path i:nth-child(10){left:80px;top:42px;width:11px}
+.enter-portal .enter-path i:nth-child(11){left:14px;top:56px;width:15px}
+.enter-portal .enter-path i:nth-child(12){left:35px;top:55px;width:17px}
+.enter-portal .enter-path i:nth-child(13){left:58px;top:56px;width:17px}
+.enter-portal .enter-path i:nth-child(14){left:82px;top:57px;width:15px}
+.enter-portal .enter-path i:nth-child(15){left:4px;top:73px;width:17px}
+.enter-portal .enter-path i:nth-child(16){left:28px;top:72px;width:19px}
+.enter-portal .enter-path i:nth-child(17){left:54px;top:73px;width:19px}
+.enter-portal .enter-path i:nth-child(18){left:81px;top:73px;width:17px}
+.enter-portal .enter-path:before{
+  content:"";position:absolute;inset:0 5px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,245,211,.18),rgba(255,230,180,.1) 35%,transparent 76%);
+  filter:blur(9px);opacity:0;transition:opacity 1.1s ease;
+}
+.enter-portal:hover .enter-path i,.enter-portal.is-near .enter-path i{
+  opacity:.9;transform:translateY(0) scale(1);
+  filter:blur(.5px);
+}
+.enter-portal:hover .enter-path i:nth-child(3n),.enter-portal.is-near .enter-path i:nth-child(3n){
+  opacity:1;box-shadow:0 0 7px 3px rgba(255,246,211,.75),0 0 20px 8px rgba(255,225,164,.38);
+}
+.enter-portal:hover .enter-path:before,.enter-portal.is-near .enter-path:before{opacity:1}
+.enter-portal:hover .enter-gateway:before,.enter-portal.is-near .enter-gateway:before{
+  opacity:1;transform:scale(1.35);filter:blur(16px)
+}
+@media(max-width:760px){
+ .hero .enter.enter-portal{width:112px;height:150px;margin-top:15px}
+ .enter-portal .enter-path{transform:perspective(130px) rotateX(48deg) scaleY(.82)}
+}
+@media(prefers-reduced-motion:reduce){
+ .enter-portal .enter-path i{transition:none}
+}
+
 </style>
 </head>
 
@@ -1789,7 +1855,7 @@ body,main{background:#090d11}
       
       <button class="enter enter-portal" id="enterButton" aria-label="Step inside ELSEWHERE">
         <span class="enter-gateway" aria-hidden="true"><i></i><b></b></span>
-        <span class="enter-label">ENTER</span>
+        <span class="enter-path" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       </button>
     </div>
 
