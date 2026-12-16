@@ -1104,24 +1104,28 @@ body,main{background:#090d11}
 .pointer-field{position:fixed;z-index:4;pointer-events:none;left:var(--px,-200px);top:var(--py,-200px);width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(169,197,196,.075),transparent 68%);opacity:0;transition:opacity .5s}
 .pointer-field.active{opacity:1}
 
-/* ELSEWHERE signature cursor — THE LITTLE ORBIT + COMET TRAIL */
+/* ELSEWHERE — a small, translucent Earth */
 @media (hover:hover) and (pointer:fine) {
   body.has-elsewhere-cursor, body.has-elsewhere-cursor * { cursor:none !important; }
-  .elsewhere-trail { position:fixed; inset:0; width:100%; height:100%; z-index:9998; pointer-events:none; opacity:.92; }
-  .elsewhere-cursor {
-    position:fixed; left:0; top:0; z-index:9999; width:38px; height:38px;
-    pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0);
-    transition:opacity .35s ease, transform .35s ease; will-change:left,top,transform;
-  }
+  .elsewhere-trail { position:fixed; inset:0; width:100%; height:100%; z-index:9998; pointer-events:none; opacity:.9; }
+  .elsewhere-cursor { position:fixed; left:0; top:0; z-index:9999; width:28px; height:28px; pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0); transition:opacity .35s ease, transform .35s ease; will-change:left,top,transform; }
   .elsewhere-cursor.is-visible{opacity:1}
-  .elsewhere-cursor .cursor-orbit { position:absolute; inset:8px 2px; border:1px solid rgba(218,226,224,.76); border-radius:50%; transform:rotate(-28deg); }
-  .elsewhere-cursor .cursor-core { position:absolute; width:5px; height:5px; left:16.5px; top:16.5px; border-radius:50%; background:#f1eee5; box-shadow:0 0 7px 1px rgba(219,228,230,.32); }
-  .elsewhere-cursor .cursor-satellite { position:absolute; width:3px; height:3px; left:17.5px; top:17.5px; border-radius:50%; background:rgba(218,229,226,.92); transform-origin:1.5px 1.5px; animation=littleOrbit 6.5s linear infinite; }
-  .elsewhere-cursor .cursor-tail { position:absolute; width:12px; height:1px; left:25px; top:8px; background:linear-gradient(90deg,rgba(218,226,224,.28),transparent); transform:rotate(-28deg); transform-origin:left center; }
-  .elsewhere-cursor.is-hover { transform:translate3d(-50%,-50%,0) scale(1.16); }
-  .elsewhere-cursor.is-down { transform:translate3d(-50%,-50%,0) scale(.88); }
+  .elsewhere-cursor .cursor-earth {
+    position:absolute; inset:3px; border-radius:50%; overflow:hidden; opacity:.9;
+    background:radial-gradient(ellipse at 29% 23%,rgba(245,250,244,.72) 0%,rgba(196,218,218,.28) 13%,transparent 33%),radial-gradient(circle at 34% 30%,#789da0 0%,#426c78 38%,#254653 70%,#152d3b 100%);
+    box-shadow:inset -4px -2px 7px rgba(3,15,25,.58),inset 1px 1px 3px rgba(238,248,244,.5);
+  }
+  .elsewhere-cursor .cursor-earth:before {
+    content:""; position:absolute; inset:0; border-radius:50%;
+    background:radial-gradient(ellipse 22% 15% at 31% 36%,rgba(184,194,157,.9) 0 58%,transparent 65%),radial-gradient(ellipse 15% 23% at 61% 28%,rgba(165,187,157,.88) 0 58%,transparent 66%),radial-gradient(ellipse 13% 19% at 67% 64%,rgba(173,190,160,.82) 0 54%,transparent 63%),radial-gradient(ellipse 18% 12% at 34% 72%,rgba(158,181,157,.76) 0 55%,transparent 65%);
+    filter:blur(.35px); opacity:.9;
+  }
+  .elsewhere-cursor .cursor-earth:after { content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(112deg,transparent 25%,rgba(5,22,34,.04) 42%,rgba(3,13,24,.55) 100%); box-shadow:inset 0 0 0 .55px rgba(223,238,233,.38); }
+  .elsewhere-cursor.is-hover { transform:translate3d(-50%,-50%,0) scale(1.12); }
+  .elsewhere-cursor.is-down { transform:translate3d(-50%,-50%,0) scale(.94); }
 }
-@keyframes littleOrbit { from { transform:rotate(0deg) translateX(15px); } to { transform:rotate(360deg) translateX(15px); } }
+@media(prefers-reduced-motion:reduce){.elsewhere-trail{display:none}}
+
 @media(max-width:760px){
  .hero-orbit{width:94vw}.hero-coordinate{top:auto;bottom:105px;left:6vw;font-size:7px}.hero-side-note{display:none}
  .hero h1{font-size:clamp(72px,18vw,138px)}
@@ -1682,7 +1686,7 @@ body,main{background:#090d11}
       const cursor = document.createElement('div');
       cursor.className = 'elsewhere-cursor';
       cursor.setAttribute('aria-hidden', 'true');
-      cursor.innerHTML = '<span class="cursor-orbit"></span><span class="cursor-core"></span><span class="cursor-satellite"></span><span class="cursor-tail"></span>';
+      cursor.innerHTML = '<span class="cursor-earth"></span>';
       document.body.appendChild(cursor);
       document.body.classList.add('has-elsewhere-cursor');
 
@@ -1727,8 +1731,12 @@ body,main{background:#090d11}
           const progress = i / trailPoints.length;
           trailContext.beginPath();
           trailContext.moveTo(a.x, a.y); trailContext.lineTo(b.x, b.y);
-          trailContext.lineCap = 'round'; trailContext.lineWidth = .45 + progress * 1.15;
-          trailContext.strokeStyle = 'rgba(222,231,229,' + (progress * .34) + ')';
+          trailContext.lineCap = 'round'; trailContext.lineWidth = .35 + progress * 2.0;
+          const glow = trailContext.createLinearGradient(a.x, a.y, b.x, b.y);
+          glow.addColorStop(0, 'rgba(185,211,214,0)');
+          glow.addColorStop(1, 'rgba(218,234,231,' + (progress * .42) + ')');
+          trailContext.strokeStyle = glow;
+          trailContext.shadowColor = 'rgba(175,211,216,.28)'; trailContext.shadowBlur = 5;
           trailContext.shadowColor = 'rgba(210,226,226,.22)'; trailContext.shadowBlur = 3;
           trailContext.stroke();
         }
