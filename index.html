@@ -2420,6 +2420,16 @@ body,main{background:#090d11}
     .nav .brand{display:flex;align-items:center;gap:0;font-size:0;letter-spacing:0;line-height:0;width:auto}
     .nav .brand img{display:block;width:auto;height:19px;max-width:none;object-fit:contain;opacity:.94}
     @media (max-width:760px){.nav .brand img{height:16px}}
+
+    /* WAVSTRIKE ambient sound — a single discreet control, no visible player */
+    .sound-control{position:fixed;right:30px;bottom:27px;z-index:90;width:34px;height:34px;padding:0;border:0;background:transparent;color:rgba(246,249,249,.72);display:grid;place-items:center;cursor:pointer;opacity:.76;transition:opacity .35s ease,color .35s ease}
+    .sound-control:hover,.sound-control:focus-visible{opacity:1;color:#fff;outline:none}
+    .sound-control svg{width:17px;height:17px;display:block;overflow:visible}
+    .sound-control .sound-wave{opacity:0;transition:opacity .25s ease}
+    .sound-control.is-playing .sound-wave{opacity:.9}
+    .sound-control.is-playing .sound-off{opacity:0}
+    .sound-control .sound-off{opacity:.9;transition:opacity .25s ease}
+    @media(max-width:760px){.sound-control{right:18px;bottom:18px;width:32px;height:32px}}
 </style>
 </head>
 
@@ -3145,6 +3155,38 @@ body,main{background:#090d11}
         showHome(false);
       }
     });
+  </script>
+
+  <audio id="ambientAudio" src="weightless-contemplation.mp3" preload="none" loop></audio>
+  <button class="sound-control" id="soundControl" type="button" aria-label="Play background music" aria-pressed="false" title="Sound">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 10v4h3l4 3V7l-4 3H4Z"/>
+      <path class="sound-wave" d="M15 9.2a4 4 0 0 1 0 5.6M17.7 6.7a7.5 7.5 0 0 1 0 10.6"/>
+      <path class="sound-off" d="m16 9 5 6m0-6-5 6"/>
+    </svg>
+  </button>
+  <script>
+    (() => {
+      const audio=document.getElementById('ambientAudio');
+      const control=document.getElementById('soundControl');
+      if(!audio || !control) return;
+      audio.volume=.12;
+      const paint=playing=>{
+        control.classList.toggle('is-playing',playing);
+        control.setAttribute('aria-pressed',String(playing));
+        control.setAttribute('aria-label',playing?'Pause background music':'Play background music');
+      };
+      control.addEventListener('click',async()=>{
+        if(audio.paused){
+          try{await audio.play();paint(true)}catch(e){paint(false)}
+        }else{
+          audio.pause();paint(false);
+        }
+      });
+      audio.addEventListener('pause',()=>paint(false));
+      audio.addEventListener('play',()=>paint(true));
+      audio.addEventListener('ended',()=>paint(false));
+    })();
   </script>
 </body>
 </html>
