@@ -2406,6 +2406,65 @@ body,main{background:#090d11}
   background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(245,251,249,.055) 35%,rgba(8,13,15,.015))!important;
 }
 
+
+/* Living pearl portal: no outline, only a slow moving opalescent presence */
+@keyframes pearlDrift{
+  0%,100%{background-position:18% 10%,82% 88%,50% 0%;opacity:.48;filter:blur(5px)}
+  35%{background-position:72% 34%,24% 58%,50% 0%;opacity:.82;filter:blur(7px)}
+  68%{background-position:38% 82%,76% 18%,50% 0%;opacity:.62;filter:blur(6px)}
+}
+@keyframes pearlBreath{
+  0%,100%{opacity:.58;transform:scale(.97)}
+  50%{opacity:.9;transform:scale(1.025)}
+}
+.enter-portal .enter-gateway{
+  isolation:isolate!important;
+  filter:drop-shadow(0 0 8px rgba(232,244,243,.16))!important;
+}
+.enter-portal .enter-gateway:after{
+  border:0!important;background:none!important;box-shadow:none!important;
+  opacity:0!important;
+}
+.enter-portal .enter-gateway b{
+  position:absolute!important;inset:0!important;z-index:1!important;
+  border:0!important;border-radius:50% 50% 3px 3px!important;
+  background:
+    radial-gradient(ellipse at 50% 22%,rgba(255,255,255,.22),rgba(246,251,250,.07) 36%,transparent 70%),
+    linear-gradient(180deg,rgba(244,251,249,.12),rgba(226,241,239,.035) 56%,rgba(226,241,239,.01))!important;
+  box-shadow:none!important;
+  animation:pearlBreath 6.8s ease-in-out infinite!important;
+  transform-origin:center!important;
+}
+.enter-portal .enter-gateway b:before{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:-5px!important;border:0!important;border-radius:inherit!important;
+  background:
+    radial-gradient(ellipse at 28% 24%,rgba(255,255,255,.78),transparent 37%),
+    radial-gradient(ellipse at 76% 55%,rgba(211,235,237,.52),transparent 42%),
+    radial-gradient(ellipse at 44% 84%,rgba(255,255,255,.34),transparent 36%),
+    linear-gradient(115deg,transparent 18%,rgba(255,255,255,.2) 42%,transparent 61%)!important;
+  background-size:150% 150%,160% 160%,150% 150%,220% 100%!important;
+  mix-blend-mode:screen!important;
+  animation:pearlDrift 9s ease-in-out infinite!important;
+  pointer-events:none!important;
+}
+.enter-portal .enter-gateway b:after{
+  content:""!important;position:absolute!important;inset:0!important;
+  border:0!important;border-radius:inherit!important;
+  background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.13),transparent 68%)!important;
+  filter:blur(8px)!important;animation:pearlBreath 5.5s ease-in-out infinite!important;
+}
+.enter-portal .enter-gateway i{
+  width:2px!important;height:2px!important;
+  background:rgba(255,255,255,.82)!important;
+  box-shadow:0 0 5px 2px rgba(245,252,250,.38),0 0 14px 6px rgba(224,243,240,.18)!important;
+}
+.enter-portal .enter-gateway:hover b{animation-duration:3.8s!important}
+.enter-portal .enter-gateway:hover b:before{animation-duration:4.8s!important;opacity:1!important}
+@media(prefers-reduced-motion:reduce){
+ .enter-portal .enter-gateway b,.enter-portal .enter-gateway b:before,.enter-portal .enter-gateway b:after{animation:none!important}
+}
+
 </style>
 </head>
 
