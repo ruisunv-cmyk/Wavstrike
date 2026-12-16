@@ -2469,6 +2469,54 @@ body,main{background:#090d11}
         padding-inline: 2vw;
       }
     }
+
+    /* ELECTRIC CURRENT — a moving light pulse inside every glyph */
+    .hero-wordmark .hero-letter {
+      --electric-delay: calc(var(--letter-index, 0) * -0.31s);
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      background-image: linear-gradient(105deg,
+        rgba(245,251,255,.96) 0%,
+        rgba(245,251,255,.96) 35%,
+        rgba(160,224,255,.22) 43%,
+        rgba(255,255,255,1) 49%,
+        rgba(170,230,255,.98) 51%,
+        rgba(245,251,255,.2) 57%,
+        rgba(245,251,255,.96) 65%,
+        rgba(245,251,255,.96) 100%);
+      background-size: 260% 100%;
+      background-position: 180% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: glyphCurrent 2.8s linear infinite;
+      animation-delay: var(--electric-delay);
+      filter: drop-shadow(0 0 2px rgba(155,220,255,.16));
+    }
+    @keyframes glyphCurrent {
+      0% { background-position: 180% 50%; filter: drop-shadow(0 0 1px rgba(155,220,255,.08)); }
+      42% { filter: drop-shadow(0 0 2px rgba(155,220,255,.18)); }
+      50% { filter: drop-shadow(0 0 7px rgba(185,232,255,.72)); }
+      58% { filter: drop-shadow(0 0 2px rgba(155,220,255,.18)); }
+      100% { background-position: -80% 50%; filter: drop-shadow(0 0 1px rgba(155,220,255,.08)); }
+    }
+    .hero-wordmark .hero-letter:nth-child(1) { --letter-index: 0; }
+    .hero-wordmark .hero-letter:nth-child(2) { --letter-index: 1; }
+    .hero-wordmark .hero-letter:nth-child(3) { --letter-index: 2; }
+    .hero-wordmark .hero-letter:nth-child(4) { --letter-index: 3; }
+    .hero-wordmark .hero-letter:nth-child(5) { --letter-index: 4; }
+    .hero-wordmark .hero-letter:nth-child(6) { --letter-index: 5; }
+    .hero-wordmark .hero-letter:nth-child(7) { --letter-index: 6; }
+    .hero-wordmark .hero-letter:nth-child(8) { --letter-index: 7; }
+    .hero-wordmark .hero-letter:nth-child(9) { --letter-index: 8; }
+
+    /* Once gathered, the staggered pulses read as one current crossing the word. */
+    .hero-wordmark.is-gathered .hero-letter {
+      animation-duration: 2.15s;
+      animation-delay: calc(var(--letter-index, 0) * .19s);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-wordmark .hero-letter { animation: none !important; background-position: 50% 50%; }
+    }
 </style>
 </head>
 
