@@ -352,18 +352,7 @@
       line-height: 1.9;
     }
 
-    .collection-arrow {
-      justify-self: end;
-      font-size: 22px;
-      color: #b8b6aa;
-      transition: transform .4s;
-    }
-
-    .collection:hover .collection-arrow {
-      transform: translate(5px,-5px);
-    }
-
-    /* CLOSING STATEMENT */
+    .collection:hover /* CLOSING STATEMENT */
 
     .manifesto {
       position: relative;
@@ -651,11 +640,6 @@
         grid-column: 2 / 3;
         grid-row: 2;
         font-size: 11px;
-      }
-
-      .collection-arrow {
-        grid-column: 3;
-        grid-row: 1;
       }
 
       .manifesto { min-height: 390px; }
@@ -1087,7 +1071,6 @@ body,main{background:#090d11}
 .collection-no{font-size:8px;letter-spacing:.24em;color:rgba(229,229,219,.52)}
 .collection h3{font-size:clamp(48px,6.5vw,88px);letter-spacing:-.045em}
 .collection p{max-width:310px;font-size:11px;line-height:2;color:rgba(214,219,214,.66)}
-.collection-arrow{font-size:20px;color:rgba(237,235,224,.8)}
 .interlude{position:relative;min-height:430px;padding:90px 11vw;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 75% 50%,rgba(112,139,145,.14),transparent 36%),#10171c}
 .interlude:before,.interlude:after{content:"";position:absolute;width:48vw;aspect-ratio:1;border:1px solid rgba(225,230,220,.09);border-radius:50%;right:8%;top:50%;transform:translateY(-50%) rotateX(65deg) rotate(-22deg)}
 .interlude:after{width:36vw;right:14%;border-color:rgba(225,230,220,.07);transform:translateY(-50%) rotateX(65deg) rotate(28deg)}
@@ -1151,7 +1134,6 @@ body,main{background:#090d11}
  .collection{grid-template-columns:30px 1fr 25px;gap:12px;min-height:170px;padding:25px 5px}
  .collection h3{grid-column:2;font-size:clamp(44px,11vw,68px)}
  .collection p{grid-column:2;grid-row:3;font-size:10px}
- .collection-arrow{grid-column:3;grid-row:1/3}
  .collection:after{right:10%;width:110px;opacity:.12}
  .interlude{min-height:350px;padding:70px 7vw}
  .interlude:before{width:75vw;right:-5%}.interlude:after{width:58vw;right:2%}
@@ -1377,35 +1359,30 @@ body,main{background:#090d11}
           <span class="collection-no">01</span>
           <h3>Worlds</h3>
           <p>Imaginary places, atmospheric landscapes, architecture and visual universes to get lost in.</p>
-          <span class="collection-arrow">↗</span>
         </a>
 
         <a class="collection reveal" href="#experiments" data-open="experiments">
           <span class="collection-no">02</span>
           <h3>Experiments</h3>
           <p>AI art, creative technology, moving images, sound and ideas made tangible.</p>
-          <span class="collection-arrow">↗</span>
         </a>
 
         <a class="collection reveal" href="#objects" data-open="objects">
           <span class="collection-no">03</span>
           <h3>Objects</h3>
           <p>Thoughtful design, unusual products, inventions and everyday things seen differently.</p>
-          <span class="collection-arrow">↗</span>
         </a>
 
         <a class="collection reveal" href="#elsewhere" data-open="elsewhere">
           <span class="collection-no">04</span>
           <h3>Elsewhere</h3>
           <p>Places, journeys, small discoveries and moments that make the world feel larger.</p>
-          <span class="collection-arrow">↗</span>
         </a>
 
         <a class="collection reveal" href="#thoughts" data-open="thoughts">
           <span class="collection-no">05</span>
           <h3>Thoughts</h3>
           <p>Observations, questions, rabbit holes and ideas that refuse to stay in one category.</p>
-          <span class="collection-arrow">↗</span>
         </a>
       </section>
 
