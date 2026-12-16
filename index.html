@@ -1104,44 +1104,44 @@ body,main{background:#090d11}
 .pointer-field{position:fixed;z-index:4;pointer-events:none;left:var(--px,-200px);top:var(--py,-200px);width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(169,197,196,.075),transparent 68%);opacity:0;transition:opacity .5s}
 .pointer-field.active{opacity:1}
 
-/* ELSEWHERE signature cursor — THE ASTROLABE */
+/* ELSEWHERE signature cursor — THE LITTLE ORBIT */
 @media (hover:hover) and (pointer:fine) {
   body.has-elsewhere-cursor, body.has-elsewhere-cursor * { cursor:none !important; }
   .elsewhere-cursor {
-    position:fixed; left:0; top:0; z-index:9999; width:42px; height:42px;
+    position:fixed; left:0; top:0; z-index:9999; width:38px; height:38px;
     pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0);
-    transition:opacity .4s ease, width .6s cubic-bezier(.2,.7,.2,1), height .6s cubic-bezier(.2,.7,.2,1);
-    will-change:left,top,transform; mix-blend-mode:screen;
+    transition:opacity .35s ease, transform .35s ease;
+    will-change:left,top,transform;
   }
   .elsewhere-cursor.is-visible{opacity:1}
-  .elsewhere-cursor .cursor-orbit,
-  .elsewhere-cursor .cursor-orbit-two{
-    position:absolute; border:1px solid rgba(218,226,211,.66); border-radius:50%;
-    inset:8px 2px; transform:rotate(-34deg);
+  .elsewhere-cursor .cursor-orbit {
+    position:absolute; inset:8px 2px;
+    border:1px solid rgba(218,226,224,.76);
+    border-radius:50%; transform:rotate(-28deg);
   }
-  .elsewhere-cursor .cursor-orbit-two{
-    inset:4px 11px; border-color:rgba(191,207,197,.42); transform:rotate(48deg);
+  .elsewhere-cursor .cursor-core {
+    position:absolute; width:5px; height:5px; left:16.5px; top:16.5px;
+    border-radius:50%; background:#f1eee5;
+    box-shadow:0 0 7px 1px rgba(219,228,230,.32);
   }
-  .elsewhere-cursor .cursor-core{
-    position:absolute; width:4px; height:4px; left:19px; top:19px; border-radius:50%;
-    background:#eee9d9; box-shadow:0 0 8px 2px rgba(219,228,207,.42);
+  .elsewhere-cursor .cursor-satellite {
+    position:absolute; width:3px; height:3px; left:17.5px; top:17.5px;
+    border-radius:50%; background:rgba(218,229,226,.92);
+    transform-origin:1.5px 1.5px;
+    animation=littleOrbit 6.5s linear infinite;
   }
-  .elsewhere-cursor .cursor-satellite{
-    position:absolute; width:4px; height:4px; left:19px; top:19px; border-radius:50%;
-    background:#c9d7cb; box-shadow:0 0 7px rgba(207,225,211,.55);
-    transform-origin:2px 2px; animation:astrolabeOrbit 7s linear infinite;
+  .elsewhere-cursor .cursor-tail {
+    position:absolute; width:12px; height:1px; left:25px; top:8px;
+    background:linear-gradient(90deg,rgba(218,226,224,.28),transparent);
+    transform:rotate(-28deg); transform-origin:left center;
   }
-  .elsewhere-cursor .cursor-tick{
-    position:absolute; width:1px; height:5px; left:20px; top:1px;
-    background:rgba(225,229,214,.72); box-shadow:0 0 5px rgba(225,229,214,.2);
-  }
-  .elsewhere-cursor.is-hover{width:52px;height:52px}
-  .elsewhere-cursor.is-hover .cursor-orbit{border-color:rgba(236,231,211,.9);inset:9px 1px}
-  .elsewhere-cursor.is-hover .cursor-orbit-two{border-color:rgba(201,220,208,.68);inset:5px 13px}
-  .elsewhere-cursor.is-hover .cursor-core{transform:scale(1.35)}
-  .elsewhere-cursor.is-down{transform:translate3d(-50%,-50%,0) scale(.84)}
+  .elsewhere-cursor.is-hover { transform:translate3d(-50%,-50%,0) scale(1.16); }
+  .elsewhere-cursor.is-down { transform:translate3d(-50%,-50%,0) scale(.88); }
 }
-@keyframes astrolabeOrbit{from{transform:rotate(0deg) translateX(17px)}to{transform:rotate(360deg) translateX(17px)}}
+@keyframes littleOrbit {
+  from { transform:rotate(0deg) translateX(15px); }
+  to { transform:rotate(360deg) translateX(15px); }
+}
 @media(max-width:760px){
  .hero-orbit{width:94vw}.hero-coordinate{top:auto;bottom:105px;left:6vw;font-size:7px}.hero-side-note{display:none}
  .hero h1{font-size:clamp(72px,18vw,138px)}
@@ -1261,24 +1261,34 @@ body,main{background:#090d11}
     @media(max-width:760px){.collection-world{min-height:390px;margin-top:28px}.world-caption{left:15px;right:15px;bottom:15px;font-size:6px;letter-spacing:.12em}.specimen{grid-template-columns:1fr;gap:12px;padding:25px 3px}.specimen-no,.specimen-tag{padding:0;text-align:left}.specimen h3{font-size:34px}.specimen-feature h3{font-size:48px}.specimen-list{margin-bottom:65px}}
 
 
-    /* Minimal white brand glyph */
+    /* THE LITTLE ORBIT — original signature mark */
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       white-space: nowrap;
     }
     .brand-symbol {
       display: block;
-      width: 16px;
-      height: 16px;
-      flex: 0 0 16px;
-      fill: #fff;
-      opacity: .96;
+      width: 23px;
+      height: 15px;
+      flex: 0 0 23px;
+      overflow: visible;
+      fill: none;
+      stroke: rgba(235,239,240,.86);
+      stroke-width: .85;
+    }
+    .brand-symbol circle:first-of-type {
+      fill: rgba(245,242,232,.96);
+      stroke: none;
+    }
+    .brand-symbol circle:last-of-type {
+      fill: rgba(205,219,215,.9);
+      stroke: none;
     }
     @media (max-width: 760px) {
-      .brand { gap: 9px; }
-      .brand-symbol { width: 14px; height: 14px; flex-basis: 14px; }
+      .brand { gap: 8px; }
+      .brand-symbol { width: 20px; height: 13px; flex-basis: 20px; }
     }
 
 </style>
@@ -1289,7 +1299,7 @@ body,main{background:#090d11}
   <div class="topline"><span id="progress"></span></div>
 
   <header class="nav" id="nav">
-    <a class="brand" href="#home" aria-label="Elsewhere home" data-home><svg class="brand-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4a9.6 9.6 0 1 0 9.6 9.6A9.6 9.6 0 0 0 12 2.4Zm0 3.1a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Z"/><circle cx="12" cy="12" r="2.35"/><path d="M17.65 3.1 20.9 6.35l-1.5 1.5-3.25-3.25z"/></svg><span>ELSEWHERE</span></a>
+    <a class="brand" href="#home" aria-label="Elsewhere home" data-home><span>ELSEWHERE</span><svg class="brand-symbol" viewBox="0 0 42 26" aria-hidden="true"><ellipse cx="20" cy="13" rx="17" ry="7.2" transform="rotate(-24 20 13)"/><circle cx="20" cy="13" r="2.5"/><circle cx="34.5" cy="5.5" r="1.7"/></svg></a>
 
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation">
       MENU
@@ -1692,7 +1702,7 @@ body,main{background:#090d11}
       const cursor = document.createElement('div');
       cursor.className = 'elsewhere-cursor';
       cursor.setAttribute('aria-hidden', 'true');
-      cursor.innerHTML = '<span class="cursor-orbit"></span><span class="cursor-orbit-two"></span><span class="cursor-core"></span><span class="cursor-satellite"></span><span class="cursor-tick"></span>';
+      cursor.innerHTML = '<span class="cursor-orbit"></span><span class="cursor-core"></span><span class="cursor-satellite"></span><span class="cursor-tail"></span>';
       document.body.appendChild(cursor);
       document.body.classList.add('has-elsewhere-cursor');
 
