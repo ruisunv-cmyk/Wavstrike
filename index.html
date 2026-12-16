@@ -2854,11 +2854,18 @@ body,main{background:#090d11}
       function field() {
         const title=wordmark.getBoundingClientRect();
         const door=gateway?gateway.getBoundingClientRect():title;
-        return {
-          x:(title.left+title.width/2+door.left+door.width/2)/2,
-          y:(title.top+title.height/2+door.top+door.height/2)/2,
-          radius:270
-        };
+        const x=(title.left+title.width/2+door.left+door.width/2)/2;
+        const y=(title.top+title.height/2+door.top+door.height/2)/2;
+        // The closed wordmark itself must fit inside the circular field.
+        // On wide desktop layouts the title is wider, so the field grows with it;
+        // otherwise the wall would push the gathered letters into one another.
+        const titleReach=Math.max(
+          Math.hypot(title.left-x,title.top-y),
+          Math.hypot(title.right-x,title.top-y),
+          Math.hypot(title.left-x,title.bottom-y),
+          Math.hypot(title.right-x,title.bottom-y)
+        );
+        return {x,y,radius:Math.max(270,titleReach+18)};
       }
 
       function measure() {
