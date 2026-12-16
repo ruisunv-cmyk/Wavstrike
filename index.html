@@ -1104,36 +1104,53 @@ body,main{background:#090d11}
 .pointer-field{position:fixed;z-index:4;pointer-events:none;left:var(--px,-200px);top:var(--py,-200px);width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(169,197,196,.075),transparent 68%);opacity:0;transition:opacity .5s}
 .pointer-field.active{opacity:1}
 
-/* ELSEWHERE — a translucent, minimal Saturn */
+/* ELSEWHERE — living miniature Saturn */
 @media (hover:hover) and (pointer:fine) {
   body.has-elsewhere-cursor, body.has-elsewhere-cursor * { cursor:none !important; }
-  .elsewhere-trail { position:fixed; inset:0; width:100%; height:100%; z-index:9998; pointer-events:none; opacity:.68; }
-  .elsewhere-cursor { position:fixed; left:0; top:0; z-index:9999; width:32px; height:32px; pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0); transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1); will-change:left,top,transform; }
+  .elsewhere-trail { position:fixed; inset:0; width:100%; height:100%; z-index:9998; pointer-events:none; opacity:.62; }
+  .elsewhere-cursor { position:fixed; left:0; top:0; z-index:9999; width:42px; height:42px; pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0); transition:opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1); will-change:left,top,transform; }
   .elsewhere-cursor.is-visible{opacity:1}
   .elsewhere-cursor .cursor-earth {
-    position:absolute; left:7px; top:7px; width:18px; height:18px; border-radius:50%; overflow:visible;
-    background:radial-gradient(circle at 32% 27%,rgba(255,255,255,.88),rgba(239,237,228,.34) 42%,rgba(203,198,187,.16) 76%,rgba(255,255,255,.05));
-    border: .6px solid rgba(255,252,242,.72);
-    box-shadow:inset -3px -2px 5px rgba(220,214,201,.16),0 0 8px rgba(255,250,237,.1);
+    position:absolute; left:12px; top:12px; width:18px; height:18px; border-radius:50%; overflow:visible;
+    background:
+      radial-gradient(ellipse at 31% 24%,rgba(255,255,255,.98) 0,rgba(255,255,255,.5) 12%,transparent 34%),
+      radial-gradient(ellipse at 38% 34%,rgba(247,244,234,.64),rgba(216,211,198,.24) 48%,rgba(151,151,143,.08) 76%,rgba(255,255,255,.02));
+    border: .65px solid rgba(255,252,242,.66);
+    box-shadow:inset -4px -3px 7px rgba(178,174,164,.2),inset 2px 2px 4px rgba(255,255,255,.26),0 0 10px rgba(255,250,237,.13);
+    animation: saturn-breathe 5.8s ease-in-out infinite;
   }
   .elsewhere-cursor .cursor-earth:before {
-    content:""; position:absolute; z-index:-1; left:-8px; top:4px; width:34px; height:10px;
-    border:1px solid rgba(244,239,225,.72); border-left-color:rgba(244,239,225,.25); border-right-color:rgba(244,239,225,.3);
+    content:""; position:absolute; z-index:-1; left:-11px; top:3px; width:39px; height:12px;
+    border:1px solid rgba(247,242,229,.64); border-left-color:rgba(244,239,225,.18); border-right-color:rgba(244,239,225,.28);
     border-radius:50%; transform:rotate(-24deg);
-    box-shadow:0 0 5px rgba(255,250,238,.12);
+    box-shadow:0 0 7px rgba(255,250,238,.13),inset 0 0 4px rgba(255,255,255,.12);
+    animation:saturn-ring-drift 11s ease-in-out infinite;
   }
   .elsewhere-cursor .cursor-earth:after {
-    content:""; position:absolute; left:1px; top:2px; width:15px; height:12px; border-radius:50%;
-    background:linear-gradient(145deg,rgba(255,255,255,.32),transparent 72%);
+    content:""; position:absolute; left:2px; top:3px; width:13px; height:10px; border-radius:50%;
+    background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.08) 48%,transparent 76%);
+    filter:blur(.25px);
   }
-  .elsewhere-cursor.is-hover { transform:translate3d(-50%,-50%,0) scale(1.13); }
-  .elsewhere-cursor.is-down { transform:translate3d(-50%,-50%,0) scale(.94); }
+  .cursor-moon-orbit { position:absolute; inset:-7px; border-radius:50%; animation:moon-orbit 7.4s linear infinite; }
+  .cursor-moon-orbit:before { content:""; position:absolute; width:3px; height:3px; left:50%; top:-1px; border-radius:50%; background:rgba(255,252,241,.94); box-shadow:0 0 5px 1px rgba(255,248,226,.42); }
+  .elsewhere-cursor.is-hover { transform:translate3d(-50%,-50%,0) scale(1.16); }
+  .elsewhere-cursor.is-hover .cursor-moon-orbit { animation-duration:4.8s; }
+  .elsewhere-cursor.is-down { transform:translate3d(-50%,-50%,0) scale(.92); }
 }
+@keyframes moon-orbit { to { transform:rotate(360deg); } }
+@keyframes saturn-ring-drift { 0%,100%{transform:rotate(-24deg) scaleX(1)} 50%{transform:rotate(-19deg) scaleX(1.045)} }
+@keyframes saturn-breathe { 0%,100%{filter:brightness(.96)} 50%{filter:brightness(1.08)} }
 .click-flare { position:fixed; z-index:10000; left:0; top:0; width:1px; height:1px; pointer-events:none; }
-.click-flare:before { content:""; position:absolute; left:0; top:0; width:9px; height:9px; border-radius:50%; transform:translate(-50%,-50%); background:rgba(255,253,244,.95); box-shadow:0 0 8px 2px rgba(255,250,236,.55),0 0 24px 8px rgba(223,226,211,.2); animation:flare-core .72s ease-out forwards; }
-.click-flare:after { content:""; position:absolute; left:0; top:0; width:16px; height:16px; border:1px solid rgba(255,250,235,.72); border-radius:50%; transform:translate(-50%,-50%) scale(.25); box-shadow:0 0 18px rgba(255,250,235,.18); animation:flare-ring .9s cubic-bezier(.16,.7,.2,1) forwards; }
-@keyframes flare-core { 0%{opacity:0;transform:translate(-50%,-50%) scale(.25)} 18%{opacity:1} 100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)} }
-@keyframes flare-ring { 0%{opacity:0;transform:translate(-50%,-50%) scale(.25)} 15%{opacity:.8} 100%{opacity:0;transform:translate(-50%,-50%) scale(5.8)} }
+.click-flare:before { content:""; position:absolute; left:0; top:0; width:7px; height:7px; border-radius:50%; transform:translate(-50%,-50%); background:rgba(255,253,244,.96); box-shadow:0 0 7px 2px rgba(255,250,236,.48),0 0 20px 7px rgba(223,226,211,.18); animation:flare-core .82s ease-out forwards; }
+.click-flare:after { content:""; position:absolute; left:0; top:0; width:18px; height:18px; border:1px solid rgba(255,250,235,.68); border-radius:50%; transform:translate(-50%,-50%) scale(.2); box-shadow:0 0 16px rgba(255,250,235,.16); animation:flare-ring 1.05s cubic-bezier(.16,.7,.2,1) forwards; }
+.click-flare .flare-spark { position:absolute; left:0; top:0; width:2px; height:2px; border-radius:50%; background:rgba(255,252,240,.9); box-shadow:0 0 5px rgba(255,250,235,.65); animation:flare-spark  .72s ease-out forwards; }
+.click-flare .flare-spark:nth-child(1){--sx:-13px;--sy:-8px}
+.click-flare .flare-spark:nth-child(2){--sx:12px;--sy:-11px;animation-delay:.035s}
+.click-flare .flare-spark:nth-child(3){--sx:15px;--sy:7px;animation-delay:.07s}
+.click-flare .flare-spark:nth-child(4){--sx:-10px;--sy:13px;animation-delay:.02s}
+@keyframes flare-spark { 0%{opacity:0;transform:translate(-50%,-50%) scale(.4)} 18%{opacity:.9} 100%{opacity:0;transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) scale(0)} }
+@keyframes flare-core { 0%{opacity:0;transform:translate(-50%,-50%) scale(.2)} 18%{opacity:1} 100%{opacity:0;transform:translate(-50%,-50%) scale(2.4)} }
+@keyframes flare-ring { 0%{opacity:0;transform:translate(-50%,-50%) scale(.2)} 15%{opacity:.72} 100%{opacity:0;transform:translate(-50%,-50%) scale(6.2)} }
 @media(prefers-reduced-motion:reduce){.click-flare{display:none}}
 @media(prefers-reduced-motion:reduce){.elsewhere-trail{display:none}}
 
@@ -1697,7 +1714,7 @@ body,main{background:#090d11}
       const cursor = document.createElement('div');
       cursor.className = 'elsewhere-cursor';
       cursor.setAttribute('aria-hidden', 'true');
-      cursor.innerHTML = '<span class="cursor-earth"></span>';
+      cursor.innerHTML = '<span class="cursor-earth"><span class="cursor-moon-orbit"></span></span>';
       document.body.appendChild(cursor);
       document.body.classList.add('has-elsewhere-cursor');
 
@@ -1804,8 +1821,9 @@ body,main{background:#090d11}
       flare.className = 'click-flare';
       flare.style.left = event.clientX + 'px';
       flare.style.top = event.clientY + 'px';
+      flare.innerHTML = '<i class="flare-spark"></i><i class="flare-spark"></i><i class="flare-spark"></i><i class="flare-spark"></i>';
       document.body.appendChild(flare);
-      window.setTimeout(() => flare.remove(), 950);
+      window.setTimeout(() => flare.remove(), 1100);
     }, { passive: true });
 
     const initial = location.hash.replace('#', '');
