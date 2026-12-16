@@ -1638,6 +1638,34 @@ body,main{background:#090d11}
  .enter-portal .enter-gateway b,.enter-portal .enter-gateway:before{transition:none}
 }
 
+
+/* Geometry correction: keep the arch perfectly frontal; suggest opening without perspective skew */
+.enter-portal .enter-gateway,
+.enter-portal:hover .enter-gateway,
+.enter-portal.is-near .enter-gateway{
+  transform:none!important;
+  perspective:none!important;
+  rotate:none!important;
+  skew:none!important;
+}
+.enter-portal .enter-gateway:before,
+.enter-portal .enter-gateway:after{
+  transform:none!important;
+}
+.enter-portal .enter-gateway:after{
+  border-radius:26px 26px 2px 2px!important;
+}
+.enter-portal .enter-gateway b{
+  transform:none!important;
+  transform-origin:left center;
+}
+.enter-portal:hover .enter-gateway b,
+.enter-portal.is-near .enter-gateway b{
+  /* A quiet sideways glide reads as an opening door without distorting the arch */
+  transform:translateX(13px) scaleX(.68)!important;
+  opacity:.48;
+}
+
 </style>
 </head>
 
