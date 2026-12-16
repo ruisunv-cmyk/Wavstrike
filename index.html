@@ -620,7 +620,7 @@
       }
     }
   
-    /* =======================    /* =================================
+    /* =================================
        ELSEWHERE — HAIRLINE TYPOGRAPHY
        Jost Thin / Ultra-Light
     ================================= */
@@ -645,7 +645,6 @@
       font-weight: 200;
     }
 
-    /* Small upper-left wordmark: delicate and widely tracked */
     .brand,
     .footer-brand {
       font-family: "Jost", Arial, sans-serif;
@@ -654,11 +653,8 @@
       color: rgba(235, 239, 240, 0.76);
     }
 
-    .brand {
-      font-size: 12px;
-    }
+    .brand { font-size: 12px; }
 
-    /* Main title: very thin strokes, generous scale and air */
     .hero h1 {
       font-family: "Jost", Arial, sans-serif;
       font-weight: 100;
@@ -701,7 +697,6 @@
       border-bottom-color: rgba(255,255,255,.9);
     }
 
-    /* Keep all editorial headings light rather than bold */
     .intro h2,
     .collections-head h2,
     .collection h3,
@@ -746,14 +741,17 @@
 
     @media (max-width: 760px) {
       .brand { font-size: 11px; }
-
       .hero h1 {
         font-size: clamp(68px, 17vw, 132px);
         letter-spacing: 0.005em;
       }
     }
 
-v class="grain"></div>
+</style>
+</head>
+
+<body>
+  <div class="grain"></div>
   <div class="topline"><span id="progress"></span></div>
 
   <header class="nav" id="nav">
