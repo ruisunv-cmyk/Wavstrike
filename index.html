@@ -1165,6 +1165,34 @@ body,main{background:#090d11}
 
     /* THE FIVE WORLDS — editorial field notes */
     .collection-world{position:relative;min-height:clamp(340px,48vw,610px);margin:42px 0 0;overflow:hidden;background:#11191d;border:1px solid rgba(230,232,222,.09)}
+    .collection-world {
+      --frame-glow-x: 50%;
+      --frame-glow-y: 50%;
+      transition: border-color .55s ease, box-shadow .55s ease, transform .55s cubic-bezier(.2,.7,.2,1);
+    }
+    .collection-world::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(420px circle at var(--frame-glow-x) var(--frame-glow-y), rgba(170,207,197,.17), rgba(134,174,171,.055) 34%, transparent 72%);
+      transition: opacity .55s ease;
+    }
+    .collection-world.is-awake {
+      border-color: rgba(190,220,208,.42);
+      box-shadow: 0 0 0 1px rgba(190,220,208,.06), 0 18px 65px rgba(95,143,137,.10), inset 0 0 55px rgba(164,203,191,.045);
+      transform: translateY(-2px);
+    }
+    .collection-world.is-awake::before { opacity: 1; }
+    .collection-world.is-awake .world-art {
+      filter: brightness(1.12) saturate(1.08);
+      transition: filter .65s ease;
+    }
+    .collection-world .world-art { transition: filter .65s ease; }
+    .collection-world.is-awake .world-caption { color: rgba(239,241,230,.9); transition: color .45s ease; }
+
     .collection-world:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,12,15,.22),transparent 55%,rgba(7,12,15,.18)),linear-gradient(0deg,rgba(7,12,15,.48),transparent 38%);pointer-events:none}
     .world-art{position:absolute;inset:0;overflow:hidden}
     .world-caption{position:absolute;z-index:2;left:28px;right:28px;bottom:22px;display:flex;justify-content:space-between;gap:20px;font:8px "Inter",sans-serif;letter-spacing:.2em;color:rgba(237,238,229,.66)}
@@ -1523,6 +1551,19 @@ body,main{background:#090d11}
         event.preventDefault(); event.stopPropagation();
         navigateTo(link.dataset.open || link.dataset.section);
       });
+    });
+
+    document.querySelectorAll('.collection-world').forEach(frame => {
+      frame.addEventListener('pointerenter', () => {
+        if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) frame.classList.add('is-awake');
+      });
+      frame.addEventListener('pointermove', event => {
+        if (!frame.classList.contains('is-awake')) return;
+        const rect = frame.getBoundingClientRect();
+        frame.style.setProperty('--frame-glow-x', (event.clientX - rect.left) + 'px');
+        frame.style.setProperty('--frame-glow-y', (event.clientY - rect.top) + 'px');
+      }, { passive: true });
+      frame.addEventListener('pointerleave', () => frame.classList.remove('is-awake'));
     });
 
     const pageReturnHint = document.createElement('div');
