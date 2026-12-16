@@ -2317,6 +2317,55 @@ body,main{background:#090d11}
  .enter-portal .portal-beam{top:40px!important;height:40px!important}
 }
 
+
+/* Softer architectural threshold — let the landscape remain dominant */
+.hero .enter.enter-portal{opacity:.58!important}
+.enter-portal .enter-gateway{
+  width:36px!important;height:50px!important;
+  transform:scale(.94)!important;
+  filter:drop-shadow(0 0 5px rgba(238,246,249,.035))!important;
+  transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter .8s ease!important;
+}
+.enter-portal .enter-gateway:after{
+  border:1px solid rgba(239,245,244,.28)!important;
+  border-bottom-color:rgba(239,245,244,.12)!important;
+  border-radius:19px 19px 1px 1px!important;
+  box-shadow:0 0 7px rgba(236,245,245,.025),inset 0 0 9px rgba(236,245,245,.018)!important;
+  transition:border-color .8s ease,box-shadow .8s ease!important;
+}
+.enter-portal .enter-gateway b{
+  inset:1px 1px 0!important;
+  border:1px solid rgba(239,245,244,.12)!important;
+  border-bottom:0!important;
+  background:linear-gradient(180deg,rgba(232,241,240,.018),rgba(8,12,14,.045) 82%)!important;
+  box-shadow:none!important;
+  transition:transform .95s cubic-bezier(.2,.72,.18,1),background .8s ease,border-color .8s ease!important;
+}
+.enter-portal .enter-gateway i{
+  width:2px!important;height:2px!important;
+  background:rgba(248,251,248,.7)!important;
+  box-shadow:0 0 3px 1px rgba(244,249,247,.18),0 0 8px 3px rgba(225,239,237,.1)!important;
+  transition:box-shadow .8s ease!important;
+}
+.enter-portal .enter-gateway:hover{
+  opacity:1!important;transform:scale(1.01)!important;
+  filter:drop-shadow(0 0 10px rgba(240,248,248,.12))!important;
+}
+.enter-portal .enter-gateway:hover:after{
+  border-color:rgba(248,252,250,.7)!important;
+  box-shadow:0 0 12px rgba(240,248,248,.1),inset 0 0 12px rgba(240,248,248,.04)!important;
+}
+.enter-portal .enter-gateway:hover b{
+  border-color:rgba(248,252,250,.24)!important;
+  background:linear-gradient(180deg,rgba(245,250,248,.055),rgba(8,12,14,.025) 82%)!important;
+}
+.enter-portal .enter-gateway:hover i{
+  box-shadow:0 0 4px 2px rgba(248,252,250,.38),0 0 12px 5px rgba(232,244,243,.2)!important;
+}
+@media(hover:none),(pointer:coarse){
+ .hero .enter.enter-portal{opacity:.68!important}
+}
+
 </style>
 </head>
 
