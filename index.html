@@ -2177,6 +2177,32 @@ body,main{background:#090d11}
   transform:rotateY(-86deg) translateZ(1px)!important;
 }
 
+
+/* Fine pearl light threads descend through the opened portal */
+@keyframes portalLightFall{
+  0%{background-position:50% 0%, 18% -28px, 37% -54px, 63% -12px, 82% -42px;opacity:0}
+  12%{opacity:.92}
+  72%{opacity:.68}
+  100%{background-position:50% 0%, 18% 90px, 37% 112px, 63% 76px, 82% 104px;opacity:0}
+}
+.enter-portal .enter-gateway:before{
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(255,255,255,1) 0%,rgba(255,255,255,.98) 13%,rgba(250,253,255,.88) 31%,rgba(232,243,251,.62) 52%,rgba(213,232,245,.22) 73%,transparent 100%),
+    linear-gradient(180deg,transparent 0%,rgba(255,255,255,.0) 12%,rgba(255,255,255,.78) 46%,rgba(255,255,255,.0) 100%),
+    linear-gradient(180deg,transparent 0%,rgba(255,255,255,.56) 38%,rgba(255,255,255,.0) 100%),
+    linear-gradient(180deg,transparent 0%,rgba(255,255,255,.7) 52%,rgba(255,255,255,.0) 100%),
+    linear-gradient(180deg,transparent 0%,rgba(255,255,255,.5) 34%,rgba(255,255,255,.0) 100%)!important;
+  background-size:100% 100%,1px 100%,1px 100%,1px 100%,1px 100%!important;
+  background-repeat:no-repeat!important;
+  background-position:50% 0%,18% -28px,37% -54px,63% -12px,82% -42px!important;
+}
+.enter-portal .enter-gateway:hover:before{
+  animation:portalLightFall 1.9s cubic-bezier(.3,.05,.55,.95) .12s 2!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .enter-portal .enter-gateway:hover:before{animation:none!important}
+}
+
 </style>
 </head>
 
