@@ -1461,19 +1461,19 @@ body,main{background:#090d11}
   transition:color .7s ease,text-shadow .7s ease;
 }
 .enter-portal:hover,.enter-portal.is-near{opacity:1;transform:translateY(-2px)}
-.enter-portal:hover .enter-gateway:before,.enter-portal.is-near .enter-gateway:before{
+.enter-portal.is-near .enter-gateway:before,.enter-portal.is-near .enter-gateway:before{
   opacity:1;transform:scale(1.2);
 }
-.enter-portal:hover .enter-gateway:after,.enter-portal.is-near .enter-gateway:after{
+.enter-portal.is-near .enter-gateway:after,.enter-portal.is-near .enter-gateway:after{
   border-color:rgba(255,253,240,.88);
   box-shadow:0 0 18px rgba(246,243,222,.2),0 0 42px rgba(232,238,218,.12),inset 0 0 17px rgba(246,243,222,.08);
 }
-.enter-portal:hover .enter-gateway b,.enter-portal.is-near .enter-gateway b{
+.enter-portal.is-near .enter-gateway b,.enter-portal.is-near .enter-gateway b{
   transform:perspective(180px) rotateY(-48deg);
   border-color:rgba(255,252,235,.55);
   background:linear-gradient(90deg,rgba(246,241,218,.2),rgba(9,13,15,.1));
 }
-.enter-portal:hover .enter-gateway i,.enter-portal.is-near .enter-gateway i{
+.enter-portal.is-near .enter-gateway i,.enter-portal.is-near .enter-gateway i{
   left:25px;box-shadow:0 0 6px 3px rgba(255,250,222,.72),0 0 20px 9px rgba(255,244,204,.5);
 }
 .enter-portal:hover .enter-label,.enter-portal.is-near .enter-label{
@@ -1805,7 +1805,7 @@ body,main{background:#090d11}
 .enter-portal:hover .enter-path i:nth-child(3n),.enter-portal.is-near .enter-path i:nth-child(3n){
   opacity:1;box-shadow:0 0 7px 3px rgba(255,246,211,.75),0 0 20px 8px rgba(255,225,164,.38);
 }
-.enter-portal:hover .enter-path:before,.enter-portal.is-near .enter-path:before{opacity:1}
+.enter-portal.is-near .enter-path:before,.enter-portal.is-near .enter-path:before{opacity:1}
 .enter-portal:hover .enter-gateway:before,.enter-portal.is-near .enter-gateway:before{
   opacity:1;transform:scale(1.35);filter:blur(16px)
 }
@@ -1844,10 +1844,10 @@ body,main{background:#090d11}
   box-shadow:0 0 9px rgba(241,248,255,.28),0 0 22px rgba(224,238,252,.12);
   transition:opacity 1.5s ease,filter 1.5s ease,width 1.5s ease;
 }
-.enter-portal:hover .enter-path:before,.enter-portal.is-near .enter-path:before{
+.enter-portal.is-near .enter-path:before{
   opacity:.88;filter:blur(12px);
 }
-.enter-portal:hover .enter-path:after,.enter-portal.is-near .enter-path:after{
+.enter-portal.is-near .enter-path:after,.enter-portal.is-near .enter-path:after{
   opacity:.9;filter:blur(1.6px);width:3px;
 }
 @media(max-width:760px){
@@ -1886,7 +1886,7 @@ body,main{background:#090d11}
 .enter-portal:hover .enter-gateway b,.enter-portal.is-near .enter-gateway b{transform:translateX(17px) scaleX(.34)!important;opacity:.36;background:linear-gradient(90deg,rgba(255,255,255,.58),rgba(232,243,250,.22),rgba(10,17,22,0));box-shadow:0 0 20px rgba(230,242,250,.32),inset 0 0 14px rgba(245,250,253,.22)}
 .enter-portal:hover .enter-gateway i,.enter-portal.is-near .enter-gateway i{box-shadow:0 0 7px 3px rgba(255,255,255,1),0 0 25px 12px rgba(228,241,251,.8)}
 .enter-portal:hover .enter-path:before,.enter-portal.is-near .enter-path:before{opacity:.9;filter:blur(13px)}
-.enter-portal:hover .enter-path:after,.enter-portal.is-near .enter-path:after{opacity:.92;filter:blur(1.4px);width:3px}
+.enter-portal.is-near .enter-path:after{opacity:.92;filter:blur(1.4px);width:3px}
 @media(max-width:760px){.hero-content{top:-8px}.hero .eyebrow{font-size:6px;letter-spacing:.3em}.hero h1{font-size:clamp(70px,16vw,112px)}.hero-coordinate{color:rgba(248,249,246,.76);font-size:6px}.hero .enter.enter-portal{width:80px;height:130px;margin-top:18px}.enter-portal .enter-path{height:78px;width:56px}}
 @media(prefers-reduced-motion:reduce){.enter-portal .enter-gateway b,.enter-portal .enter-gateway:before,.enter-portal .enter-path:before,.enter-portal .enter-path:after{transition:none}}
 
@@ -1991,6 +1991,19 @@ body,main{background:#090d11}
 @media(prefers-reduced-motion:reduce){
  .enter-portal .enter-gateway b,.enter-portal .enter-gateway:before,.enter-portal .enter-path:before,.enter-portal .enter-path:after{transition:none!important}
 }
+
+
+/* Door activation is deliberately precise: only the arch itself, plus a 10px edge tolerance */
+.enter-portal:hover .enter-gateway b,
+.enter-portal:hover .enter-gateway:before,
+.enter-portal:hover .enter-gateway:after,
+.enter-portal:hover .enter-gateway i,
+.enter-portal:hover .enter-path:before,
+.enter-portal:hover .enter-path:after{ /* overridden below by precise proximity state */ }
+.enter-portal:not(.is-near) .enter-gateway b{transform:rotateY(0deg)!important}
+.enter-portal:not(.is-near) .enter-gateway:before{opacity:.2!important;transform:scale(.84)!important}
+.enter-portal:not(.is-near) .enter-path:before,
+.enter-portal:not(.is-near) .enter-path:after{opacity:0!important}
 
 </style>
 </head>
@@ -2515,15 +2528,16 @@ body,main{background:#090d11}
       window.addEventListener('pointerleave', () => responsiveMarks.forEach(mark => mark.classList.remove('is-near')));
     }
 
-    // The small arched door responds to a generous field around it.
+    // The portal opens only when the pointer touches the door or comes very close to its arch.
     if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
       const door = document.querySelector('.enter-portal');
-      if (door) {
+      const gateway = door && door.querySelector('.enter-gateway');
+      if (door && gateway) {
         window.addEventListener('pointermove', event => {
-          const rect = door.getBoundingClientRect();
+          const rect = gateway.getBoundingClientRect();
           const dx = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right);
           const dy = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom);
-          door.classList.toggle('is-near', Math.hypot(dx, dy) < 92);
+          door.classList.toggle('is-near', Math.hypot(dx, dy) <= 10);
         }, { passive: true });
         window.addEventListener('pointerleave', () => door.classList.remove('is-near'));
       }
