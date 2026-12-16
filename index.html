@@ -1260,6 +1260,27 @@ body,main{background:#090d11}
     .specimen-feature h3{font-size:clamp(38px,5.8vw,76px);letter-spacing:-.025em}
     @media(max-width:760px){.collection-world{min-height:390px;margin-top:28px}.world-caption{left:15px;right:15px;bottom:15px;font-size:6px;letter-spacing:.12em}.specimen{grid-template-columns:1fr;gap:12px;padding:25px 3px}.specimen-no,.specimen-tag{padding:0;text-align:left}.specimen h3{font-size:34px}.specimen-feature h3{font-size:48px}.specimen-list{margin-bottom:65px}}
 
+
+    /* Minimal white brand glyph */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      white-space: nowrap;
+    }
+    .brand-symbol {
+      display: block;
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      fill: #fff;
+      opacity: .96;
+    }
+    @media (max-width: 760px) {
+      .brand { gap: 9px; }
+      .brand-symbol { width: 14px; height: 14px; flex-basis: 14px; }
+    }
+
 </style>
 </head>
 
@@ -1268,7 +1289,7 @@ body,main{background:#090d11}
   <div class="topline"><span id="progress"></span></div>
 
   <header class="nav" id="nav">
-    <a class="brand" href="#home" aria-label="Elsewhere home" data-home>ELSEWHERE</a>
+    <a class="brand" href="#home" aria-label="Elsewhere home" data-home><svg class="brand-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4a9.6 9.6 0 1 0 9.6 9.6A9.6 9.6 0 0 0 12 2.4Zm0 3.1a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Z"/><circle cx="12" cy="12" r="2.35"/><path d="M17.65 3.1 20.9 6.35l-1.5 1.5-3.25-3.25z"/></svg><span>ELSEWHERE</span></a>
 
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation">
       MENU
