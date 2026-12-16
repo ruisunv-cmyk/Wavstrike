@@ -1312,6 +1312,37 @@ body,main{background:#090d11}
 .enter-portal:hover .enter-label{color:rgba(255,255,249,.96);letter-spacing:.46em;text-shadow:0 0 12px rgba(255,255,245,.24)}
 .enter-portal:focus-visible{outline:1px solid rgba(255,255,245,.55);outline-offset:8px;border-radius:50%}
 @media(max-width:760px){.hero .enter.enter-portal{margin-top:28px}}
+
+/* HERO annotations — quiet until the pointer arrives */
+.hero .eyebrow,
+.hero .hero-coordinate,
+.hero .hero-side-note{
+  color:rgba(239,241,238,.24);
+  text-shadow:0 0 18px rgba(226,235,230,.035);
+  opacity:.9;
+  transition:color .65s ease,text-shadow .65s ease,opacity .65s ease;
+}
+.hero .hero-orbit{
+  opacity:.22;
+  filter:drop-shadow(0 0 5px rgba(226,235,230,.025));
+  transition:opacity .65s ease,filter .65s ease;
+}
+.hero .eyebrow:hover,
+.hero .hero-coordinate:hover,
+.hero .hero-side-note:hover{
+  color:rgba(255,255,250,.96);
+  text-shadow:0 0 22px rgba(255,255,245,.2),0 0 52px rgba(231,240,235,.12);
+  opacity:1;
+}
+.hero .hero-orbit:hover{
+  opacity:1;
+  filter:drop-shadow(0 0 10px rgba(255,255,245,.2)) drop-shadow(0 0 28px rgba(231,240,235,.12));
+}
+@media (hover:none), (pointer:coarse){
+  .hero .eyebrow,.hero .hero-coordinate,.hero .hero-side-note{color:rgba(239,241,238,.58);opacity:1}
+  .hero .hero-orbit{opacity:.58}
+}
+
 </style>
 </head>
 
