@@ -1371,80 +1371,70 @@ body,main{background:#090d11}
     window.addEventListener('scroll', updateScrollUI, { passive: true });
     updateScrollUI();
 
-    function showHome(scroll = true) {
+    let collectionReturnScrollY = null;
+
+    function showHome(scroll = true, restoreCollectionPosition = false) {
       document.body.classList.remove('collection-open');
       pages.forEach(page => page.classList.remove('active'));
       homeContent.style.display = '';
-
-      document.querySelectorAll('[data-section]').forEach(link => {
-        link.classList.remove('active');
-      });
-
-      if (scroll) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
+      document.querySelectorAll('[data-section]').forEach(link => link.classList.remove('active'));
       navLinks.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
+      if (restoreCollectionPosition && collectionReturnScrollY !== null) {
+        const returnTo = collectionReturnScrollY;
+        collectionReturnScrollY = null;
+        requestAnimationFrame(() => window.scrollTo({ top: returnTo, behavior: 'smooth' }));
+      } else if (scroll) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function showPage(name) {
-      const page = document.querySelector(`[data-page="${name}"]`);
+      const page = document.querySelector('[data-page="' + name + '"]');
       if (!page) return;
-
+      if (!document.body.classList.contains('collection-open')) collectionReturnScrollY = window.scrollY;
       document.body.classList.add('collection-open');
       homeContent.style.display = 'none';
-
-      pages.forEach(item => {
-        item.classList.toggle('active', item === page);
-      });
-
-      document.querySelectorAll('[data-section]').forEach(link => {
-        link.classList.toggle('active', link.dataset.section === name);
-      });
-
+      pages.forEach(item => item.classList.toggle('active', item === page));
+      document.querySelectorAll('[data-section]').forEach(link => link.classList.toggle('active', link.dataset.section === name));
       navLinks.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
-
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function navigateTo(name, addHistory = true) {
       const validPage = pages.some(page => page.dataset.page === name);
       const destination = validPage ? name : 'home';
-
+      const currentPage = pages.find(page => page.classList.contains('active'));
+      const finalDestination = currentPage && currentPage.dataset.page === destination ? 'home' : destination;
       if (addHistory) {
-        const nextUrl = destination === 'home'
-          ? location.pathname + location.search
-          : location.pathname + location.search + '#' + destination;
-        history.pushState({ page: destination }, '', nextUrl);
+        const nextUrl = finalDestination === 'home' ? location.pathname + location.search : location.pathname + location.search + '#' + finalDestination;
+        history.pushState({ page: finalDestination }, '', nextUrl);
       }
-
-      if (destination === 'home') showHome();
-      else showPage(destination);
+      if (finalDestination === 'home') showHome(true, true);
+      else showPage(finalDestination);
     }
 
     document.querySelectorAll('[data-open], [data-section]').forEach(link => {
       link.addEventListener('click', event => {
-        event.preventDefault();
-        event.stopPropagation();
+        event.preventDefault(); event.stopPropagation();
         navigateTo(link.dataset.open || link.dataset.section);
       });
     });
 
     document.querySelectorAll('[data-home], [data-back]').forEach(link => {
       link.addEventListener('click', event => {
-        event.preventDefault();
-        event.stopPropagation();
-        navigateTo('home');
+        event.preventDefault(); event.stopPropagation();
+        history.pushState({ page: 'home' }, '', location.pathname + location.search);
+        showHome(true, true);
       });
     });
 
     window.addEventListener('popstate', () => {
       const name = location.hash.replace('#', '');
-      navigateTo(name || 'home', false);
+      if (pages.some(page => page.dataset.page === name)) showPage(name);
+      else showHome(true, true);
     });
-
     document.getElementById('enterButton').addEventListener('click', () => {
       showHome(false);
       document.getElementById('collections').scrollIntoView({
