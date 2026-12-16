@@ -977,6 +977,90 @@
       }
     }
 
+
+/* ELSEWHERE — THE UNMAPPED EDITION */
+:root{--bg:#090d11;--bg-soft:#111920;--ink:#f0eee8;--muted:#aab0ae;--faint:rgba(222,230,225,.15);--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",Arial,sans-serif}
+body,main{background:#090d11}
+.grain{opacity:.075;mix-blend-mode:screen}
+.nav{padding:30px 5.5vw}.brand{font:300 12px "Jost",sans-serif;letter-spacing:.34em}
+.nav-links a{font-size:8px;letter-spacing:.22em}
+.nav.scrolled{background:rgba(7,11,15,.72);backdrop-filter:blur(22px)}
+.hero{min-height:100svh;background:#10171c}
+.hero-video{transform:scale(1.025);animation:filmDrift 28s ease-in-out infinite alternate}
+@keyframes filmDrift{from{transform:scale(1.025)}to{transform:scale(1.10) translate3d(-.7%,.4%,0)}}
+.hero-shade{background:linear-gradient(180deg,rgba(4,8,12,.34),rgba(4,8,12,.04) 38%,rgba(4,8,12,.55)),radial-gradient(ellipse at 50% 45%,transparent 5%,rgba(3,7,10,.18) 100%)}
+.hero-content{width:min(1100px,90vw);padding:130px 0 105px}
+.hero h1{font:200 clamp(88px,16.4vw,220px)/.78 "Jost",sans-serif;letter-spacing:-.055em;color:rgba(248,248,242,.94);text-shadow:0 4px 50px rgba(0,0,0,.28)}
+.eyebrow{font-size:8px;letter-spacing:.42em;color:rgba(245,244,236,.8)}
+.hero-sub{font-size:9px;line-height:2.2;letter-spacing:.25em;color:rgba(245,244,236,.84)}
+.enter{margin-top:48px;font-size:8px;letter-spacing:.34em}
+.hero-orbit{position:absolute;z-index:2;width:min(62vw,760px);aspect-ratio:1;border:1px solid rgba(240,240,230,.12);border-radius:50%;pointer-events:none;animation:orbitBreathe 12s ease-in-out infinite alternate}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;inset:8%;border:1px solid rgba(240,240,230,.09);border-radius:50%;transform:rotate(-28deg) scaleY(.36)}
+.hero-orbit:after{inset:-9%;transform:rotate(61deg) scaleY(.24);border-color:rgba(240,240,230,.07)}
+.hero-orbit i{position:absolute;width:3px;height:3px;border-radius:50%;background:#e8e3d5;box-shadow:0 0 14px 3px rgba(232,227,213,.45)}
+.hero-orbit i:nth-child(1){top:12%;left:23%}.hero-orbit i:nth-child(2){right:8%;top:54%}.hero-orbit i:nth-child(3){bottom:11%;left:58%}
+@keyframes orbitBreathe{from{transform:scale(.97) rotate(-7deg);opacity:.55}to{transform:scale(1.025) rotate(5deg);opacity:1}}
+.hero-coordinate,.hero-side-note{position:absolute;z-index:3;font:8px/1.9 "Inter",sans-serif;letter-spacing:.18em;color:rgba(244,242,232,.68)}
+.hero-coordinate{left:5.5vw;top:48%}.hero-side-note{right:5.5vw;top:48%;writing-mode:vertical-rl;letter-spacing:.28em}
+.hero-foot{font-size:7px;letter-spacing:.2em}
+.intro{padding:190px 11vw 170px;grid-template-columns:.72fr 1.28fr;gap:9vw;position:relative}
+.intro:after{content:"ELSEWHERE / 2026";position:absolute;right:5.5vw;bottom:62px;font:8px "Inter";letter-spacing:.25em;color:rgba(230,230,220,.28)}
+.section-index{font-size:8px;letter-spacing:.3em}
+.intro h2{font-size:clamp(56px,7.4vw,108px);letter-spacing:-.045em;line-height:.88}
+.intro-copy{max-width:420px;padding-top:25px;font-size:12px;line-height:2.15;color:rgba(211,216,211,.72)}
+.collections{padding:0 5.5vw 160px}
+.collections-head{padding-bottom:35px;margin-bottom:15px;border-color:rgba(220,230,225,.2)}
+.collections-head h2{font-size:clamp(44px,6vw,82px);letter-spacing:-.04em}
+.collections-head span{font-size:8px;letter-spacing:.22em}
+.collection{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:70px minmax(180px,.9fr) 1.1fr 35px;min-height:220px;padding:35px 24px;border-color:rgba(220,230,225,.14)}
+.collection:before{content:"";position:absolute;z-index:-1;inset:0;opacity:0;background:radial-gradient(ellipse at 78% 50%,var(--portal-glow),transparent 48%),linear-gradient(90deg,rgba(255,255,255,.025),transparent 70%);transition:opacity .8s}
+.collection:after{content:"";position:absolute;z-index:-1;right:13%;top:50%;width:clamp(90px,13vw,180px);aspect-ratio:1;border:1px solid var(--portal-line);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.012),0 0 0 42px rgba(255,255,255,.009),inset 0 0 55px var(--portal-glow);transform:translateY(-50%) scale(.72) rotate(-18deg);opacity:.22;transition:transform 1s,opacity .8s}
+.collection:nth-of-type(2){--portal-glow:rgba(118,159,168,.19);--portal-line:rgba(173,213,218,.4)}
+.collection:nth-of-type(3){--portal-glow:rgba(167,132,108,.18);--portal-line:rgba(221,185,153,.4)}
+.collection:nth-of-type(4){--portal-glow:rgba(148,151,119,.17);--portal-line:rgba(203,207,164,.4)}
+.collection:nth-of-type(5){--portal-glow:rgba(117,143,178,.2);--portal-line:rgba(177,199,226,.42)}
+.collection:nth-of-type(6){--portal-glow:rgba(166,132,167,.18);--portal-line:rgba(215,179,218,.4)}
+.collection:hover{padding-left:35px;padding-right:35px;background:rgba(255,255,255,.018)}
+.collection:hover:before{opacity:1}.collection:hover:after{opacity:.85;transform:translateY(-50%) scale(1) rotate(0)}
+.collection-no{font-size:8px;letter-spacing:.24em;color:rgba(229,229,219,.52)}
+.collection h3{font-size:clamp(48px,6.5vw,88px);letter-spacing:-.045em}
+.collection p{max-width:310px;font-size:11px;line-height:2;color:rgba(214,219,214,.66)}
+.collection-arrow{font-size:20px;color:rgba(237,235,224,.8)}
+.interlude{position:relative;min-height:430px;padding:90px 11vw;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 75% 50%,rgba(112,139,145,.14),transparent 36%),#10171c}
+.interlude:before,.interlude:after{content:"";position:absolute;width:48vw;aspect-ratio:1;border:1px solid rgba(225,230,220,.09);border-radius:50%;right:8%;top:50%;transform:translateY(-50%) rotateX(65deg) rotate(-22deg)}
+.interlude:after{width:36vw;right:14%;border-color:rgba(225,230,220,.07);transform:translateY(-50%) rotateX(65deg) rotate(28deg)}
+.interlude-index{font:8px "Inter";letter-spacing:.25em;color:rgba(222,225,215,.55)}
+.interlude p{position:relative;z-index:1;margin:45px 0 0;font:clamp(48px,7vw,94px)/.9 "Instrument Serif",serif;letter-spacing:-.04em;color:#e8e7df}
+.interlude em{color:#9caeae}.interlude-mark{position:absolute;right:20%;top:42%;font-size:42px;color:rgba(228,224,210,.35);animation:slowSpin 40s linear infinite}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+.manifesto{background:radial-gradient(ellipse at 50% 50%,#1a2529,#0b1014 70%);min-height:520px}
+.manifesto:before,.manifesto:after{border-color:rgba(200,220,215,.11);transform:rotateX(65deg)}
+.manifesto blockquote{font-size:clamp(42px,6.3vw,82px);color:#e9e7de}
+.footer{background:#090d11;border-top:1px solid rgba(255,255,255,.08)}
+.page{background:#0b1116}.page h2{font-size:clamp(72px,12vw,150px)}
+.empty-note{border:1px solid rgba(255,255,255,.07);margin-top:55px;min-height:45vh;background:radial-gradient(ellipse at 50% 50%,rgba(117,145,150,.09),transparent 60%)}
+.pointer-field{position:fixed;z-index:4;pointer-events:none;left:var(--px,-200px);top:var(--py,-200px);width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(169,197,196,.075),transparent 68%);opacity:0;transition:opacity .5s}
+.pointer-field.active{opacity:1}
+@media(max-width:760px){
+ .hero-orbit{width:94vw}.hero-coordinate{top:auto;bottom:105px;left:6vw;font-size:7px}.hero-side-note{display:none}
+ .hero h1{font-size:clamp(72px,18vw,138px)}
+ .intro{padding:120px 7vw 110px;grid-template-columns:1fr;gap:38px}
+ .intro h2{font-size:clamp(54px,13vw,82px)}
+ .collections{padding:0 6vw 100px}
+ .collections-head{align-items:start;gap:15px;flex-direction:column}
+ .collection{grid-template-columns:30px 1fr 25px;gap:12px;min-height:170px;padding:25px 5px}
+ .collection h3{grid-column:2;font-size:clamp(44px,11vw,68px)}
+ .collection p{grid-column:2;grid-row:3;font-size:10px}
+ .collection-arrow{grid-column:3;grid-row:1/3}
+ .collection:after{right:10%;width:110px;opacity:.12}
+ .interlude{min-height:350px;padding:70px 7vw}
+ .interlude:before{width:75vw;right:-5%}.interlude:after{width:58vw;right:2%}
+ .interlude p{font-size:clamp(48px,12vw,72px)}
+ .hero-foot{left:6vw;right:6vw;bottom:22px;font-size:6px}
+ .hero-foot span:first-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){.hero-video,.hero-orbit,.interlude-mark{animation:none!important}html{scroll-behavior:auto}}
+
 </style>
 </head>
 
@@ -1007,7 +1091,7 @@
       <source src="aether-cloak.mp4" type="video/mp4">
     </video>
 
-    <div class="hero-shade"></div>
+    <div class="hero-shade"></div><div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i></div><div class="hero-coordinate">46° 12′ N / 06° 08′ E<br>THE KNOWN WORLD / 001</div><div class="hero-side-note">A FIELD GUIDE TO CURIOSITY</div>
 
     <div class="hero-content">
       <div class="eyebrow">A collection beyond the ordinary</div>
@@ -1057,7 +1141,7 @@
       <section class="collections" id="collections">
         <div class="collections-head reveal">
           <h2>Choose a direction.</h2>
-          <span>FIVE DOORS / NO WRONG TURN</span>
+          <span>FIVE PORTALS / INFINITE DIRECTIONS</span>
         </div>
 
         <a class="collection reveal" href="#worlds" data-open="worlds">
@@ -1096,7 +1180,7 @@
         </a>
       </section>
 
-      <section class="manifesto">
+      <section class="interlude"><div class="interlude-index">A NOTE FROM ELSEWHERE — 001</div><p>Somewhere, something<br><em>is waiting to be found.</em></p><div class="interlude-mark">✳</div></section><section class="manifesto">
         <div class="reveal">
           <blockquote>
             “The world is wider than the map we carry in our heads.”
@@ -1291,6 +1375,17 @@
       observer.observe(el);
     });
 
+
+    if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      const field=document.createElement('div');
+      field.className='pointer-field';
+      document.body.appendChild(field);
+      window.addEventListener('pointermove',e=>{field.style.setProperty('--px',e.clientX+'px');field.style.setProperty('--py',e.clientY+'px')},{passive:true});
+      document.querySelectorAll('.collection').forEach(el=>{
+        el.addEventListener('pointerenter',()=>field.classList.add('active'));
+        el.addEventListener('pointerleave',()=>field.classList.remove('active'));
+      });
+    }
     const initial = location.hash.replace('#', '');
 
     if (pages.some(page => page.dataset.page === initial)) {
