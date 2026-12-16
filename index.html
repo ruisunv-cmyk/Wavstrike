@@ -2892,7 +2892,7 @@ body,main{background:#090d11}
         items.forEach(o=>{
           if(gather>.015) {
             // Strong, monotonic convergence: no spring overshoot or rubber-band bounce.
-            const pull=1-Math.exp(-(0.065+gather*.13)*dt);
+            const pull=1-Math.exp(-(0.032+gather*.075)*dt);
             o.x+=(0-o.x)*pull; o.y+=(0-o.y)*pull; o.angle+=(0-o.angle)*pull;
             o.vx*=Math.pow(.48,dt); o.vy*=Math.pow(.48,dt); o.va*=Math.pow(.5,dt);
           } else {
