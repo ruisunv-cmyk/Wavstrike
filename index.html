@@ -455,6 +455,16 @@
       animation: pageIn .7s var(--ease) both;
     }
 
+    .page.page-closing {
+      display: block;
+      pointer-events: none;
+      animation: pageOut .48s cubic-bezier(.22,.7,.18,1) both;
+    }
+
+    @keyframes pageOut {
+      to { opacity: 0; transform: translateY(14px) scale(.992); filter: blur(3px); }
+    }
+
     @keyframes pageIn {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
@@ -1373,6 +1383,8 @@ body,main{background:#090d11}
 
     let collectionReturnScrollY = null;
 
+    let collectionCloseTimer = null;
+
     function showHome(scroll = true, restoreCollectionPosition = false) {
       document.body.classList.remove('collection-open');
       pages.forEach(page => page.classList.remove('active'));
@@ -1392,6 +1404,11 @@ body,main{background:#090d11}
     function showPage(name) {
       const page = document.querySelector('[data-page="' + name + '"]');
       if (!page) return;
+      if (collectionCloseTimer) {
+        clearTimeout(collectionCloseTimer);
+        collectionCloseTimer = null;
+      }
+      pages.forEach(item => item.classList.remove('page-closing'));
       if (!document.body.classList.contains('collection-open')) collectionReturnScrollY = window.scrollY;
       document.body.classList.add('collection-open');
       homeContent.style.display = 'none';
@@ -1419,6 +1436,25 @@ body,main{background:#090d11}
       link.addEventListener('click', event => {
         event.preventDefault(); event.stopPropagation();
         navigateTo(link.dataset.open || link.dataset.section);
+      });
+    });
+
+    function collapseOpenCollection() {
+      const activePage = pages.find(page => page.classList.contains('active'));
+      if (!activePage || activePage.classList.contains('page-closing')) return;
+      activePage.classList.add('page-closing');
+      collectionCloseTimer = setTimeout(() => {
+        collectionCloseTimer = null;
+        history.pushState({ page: 'home' }, '', location.pathname + location.search);
+        showHome(true, true);
+      }, 480);
+    }
+
+    pages.forEach(page => {
+      page.addEventListener('click', event => {
+        if (!page.classList.contains('active')) return;
+        if (event.target.closest('a, button, input, textarea, select, video, audio, [role="button"], [data-no-collapse]')) return;
+        collapseOpenCollection();
       });
     });
 
