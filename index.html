@@ -2014,6 +2014,62 @@ body,main{background:#090d11}
 .enter-portal:focus-visible .enter-gateway{outline:1px solid rgba(255,255,255,.75);outline-offset:5px}
 @media(max-width:760px){.hero .enter.enter-portal{width:42px!important;height:54px!important;margin-top:18px!important}}
 
+
+/* Restore the portal's weightless, elegant character */
+.enter-portal .enter-gateway{
+  perspective:240px!important;
+}
+.enter-portal .enter-gateway b{
+  background:linear-gradient(180deg,rgba(248,252,255,.16),rgba(231,241,248,.075) 58%,rgba(220,235,245,.035))!important;
+  border:1px solid rgba(247,251,255,.42)!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  transform:rotateY(0deg)!important;
+  transform-origin:left center!important;
+  transition:transform 1.7s cubic-bezier(.18,.72,.16,1),opacity 1.5s ease,background 1.5s ease!important;
+  backface-visibility:hidden!important;
+}
+.enter-portal .enter-gateway:after{
+  border-color:rgba(249,252,255,.78)!important;
+  border-bottom-color:rgba(240,248,253,.34)!important;
+  box-shadow:0 0 8px rgba(240,248,255,.18),0 0 22px rgba(223,240,250,.12)!important;
+}
+.enter-portal .enter-gateway:before{
+  background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.98) 0%,rgba(246,251,255,.68) 23%,rgba(224,240,250,.3) 48%,rgba(214,233,247,.1) 68%,transparent 82%)!important;
+  filter:blur(12px)!important;
+  opacity:.12!important;
+  transform:scale(.78)!important;
+  transition:opacity 1.5s ease,transform 1.7s cubic-bezier(.18,.72,.16,1),filter 1.5s ease!important;
+}
+.enter-portal .enter-gateway i{
+  width:2.5px!important;height:2.5px!important;
+  box-shadow:0 0 5px 2px rgba(255,255,255,.92),0 0 13px 6px rgba(228,242,251,.42)!important;
+}
+.enter-portal .enter-gateway:hover b{
+  transform:rotateY(-68deg)!important;
+  background:linear-gradient(180deg,rgba(250,253,255,.09),rgba(228,241,250,.035))!important;
+  box-shadow:none!important;
+  filter:none!important;
+  opacity:.42!important;
+}
+.enter-portal .enter-gateway:hover:before{
+  opacity:1!important;transform:scale(1.32)!important;filter:blur(15px)!important;
+}
+.enter-portal .enter-gateway:hover:after{
+  border-color:rgba(255,255,255,.98)!important;
+  box-shadow:0 0 12px rgba(248,252,255,.48),0 0 38px rgba(220,239,251,.28)!important;
+}
+.enter-portal .enter-gateway:hover i{
+  box-shadow:0 0 6px 3px #fff,0 0 22px 10px rgba(229,243,252,.82)!important;
+}
+.enter-portal .enter-gateway:hover ~ .enter-path:before{
+  opacity:.82!important;filter:blur(16px)!important;
+}
+.enter-portal .enter-gateway:hover ~ .enter-path:after{
+  opacity:.9!important;width:3px!important;filter:blur(1.6px)!important;
+}
+
 </style>
 </head>
 
