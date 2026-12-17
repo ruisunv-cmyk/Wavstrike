@@ -31,12 +31,23 @@
 .figure:after{content:"";position:absolute;left:-4px;bottom:-8px;width:13px;height:9px;background:#0b1113;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
 .hero-copy{position:absolute;z-index:7;left:0;right:0;bottom:8%;text-align:center;padding:0 20px}.eyebrow{font-size:8px;letter-spacing:.42em;text-transform:uppercase;color:rgba(242,240,228,.7)}h1{font-family:var(--serif);font-weight:400;font-size:clamp(68px,11vw,148px);line-height:.8;letter-spacing:-.035em;margin:22px 0 20px;text-shadow:0 3px 40px rgba(0,0,0,.16)}.subtitle{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(242,240,228,.72)}.scroll{display:inline-flex;align-items:center;gap:13px;margin-top:34px;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:rgba(242,240,228,.65)}.scroll:before{content:"";width:34px;height:1px;background:currentColor}
 .intro{padding:160px 12vw 170px;display:grid;grid-template-columns:.8fr 1.2fr;gap:10vw;align-items:start;background:#111719}.index{font-size:8px;letter-spacing:.28em;color:var(--muted)}.intro h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,78px);line-height:.96;margin:0}.intro-copy{max-width:530px;color:var(--muted);font-size:13px;line-height:2.1}.intro-copy p{margin:0 0 18px}
-.world{height:100svh;min-height:650px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 9vw 10vh}.world-one{background:radial-gradient(ellipse at 68% 34%,#d5c8ad 0%,#7c827b 15%,#3b4b4a 45%,#182326 82%)}.world-two{background:radial-gradient(ellipse at 28% 42%,#b5c5c0 0%,#687c7b 18%,#35484a 47%,#172326 85%)}.world:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,16,.05),rgba(8,14,16,.15) 35%,rgba(8,14,16,.82));z-index:1}.world-shape{position:absolute;inset:0;z-index:0}.world-one .world-shape:before{content:"";position:absolute;left:8%;right:8%;bottom:0;height:76%;background:linear-gradient(90deg,#1a292b,#59645d 48%,#172426);clip-path:polygon(0 100%,0 35%,17% 35%,17% 0,26% 0,26% 35%,44% 35%,44% 15%,54% 15%,54% 35%,75% 35%,75% 7%,84% 7%,84% 35%,100% 35%,100% 100%);opacity:.72}.world-two .world-shape:before{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:67%;background:linear-gradient(160deg,#526461,#1b2a2d 72%);clip-path:polygon(0 72%,15% 30%,26% 52%,39% 12%,51% 48%,68% 17%,82% 55%,100% 28%,100% 100%,0 100%)}.world-two .world-shape:after{content:"";position:absolute;left:43%;bottom:0;width:17%;height:68%;background:linear-gradient(90deg,rgba(9,18,20,.1),rgba(8,18,20,.82));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:.8}
-.world-content{position:relative;z-index:2;max-width:560px}.world-content .index{color:rgba(240,239,224,.65)}.world-content h2{font-family:var(--serif);font-size:clamp(56px,8vw,105px);font-weight:400;line-height:.85;margin:20px 0}.world-content p{max-width:360px;color:rgba(240,239,224,.72);font-size:12px;line-height:2}
-.end{min-height:75vh;display:grid;place-items:center;text-align:center;padding:100px 8vw;background:radial-gradient(ellipse at 50% 70%,#344347,#151f22 58%,#111719 100%)}.end h2{font-family:var(--serif);font-weight:400;font-size:clamp(52px,8vw,100px);line-height:.9;margin:22px 0}.end p{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}.return{display:inline-block;margin-top:38px;padding:13px 0;border-bottom:1px solid var(--line);font-size:8px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);transition:color .3s,border-color .3s}.return:hover{color:white;border-color:white}
+.world{height:100svh;min-height:680px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 9vw 10vh;background:#111719;isolation:isolate}
+.scene-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;z-index:0}
+.world-one .scene-image{object-position:center 54%}
+.world-two .scene-image{object-position:center 52%}
+.world-three .scene-image{object-position:center 48%}
+.world:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,13,18,.58) 0%,rgba(8,13,18,.35) 34%,rgba(8,13,18,.08) 72%,rgba(8,13,18,.12) 100%),linear-gradient(0deg,rgba(8,13,18,.58) 0%,rgba(8,13,18,.12) 42%,rgba(8,13,18,.02) 75%)}
+.world-content{position:relative;z-index:2;max-width:560px;text-shadow:0 2px 24px rgba(0,0,0,.22)}
+.world-content .index{color:rgba(246,244,237,.78)}
+.world-content h2{font-family:var(--serif);font-size:clamp(56px,8vw,105px);font-weight:400;line-height:.85;margin:20px 0}
+.world-content p{max-width:360px;color:rgba(246,244,237,.8);font-size:12px;line-height:2}
+.end{min-height:88svh;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;text-align:center;padding:100px 8vw;background:#111719}
+.end .scene-image{object-position:center 52%}
+.end:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,13,18,.2),rgba(8,13,18,.3) 45%,rgba(8,13,18,.68)),linear-gradient(90deg,rgba(8,13,18,.2),transparent 55%,rgba(8,13,18,.15));pointer-events:none}
+.end-content{position:relative;z-index:2;text-shadow:0 2px 24px rgba(0,0,0,.26)}.end h2{font-family:var(--serif);font-weight:400;font-size:clamp(52px,8vw,100px);line-height:.9;margin:22px 0}.end p{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}.return{display:inline-block;margin-top:38px;padding:13px 0;border-bottom:1px solid var(--line);font-size:8px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);transition:color .3s,border-color .3s}.return:hover{color:white;border-color:white}
 @media(prefers-reduced-motion:reduce){.hero-video{display:none}}
-@media(max-width:700px){.nav{padding:23px 6vw}.hero{min-height:620px}.sun{width:48vw;top:34%}.arch{width:86vw;height:42%;bottom:20%}.hero-copy{bottom:9%}.intro{padding:100px 8vw;grid-template-columns:1fr;gap:30px}.world{min-height:600px;padding:0 8vw 9vh}.world-one .world-shape:before{left:-15%;right:-15%}}
-@media(prefers-reduced-motion:no-preference){.sun{animation:breathe 12s ease-in-out infinite alternate}.haze{animation:drift 18s ease-in-out infinite alternate}.arch{animation:appear 2.4s ease both}@keyframes breathe{to{transform:translate(-50%,-48%) scale(1.06);opacity:.66}}@keyframes drift{to{transform:translateX(4%);opacity:.55}}@keyframes appear{from{opacity:0;filter:blur(12px);transform:translate(-50%,12px)}to{opacity:.72;filter:blur(0);transform:translate(-50%,0)}}}
+@media(max-width:700px){.nav{padding:23px 6vw}.hero{min-height:620px}.sun{width:48vw;top:34%}.arch{width:86vw;height:42%;bottom:20%}.hero-copy{bottom:9%}.intro{padding:100px 8vw;grid-template-columns:1fr;gap:30px}.world{min-height:620px;height:88svh;padding:0 8vw 10vh}.world:before{background:linear-gradient(90deg,rgba(8,13,18,.46),rgba(8,13,18,.08)),linear-gradient(0deg,rgba(8,13,18,.62),rgba(8,13,18,.06) 72%)}.world-content h2{font-size:clamp(54px,13vw,78px)}.world-content p{max-width:300px}.end{min-height:78svh;padding:90px 8vw}.end h2{font-size:clamp(52px,12vw,78px)}}
+@media(prefers-reduced-motion:no-preference){.sun{animation:breathe 12s ease-in-out infinite alternate}.haze{animation:drift 18s ease-in-out infinite alternate}.arch{animation:appear 2.4s ease both}.world .scene-image,.end .scene-image{animation:scene-drift 32s ease-in-out infinite alternate}@keyframes breathe{to{transform:translate(-50%,-48%) scale(1.06);opacity:.66}}@keyframes drift{to{transform:translateX(4%);opacity:.55}}@keyframes appear{from{opacity:0;filter:blur(12px);transform:translate(-50%,12px)}to{opacity:.72;filter:blur(0);transform:translate(-50%,0)}}@keyframes scene-drift{from{transform:scale(1.015) translate3d(0,0,0)}to{transform:scale(1.075) translate3d(-.5%,.3%,0)}}}
 </style>
 </head>
 <body>
@@ -48,9 +59,22 @@
 </header>
 <main>
 <section class="intro" id="threshold"><div><div class="index">01 — THE THRESHOLD</div></div><div><h2>It feels like<br>you have been<br>here before.</h2><div class="intro-copy"><p>But you have not. The horizon is unfamiliar. The silence has a shape. And somewhere in the distance, something seems to remember you.</p><p>There is no map here. No destination to reach. Only places to pass through, and the feeling that the world has quietly grown larger.</p></div></div></section>
-<section class="world world-one"><div class="world-shape"></div><div class="world-content"><div class="index">02 — THE QUIET CITY</div><h2>Where time<br>rests.</h2><p>Structures rise from the mist like fragments of a civilisation that never needed to be remembered.</p></div></section>
-<section class="world world-two"><div class="world-shape"></div><div class="world-content"><div class="index">03 — THE PALE EXPANSE</div><h2>Beyond the<br>last horizon.</h2><p>A landscape without names. The wind moves through it as if searching for something it once knew.</p></div></section>
-<section class="end"><div><div class="index">04 — THE WAY BACK</div><h2>Not all places<br>need to exist.</h2><p>Some only need to be found.</p><a class="return" href="index.html">Return to Wavstrike</a></div></section>
+<section class="world world-one">
+  <img class="scene-image" src="Monumental%20City%20Beneath%20the%20Crescent%20Moon.png" alt="" loading="lazy" decoding="async">
+  <div class="world-content"><div class="index">02 — THE QUIET CITY</div><h2>Where time<br>rests.</h2><p>A city without a crowd, where light moves slower and memory lingers longer.</p></div>
+</section>
+<section class="world world-two">
+  <img class="scene-image" src="Solitary%20Figure%20Beneath%20the%20Sky%20Ring.png" alt="" loading="lazy" decoding="async">
+  <div class="world-content"><div class="index">03 — THE PALE EXPANSE</div><h2>Beyond the<br>last horizon.</h2><p>A vastness without maps. Here, sky and ground become the same.</p></div>
+</section>
+<section class="world world-three">
+  <img class="scene-image" src="Coliseum%20Beneath%20the%20Glowing%20Moon.png" alt="" loading="lazy" decoding="async">
+  <div class="world-content"><div class="index">04 — THE SILENT ORBIT</div><h2>Somewhere<br>beyond time.</h2><p>A chamber of circles and light, where worlds turn in quiet rhythm.</p></div>
+</section>
+<section class="end">
+  <img class="scene-image" src="Lone%20Figure%20Before%20the%20Luminous%20Portal.png" alt="" loading="lazy" decoding="async">
+  <div class="end-content"><div class="index">05 — THE WAY BACK</div><h2>Not all places<br>need to exist.</h2><p>Some only need to be found.</p><a class="return" href="index.html">Return to Wavstrike</a></div>
+</section>
 </main>
 <script>
 const bar=document.getElementById('progress');
