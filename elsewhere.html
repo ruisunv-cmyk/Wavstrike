@@ -376,6 +376,110 @@ body.pointer-active .cursor-mark.is-hover{width:36px;height:36px;border-color:rg
   .art-sweep{display:none}
 }
 
+
+/* =========================================
+   THE PASSAGE SYSTEM — cinematic transitions
+========================================= */
+.chapter-bridge{
+  --bridge-progress:0;
+  position:relative;isolation:isolate;overflow:hidden;
+  height:clamp(150px,23vh,270px);
+  display:grid;place-items:center;
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(169,185,197,.08),transparent 42%),
+    linear-gradient(180deg,#101619 0%,#0b1115 48%,#101619 100%);
+}
+.chapter-bridge:before{
+  content:"";position:absolute;left:50%;top:50%;
+  width:min(44vw,540px);height:160%;
+  transform:translate(-50%,-50%) scale(calc(.72 + var(--bridge-progress)*.28));
+  border:1px solid rgba(224,231,234,calc(.04 + var(--bridge-progress)*.12));
+  border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(205,220,229,calc(.025 + var(--bridge-progress)*.07)),transparent 62%);
+  box-shadow:0 0 90px rgba(196,211,220,calc(var(--bridge-progress)*.08)),inset 0 0 70px rgba(196,211,220,calc(var(--bridge-progress)*.035));
+  filter:blur(calc(1px + (1 - var(--bridge-progress))*5px));
+  transition:opacity .25s linear;
+  opacity:calc(.25 + var(--bridge-progress)*.75);
+}
+.chapter-bridge:after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:1px;height:calc(18px + var(--bridge-progress)*104px);
+  transform:translate(-50%,-50%);
+  background:linear-gradient(180deg,transparent,rgba(240,235,222,calc(.12 + var(--bridge-progress)*.62)),transparent);
+  box-shadow:0 0 16px rgba(240,229,207,calc(var(--bridge-progress)*.6)),0 0 48px rgba(221,230,233,calc(var(--bridge-progress)*.28));
+}
+.chapter-bridge span{
+  position:relative;z-index:2;margin-top:104px;
+  color:rgba(229,230,225,.3);font:300 7px/1 var(--sans);
+  letter-spacing:.38em;text-align:center;
+  opacity:calc(.28 + var(--bridge-progress)*.72);
+  transition:color .5s ease,letter-spacing .7s ease;
+}
+.chapter-bridge.is-crossing span{color:rgba(242,238,226,.62);letter-spacing:.46em}
+.bridge-entry{height:clamp(110px,16vh,190px)}
+.bridge-entry:before{width:min(32vw,420px)}
+.bridge-expanse:before{width:min(50vw,650px);height:130%}
+.bridge-orbit:before{width:min(58vw,760px);height:180%}
+.bridge-return:before{width:min(28vw,360px);height:110%;border-radius:2px}
+.chapter[data-ghost]:before{
+  content:attr(data-ghost);position:absolute;z-index:0;top:7%;right:var(--chapter-gutter);
+  height:auto;border:0;background:none;
+  color:rgba(226,231,232,.028);font:400 clamp(180px,33vw,470px)/.8 var(--serif);
+  letter-spacing:-.08em;pointer-events:none;user-select:none;
+}
+.chapter-inner{position:relative;z-index:1}
+.chapter-head h2 .title-line{
+  display:inline-block;will-change:transform,opacity;
+}
+.motion-ready .chapter-head h2 .title-line{
+  opacity:0;transform:translate3d(0,42px,0);
+  transition:transform 1.15s cubic-bezier(.16,.72,.18,1),opacity 1s ease;
+}
+.motion-ready .chapter-head.is-visible h2 .title-line{opacity:1;transform:translate3d(0,0,0)}
+.chapter-head.is-visible h2 .title-line:nth-of-type(2){transition-delay:.16s}
+.chapter-head.is-visible h2 .title-line em{display:inline-block}
+.chapter-art img{
+  transform:scale(var(--scene-scale,1.055)) translate3d(var(--mouse-x,0px),calc(var(--mouse-y,0px) + var(--scroll-y,0px)),0);
+  filter:saturate(.88) contrast(1.025) blur(var(--scene-blur,0px));
+  transition:filter .7s ease;
+}
+.return-image{
+  transform:scale(var(--return-scale,1.035)) translate3d(0,var(--return-y,0px),0);
+  will-change:transform;
+}
+.chapter-art:after{
+  background:
+    linear-gradient(180deg,rgba(8,13,18,.015) 45%,rgba(8,13,18,.46) 100%),
+    linear-gradient(90deg,rgba(8,13,18,.2),transparent 28%,transparent 72%,rgba(8,13,18,.16));
+}
+.chapter-art:before{
+  inset:16px;border-color:rgba(239,237,227,.2);
+}
+.chapter-art.is-visible:before{inset:9px}
+.chapter-art-orbit:before{border-color:rgba(245,222,188,.28)}
+.chapter-orbit .chapter-head-centered h2{ text-shadow:0 0 70px rgba(226,213,192,.13) }
+.chapter-return .chapter-inner{max-width:1700px}
+.return-scene:after{
+  content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(6,11,15,.22) 100%);
+}
+.return-frame{inset:20px}
+.return-scene:hover .return-frame{inset:12px}
+@media(max-width:700px){
+  .chapter-bridge{height:145px}
+  .bridge-entry{height:92px}
+  .chapter-bridge span{font-size:6px;letter-spacing:.24em;margin-top:86px}
+  .chapter[data-ghost]:before{top:4%;right:12px;font-size:45vw}
+  .motion-ready .chapter-head h2 .title-line{transform:translate3d(0,24px,0)}
+  .chapter-art:before{inset:9px}
+  .chapter-art.is-visible:before{inset:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .chapter-bridge:before,.chapter-bridge:after{transition:none;filter:none}
+  .motion-ready .chapter-head h2 .title-line{opacity:1;transform:none;transition:none}
+  .return-image{transform:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -399,11 +503,12 @@ body.pointer-active .cursor-mark.is-hover{width:36px;height:36px;border-color:rg
   <a href="#way-back" aria-label="The Way Back"><span>05</span></a>
 </nav>
 
-<section class="chapter chapter-city" id="quiet-city" aria-labelledby="quiet-city-title">
+<div class="chapter-bridge bridge-entry" aria-hidden="true"><span>BETWEEN THE KNOWN AND THE UNKNOWN</span></div>
+<section class="chapter chapter-city" id="quiet-city" data-ghost="02" aria-labelledby="quiet-city-title">
   <div class="chapter-inner">
     <header class="chapter-head">
       <div class="chapter-index"><span class="chapter-no">02</span><span class="chapter-name">THE QUIET CITY</span></div>
-      <h2 id="quiet-city-title">Where time<br><em>rests.</em></h2>
+      <h2 id="quiet-city-title"><span class="title-line">Where time</span><br><span class="title-line"><em>rests.</em></span></h2>
       <p class="chapter-description">A city without a crowd, where light moves slower and memory lingers longer.</p>
     </header>
     <figure class="chapter-art chapter-art-wide">
@@ -413,12 +518,13 @@ body.pointer-active .cursor-mark.is-hover{width:36px;height:36px;border-color:rg
     <div class="chapter-foot"><span>THE CITY DOES NOT SLEEP.</span><span>IT REMEMBERS.</span></div>
   </div>
 </section>
+<div class="chapter-bridge bridge-expanse" aria-hidden="true"><span>WHERE THE WORLD OPENS</span></div>
 
-<section class="chapter chapter-expanse" id="pale-expanse" aria-labelledby="pale-expanse-title">
+<section class="chapter chapter-expanse" id="pale-expanse" data-ghost="03" aria-labelledby="pale-expanse-title">
   <div class="chapter-inner">
     <header class="chapter-head">
       <div class="chapter-index"><span class="chapter-no">03</span><span class="chapter-name">THE PALE EXPANSE</span></div>
-      <h2 id="pale-expanse-title">Beyond the<br><em>last horizon.</em></h2>
+      <h2 id="pale-expanse-title"><span class="title-line">Beyond the</span><br><span class="title-line"><em>last horizon.</em></span></h2>
       <p class="chapter-description">A vastness without maps. Here, sky and ground become the same, and distance loses its meaning.</p>
     </header>
     <figure class="chapter-art chapter-art-offset">
@@ -428,12 +534,13 @@ body.pointer-active .cursor-mark.is-hover{width:36px;height:36px;border-color:rg
     <div class="chapter-foot"><span>NO ROAD LEADS HERE.</span><span>THERE IS ONLY OPENNESS.</span></div>
   </div>
 </section>
+<div class="chapter-bridge bridge-orbit" aria-hidden="true"><span>BEYOND THE PULL OF TIME</span></div>
 
-<section class="chapter chapter-orbit" id="silent-orbit" aria-labelledby="silent-orbit-title">
+<section class="chapter chapter-orbit" id="silent-orbit" data-ghost="04" aria-labelledby="silent-orbit-title">
   <div class="chapter-inner">
     <header class="chapter-head chapter-head-centered">
       <div class="chapter-index"><span class="chapter-no">04</span><span class="chapter-name">THE SILENT ORBIT</span></div>
-      <h2 id="silent-orbit-title">Somewhere<br><em>beyond time.</em></h2>
+      <h2 id="silent-orbit-title"><span class="title-line">Somewhere</span><br><span class="title-line"><em>beyond time.</em></span></h2>
       <p class="chapter-description">A chamber of circles and light, where worlds turn in quiet rhythm and the impossible feels close enough to touch.</p>
     </header>
     <figure class="chapter-art chapter-art-orbit">
@@ -442,15 +549,16 @@ body.pointer-active .cursor-mark.is-hover{width:36px;height:36px;border-color:rg
     <span class="art-sweep" aria-hidden="true"></span></figure>
   </div>
 </section>
+<div class="chapter-bridge bridge-return" aria-hidden="true"><span>THE LAST LIGHT</span></div>
 
-<section class="chapter chapter-return" id="way-back" aria-labelledby="way-back-title">
+<section class="chapter chapter-return" id="way-back" data-ghost="05" aria-labelledby="way-back-title">
   <div class="chapter-inner">
     <div class="return-scene">
       <img class="return-image" src="Lone%20Figure%20Before%20the%20Luminous%20Portal.png" alt="A lone figure approaches a glowing doorway across a dark reflective plain." loading="lazy" decoding="async">
       <div class="return-shade"></div>
       <div class="end-content">
         <div class="chapter-index"><span class="chapter-no">05</span><span class="chapter-name">THE WAY BACK</span></div>
-        <h2 id="way-back-title">Not all places<br><em>need to exist.</em></h2>
+        <h2 id="way-back-title"><span class="title-line">Not all places</span><br><span class="title-line"><em>need to exist.</em></span></h2>
         <p>Some only need to be found.</p>
         <a class="return-link" href="index.html"><span>RETURN TO WAVSTRIKE</span><i aria-hidden="true">↗</i></a>
       </div>
@@ -465,19 +573,40 @@ document.documentElement.classList.add('motion-ready');
 
 const bar = document.getElementById('progress');
 const chapterLinks = [...document.querySelectorAll('.scene-nav a')];
-const chapterSections = chapterLinks
-  .map(link => document.querySelector(link.getAttribute('href')))
-  .filter(Boolean);
+const chapterSections = chapterLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+const bridges = [...document.querySelectorAll('.chapter-bridge')];
 
 let scrollQueued = false;
+function clamp(value,min,max){return Math.max(min,Math.min(max,value))}
 function updateScrollEffects() {
   const max = document.documentElement.scrollHeight - innerHeight;
   bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
 
   document.querySelectorAll('.chapter-art img').forEach(img => {
     const rect = img.getBoundingClientRect();
-    const shift = (rect.top + rect.height * 0.5 - innerHeight * 0.5) * -0.018;
-    img.style.setProperty('--scroll-y', Math.max(-22, Math.min(22, shift)).toFixed(1) + 'px');
+    const distance = (rect.top + rect.height * .5 - innerHeight * .5) / Math.max(innerHeight,1);
+    const shift = clamp(distance * -18,-24,24);
+    const depth = 1 - clamp(Math.abs(distance),0,1);
+    img.style.setProperty('--scroll-y', shift.toFixed(1) + 'px');
+    img.style.setProperty('--scene-scale',(1.035 + depth * .035).toFixed(3));
+    img.style.setProperty('--scene-blur',(clamp(Math.abs(distance) - .65,0,.35) * .65).toFixed(2) + 'px');
+  });
+
+  const returnImage = document.querySelector('.return-image');
+  if (returnImage) {
+    const rect = returnImage.getBoundingClientRect();
+    const distance = (rect.top + rect.height * .5 - innerHeight * .5) / Math.max(innerHeight,1);
+    const depth = 1 - clamp(Math.abs(distance),0,1);
+    returnImage.style.setProperty('--return-scale',(1.025 + depth * .045).toFixed(3));
+    returnImage.style.setProperty('--return-y',clamp(distance * -12,-16,16).toFixed(1)+'px');
+  }
+
+  bridges.forEach(bridge => {
+    const rect = bridge.getBoundingClientRect();
+    const distance = Math.abs(rect.top + rect.height * .5 - innerHeight * .5) / Math.max(innerHeight * .72,1);
+    const progress = 1 - clamp(distance,0,1);
+    bridge.style.setProperty('--bridge-progress',progress.toFixed(3));
+    bridge.classList.toggle('is-crossing',progress > .3);
   });
   scrollQueued = false;
 }
@@ -487,13 +616,11 @@ function requestScrollUpdate() {
     requestAnimationFrame(updateScrollEffects);
   }
 }
-addEventListener('scroll', requestScrollUpdate, { passive: true });
-addEventListener('resize', requestScrollUpdate, { passive: true });
+addEventListener('scroll',requestScrollUpdate,{passive:true});
+addEventListener('resize',requestScrollUpdate,{passive:true});
 updateScrollEffects();
 
-const revealTargets = document.querySelectorAll(
-  '.chapter-head, .chapter-art, .chapter-foot, .return-scene'
-);
+const revealTargets = document.querySelectorAll('.chapter-head,.chapter-art,.chapter-foot,.return-scene');
 if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -502,7 +629,7 @@ if ('IntersectionObserver' in window) {
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
+  },{threshold:.12,rootMargin:'0px 0px -7% 0px'});
   revealTargets.forEach(target => revealObserver.observe(target));
 
   const activeObserver = new IntersectionObserver(entries => {
@@ -510,34 +637,30 @@ if ('IntersectionObserver' in window) {
       if (!entry.isIntersecting) return;
       chapterLinks.forEach(link => {
         const active = link.getAttribute('href') === '#' + entry.target.id;
-        if (active) link.setAttribute('aria-current', 'location');
+        if (active) link.setAttribute('aria-current','location');
         else link.removeAttribute('aria-current');
       });
     });
-  }, { rootMargin: '-38% 0px -42% 0px', threshold: 0 });
+  },{rootMargin:'-38% 0px -42% 0px',threshold:0});
   chapterSections.forEach(section => activeObserver.observe(section));
 } else {
   revealTargets.forEach(target => target.classList.add('is-visible'));
 }
 
-// A restrained pointer light and a small orbital cursor. Native cursor remains on touch devices.
+// Subtle pointer light, bespoke orbital cursor, and image micro-parallax.
 const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cursor = document.querySelector('.cursor-mark');
-if (finePointer && !reducedMotion) {
+if (finePointer && !reducedMotion && cursor) {
   let pointerFrame = 0;
   let pointerX = innerWidth * .5;
   let pointerY = innerHeight * .4;
-
-  addEventListener('pointermove', event => {
-    pointerX = event.clientX;
-    pointerY = event.clientY;
-    if (pointerFrame) return;
-    pointerFrame = requestAnimationFrame(() => {
-      document.body.style.setProperty('--pointer-x', pointerX + 'px');
-      document.body.style.setProperty('--pointer-y', pointerY + 'px');
-      cursor.style.left = pointerX + 'px';
-      cursor.style.top = pointerY + 'px';
+  addEventListener('pointermove',event => {
+    pointerX = event.clientX; pointerY = event.clientY;
+    if (!pointerFrame) pointerFrame = requestAnimationFrame(() => {
+      document.body.style.setProperty('--pointer-x',pointerX+'px');
+      document.body.style.setProperty('--pointer-y',pointerY+'px');
+      cursor.style.left = pointerX+'px'; cursor.style.top = pointerY+'px';
       pointerFrame = 0;
     });
     const art = event.target.closest && event.target.closest('.chapter-art');
@@ -547,71 +670,59 @@ if (finePointer && !reducedMotion) {
       const y = (event.clientY - rect.top) / rect.height - .5;
       const img = art.querySelector('img');
       if (img) {
-        img.style.setProperty('--mouse-x', (-x * 9).toFixed(1) + 'px');
-        img.style.setProperty('--mouse-y', (-y * 7).toFixed(1) + 'px');
+        img.style.setProperty('--mouse-x',(-x*9).toFixed(1)+'px');
+        img.style.setProperty('--mouse-y',(-y*7).toFixed(1)+'px');
       }
     }
-  }, { passive: true });
-
-  addEventListener('pointerover', event => {
+  },{passive:true});
+  addEventListener('pointerover',event => {
     if (event.target.closest && event.target.closest('a,button')) cursor.classList.add('is-hover');
   });
-  addEventListener('pointerout', event => {
+  addEventListener('pointerout',event => {
     if (event.target.closest && event.target.closest('a,button')) cursor.classList.remove('is-hover');
   });
-  addEventListener('pointerenter', () => document.body.classList.add('pointer-active'));
-  addEventListener('pointerleave', () => document.body.classList.remove('pointer-active'));
+  addEventListener('pointerenter',() => document.body.classList.add('pointer-active'));
+  addEventListener('pointerleave',() => document.body.classList.remove('pointer-active'));
 }
 
-// Low-density floating particles: pause when the tab is hidden, and skip reduced-motion users.
+// Low-density particles pause when hidden and are disabled for reduced-motion preferences.
 const canvas = document.getElementById('driftCanvas');
-const ctx = canvas && canvas.getContext ? canvas.getContext('2d', { alpha: true }) : null;
+const ctx = canvas && canvas.getContext ? canvas.getContext('2d',{alpha:true}) : null;
 if (ctx && !reducedMotion) {
-  let width = 0, height = 0, particles = [], frame = 0, lastPaint = 0;
-  const particleCount = innerWidth < 700 ? 16 : 34;
+  let width=0,height=0,particles=[],frame=0,lastPaint=0;
+  let particleCount = innerWidth < 700 ? 14 : 30;
   function resizeCanvas() {
-    const dpr = Math.min(devicePixelRatio || 1, 1.35);
-    width = innerWidth;
-    height = innerHeight;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    particles = Array.from({ length: particleCount }, (_, i) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: .35 + Math.random() * 1.05,
-      vy: .08 + Math.random() * .22,
-      vx: (Math.random() - .5) * .12,
-      a: .12 + Math.random() * .28,
-      phase: Math.random() * Math.PI * 2
+    const dpr=Math.min(devicePixelRatio||1,1.35);
+    width=innerWidth;height=innerHeight;
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    particleCount = innerWidth < 700 ? 14 : 30;
+    particles=Array.from({length:particleCount},()=>({
+      x:Math.random()*width,y:Math.random()*height,r:.35+Math.random()*.95,
+      vy:.08+Math.random()*.2,vx:(Math.random()-.5)*.12,
+      a:.1+Math.random()*.24,phase:Math.random()*Math.PI*2
     }));
   }
   function paintParticles(time) {
-    if (document.hidden) { frame = 0; return; }
-    if (time - lastPaint > 32) {
-      lastPaint = time;
-      ctx.clearRect(0, 0, width, height);
-      particles.forEach(p => {
-        p.y -= p.vy;
-        p.x += p.vx + Math.sin(time * .00025 + p.phase) * .035;
-        if (p.y < -8) { p.y = height + 8; p.x = Math.random() * width; }
-        if (p.x < -8) p.x = width + 8;
-        if (p.x > width + 8) p.x = -8;
-        const pulse = .72 + Math.sin(time * .001 + p.phase) * .2;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(238,235,224,' + (p.a * pulse).toFixed(3) + ')';
-        ctx.fill();
+    if (document.hidden) { frame=0; return; }
+    if (time-lastPaint>32) {
+      lastPaint=time;ctx.clearRect(0,0,width,height);
+      particles.forEach(p=>{
+        p.y-=p.vy;p.x+=p.vx+Math.sin(time*.00025+p.phase)*.035;
+        if(p.y<-8){p.y=height+8;p.x=Math.random()*width}
+        if(p.x<-8)p.x=width+8;if(p.x>width+8)p.x=-8;
+        const pulse=.72+Math.sin(time*.001+p.phase)*.2;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle='rgba(238,235,224,'+(p.a*pulse).toFixed(3)+')';ctx.fill();
       });
     }
-    frame = requestAnimationFrame(paintParticles);
+    frame=requestAnimationFrame(paintParticles);
   }
-  function startParticles() { if (!frame && !document.hidden) frame = requestAnimationFrame(paintParticles); }
-  resizeCanvas();
-  startParticles();
-  addEventListener('resize', resizeCanvas, { passive: true });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; }
+  function startParticles(){if(!frame&&!document.hidden)frame=requestAnimationFrame(paintParticles)}
+  resizeCanvas();startParticles();
+  addEventListener('resize',resizeCanvas,{passive:true});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0}
     else startParticles();
   });
 }
