@@ -1258,6 +1258,23 @@ body.scene-changing .journey-door{pointer-events:none!important}
 
 </style>
 <link rel="preload" as="image" href="Monumental%20City%20Beneath%20the%20Crescent%20Moon.png" fetchpriority="high">
+
+<style id="wavstrike-scene-video-integration">
+/* Scene videos inherit the original artwork framing and cinematic overlays. */
+.chapter-art video.scene-video{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+  position:relative;z-index:0;transform:scale(1.012);
+  filter:saturate(.9) contrast(1.025);pointer-events:none;
+}
+.chapter-city .chapter-art video.scene-video{object-position:center 54%}
+.chapter-expanse .chapter-art video.scene-video{object-position:center 52%}
+.chapter-art-orbit video.scene-video{object-position:center 48%}
+.return-scene video.return-image{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  object-fit:cover;object-position:center 54%;z-index:0;
+  transform:none;filter:saturate(.9) contrast(1.025);pointer-events:none;
+}
+</style>
 </head>
 <body>
 <div class="progress"><span id="progress"></span></div><div class="grain"></div>
@@ -1283,7 +1300,7 @@ body.scene-changing .journey-door{pointer-events:none!important}
       <p class="chapter-description">A city without a crowd, where light moves slower and memory lingers longer.</p>
     </header>
     <figure class="chapter-art chapter-art-wide">
-      <img src="Monumental%20City%20Beneath%20the%20Crescent%20Moon.png" alt="A solitary figure facing an immense city of monumental towers and bridges, veiled in mist." loading="eager" fetchpriority="high" decoding="async">
+      <video class="scene-video" autoplay muted loop playsinline preload="metadata" aria-label="A living cinematic view of the Quiet City"><source src="futuristic-cityscape-animation-muse-video-2-ai-playground-411578.mp4" type="video/mp4"></video>
       <figcaption><span>AN UNMAPPED PLACE</span><span>01 / 04</span></figcaption>
     <span class="art-sweep" aria-hidden="true"></span></figure>
     <div class="chapter-foot"><span>THE CITY DOES NOT SLEEP.</span><span>IT REMEMBERS.</span></div>
@@ -1300,7 +1317,7 @@ body.scene-changing .journey-door{pointer-events:none!important}
       <p class="chapter-description">A vastness without maps. Here, sky and ground become the same, and distance loses its meaning.</p>
     </header>
     <figure class="chapter-art chapter-art-offset">
-      <img src="Solitary%20Figure%20Beneath%20the%20Sky%20Ring.png" alt="A solitary figure stands on a mirror-like plain beneath immense clouds and distant mountains." loading="lazy" decoding="async">
+      <video class="scene-video" autoplay muted loop playsinline preload="metadata" aria-label="A living cinematic view of the Pale Expanse"><source src="monumental-ring-dolly-muse-video-2-ai-playground-087706.mp4" type="video/mp4"></video>
       <figcaption><span>THE EDGE OF DISTANCE</span><span>02 / 04</span></figcaption>
     <span class="art-sweep" aria-hidden="true"></span></figure>
     <div class="chapter-foot"><span>NO ROAD LEADS HERE.</span><span>THERE IS ONLY OPENNESS.</span></div>
@@ -1317,7 +1334,7 @@ body.scene-changing .journey-door{pointer-events:none!important}
       <p class="chapter-description">A chamber of circles and light, where worlds turn in quiet rhythm and the impossible feels close enough to touch.</p>
     </header>
     <figure class="chapter-art chapter-art-orbit">
-      <img src="Coliseum%20Beneath%20the%20Glowing%20Moon.png" alt="A colossal luminous sphere suspended within a vast circular architectural chamber." loading="lazy" decoding="async">
+      <video class="scene-video" autoplay muted loop playsinline preload="metadata" aria-label="A living cinematic view of the Silent Orbit"><source src="cosmic-temple-animation-muse-video-2-ai-playground-713842.mp4" type="video/mp4"></video>
       <figcaption><span>A PLACE OF QUIET GRAVITY</span><span>03 / 04</span></figcaption>
     <span class="art-sweep" aria-hidden="true"></span></figure>
     <button class="enter enter-portal journey-door" type="button" data-journey-next="way-back" aria-label="Open the door to the Way Back"><span class="enter-gateway" aria-hidden="true"><i></i><b></b></span><span class="enter-label">ENTER</span></button>
@@ -1328,7 +1345,7 @@ body.scene-changing .journey-door{pointer-events:none!important}
 <section class="chapter chapter-return" id="way-back" data-ghost="05" aria-labelledby="way-back-title">
   <div class="chapter-inner">
     <div class="return-scene">
-      <img class="return-image" src="Lone%20Figure%20Before%20the%20Luminous%20Portal.png" alt="A lone figure approaches a glowing doorway across a dark reflective plain." loading="lazy" decoding="async">
+      <video class="return-image scene-video" autoplay muted loop playsinline preload="metadata" aria-label="A seamless cinematic loop of the Way Back portal"><source src="mystical-portal-loop-muse-video-2-ai-playground-838817.mp4" type="video/mp4"></video>
       <div class="return-shade"></div>
       <div class="end-content">
         <div class="chapter-index"><span class="chapter-no">05</span><span class="chapter-name">THE WAY BACK</span></div>
