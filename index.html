@@ -2975,10 +2975,7 @@ body,main{background:#090d11}
       else showHome(true, true);
     });
     document.getElementById('enterButton').addEventListener('click', () => {
-      showHome(false);
-      document.getElementById('collections').scrollIntoView({
-        behavior: 'smooth'
-      });
+      window.location.href = '/elsewhere.html';
     });
 
     menuToggle.addEventListener('click', () => {
