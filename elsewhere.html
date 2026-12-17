@@ -669,6 +669,10 @@ body{--pointer-x:50vw;--pointer-y:40vh}
   .chapter-art img,.return-image{transform:none!important;filter:none!important}
 }
 
+
+/* Preserve active links and pointer sensing on top of the immersive image layers. */
+.chapter-art,.return-scene{pointer-events:auto}
+.chapter-head,.chapter-head *,.end-content,.end-content *{pointer-events:auto}
 </style>
 </head>
 <body>
