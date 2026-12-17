@@ -2540,6 +2540,25 @@ body,main{background:#090d11}
       .enter-portal .enter-gateway{animation:none !important}
     }
 
+
+    /* WORDMARK + ORBIT PROPORTIONS — more breathing room, same visual language */
+    .hero h1.hero-wordmark{
+      font-size:clamp(64px, 9.5vw, 132px) !important;
+      letter-spacing:.025em !important;
+      gap:clamp(12px, 1.35vw, 20px) !important;
+    }
+    .hero .hero-orbit{
+      width:min(72vw, 900px) !important;
+    }
+    @media(max-width:760px){
+      .hero h1.hero-wordmark{
+        font-size:clamp(32px, 8.5vw, 60px) !important;
+        letter-spacing:.015em !important;
+        gap:clamp(7px, 1.2vw, 11px) !important;
+      }
+      .hero .hero-orbit{width:100vw !important}
+    }
+
 </style>
 </head>
 
