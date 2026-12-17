@@ -2518,6 +2518,42 @@ body,main{background:#090d11}
       .hero-wordmark .hero-letter { animation: none !important; background-position: 50% 50%; }
     }
 
+
+    /* ELECTRIC CURRENT — a soft travelling pulse around the outer door frame */
+    .enter-portal .enter-gateway:after{
+      border:1.5px solid transparent !important;
+      border-bottom:1px solid transparent !important;
+      background:
+        linear-gradient( transparent, transparent ) padding-box,
+        linear-gradient(135deg,
+          rgba(220,239,252,.34) 0%,
+          rgba(220,239,252,.34) 34%,
+          rgba(255,255,255,.98) 47%,
+          rgba(177,224,250,.95) 52%,
+          rgba(220,239,252,.34) 64%,
+          rgba(220,239,252,.34) 100%) border-box !important;
+      background-size:100% 100%, 280% 280% !important;
+      background-position:0 0, 150% 150% !important;
+      animation:doorFrameCurrent 3.2s linear infinite !important;
+      box-shadow:0 0 5px rgba(185,226,250,.16),0 0 14px rgba(185,226,250,.10) !important;
+    }
+    @keyframes doorFrameCurrent{
+      0%{
+        background-position:0 0, 150% 150%;
+        box-shadow:0 0 4px rgba(185,226,250,.12),0 0 10px rgba(185,226,250,.06);
+      }
+      48%{
+        box-shadow:0 0 7px rgba(210,239,255,.42),0 0 19px rgba(185,226,250,.22);
+      }
+      100%{
+        background-position:0 0, -50% -50%;
+        box-shadow:0 0 4px rgba(185,226,250,.12),0 0 10px rgba(185,226,250,.06);
+      }
+    }
+    @media(prefers-reduced-motion:reduce){
+      .enter-portal .enter-gateway:after{animation:none !important}
+    }
+
 </style>
 </head>
 
