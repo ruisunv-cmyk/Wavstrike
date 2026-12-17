@@ -983,17 +983,6 @@ body.journey-active .chapter-inner{
   bottom:clamp(74px,11vh,132px)!important;width:min(56vw,720px)!important;
   transform:none!important;align-items:flex-start!important;text-align:left!important;
 }
-.portal-wipe{
-  position:fixed;inset:0;z-index:99990;pointer-events:none;opacity:0;
-  background:radial-gradient(ellipse at var(--portal-x,92%) var(--portal-y,88%),rgba(255,250,226,.98) 0%,rgba(237,235,219,.97) 26%,rgba(197,211,204,.94) 48%,rgba(17,24,27,.99) 100%);
-  clip-path:ellipse(var(--portal-rx,2.4%) var(--portal-ry,4.2%) at var(--portal-x,92%) var(--portal-y,88%));
-  transition:clip-path .88s cubic-bezier(.16,.72,.18,1),opacity .3s ease;
-}
-.portal-wipe.is-opening{opacity:1;clip-path:ellipse(130% 145% at var(--portal-x,92%) var(--portal-y,88%))}
-.portal-wipe.is-closing{
-  opacity:0;clip-path:ellipse(var(--portal-rx,2.4%) var(--portal-ry,4.2%) at var(--portal-x,92%) var(--portal-y,88%));
-  transition:clip-path .9s cubic-bezier(.16,.72,.18,1),opacity .35s ease .48s;
-}
 @media(max-width:760px){
   .journey-door{right:18px!important;bottom:24px!important;width:88px!important;height:104px!important}
   .journey-door .enter-gateway{flex-basis:52px;width:40px;height:52px}
@@ -1008,8 +997,254 @@ body.journey-active .chapter-inner{
 }
 @media(prefers-reduced-motion:reduce){
   .journey-door .enter-gateway,.journey-door .enter-gateway b{animation:none!important;transition:none!important}
-  .portal-wipe{transition:none!important}
   .chapter-art.is-visible img,.return-scene.is-visible .return-image{animation:none!important;transform:none!important}
+}
+
+
+/* =========================================
+   WAVSTRIKE / ELSEWHERE
+   Quiet cinematic hierarchy — one world, one image, one door.
+========================================= */
+:root{
+  --world-ink:#f1efe8;
+  --world-muted:rgba(241,239,232,.68);
+  --world-line:rgba(241,239,232,.16);
+  --world-gutter:clamp(28px,7vw,112px);
+}
+html{scroll-behavior:smooth}
+body{background:#0c1114;color:var(--world-ink)}
+.grain{opacity:.025!important;mix-blend-mode:soft-light}
+.ambient-wash{opacity:.12!important}
+.drift-canvas{opacity:.18!important}
+.nav{
+  position:fixed!important;z-index:120!important;top:0!important;left:0!important;right:0!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  padding:27px 5.5vw!important;border:0!important;
+  background:linear-gradient(180deg,rgba(7,11,13,.34),transparent)!important;
+}
+.nav .brand{
+  color:rgba(244,242,235,.82)!important;font-family:"Megrim",sans-serif!important;
+  font-size:18px!important;letter-spacing:.17em!important;font-weight:400!important;
+}
+.nav-note{color:rgba(244,242,235,.42);font:300 7px/1 var(--sans);letter-spacing:.28em}
+.progress{z-index:130!important;height:1px!important;background:rgba(255,255,255,.08)!important}
+.progress span{background:rgba(238,229,208,.76)!important;box-shadow:none!important}
+.hero{position:relative!important;height:100svh!important;min-height:640px!important;overflow:hidden!important;background:#0b1115!important}
+.hero-video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+.hero:after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,9,12,.22),transparent 30%,rgba(5,9,12,.16) 62%,rgba(5,9,12,.48))!important;
+}
+.hero-copy{z-index:3!important}
+.hero .eyebrow{font-size:8px!important;letter-spacing:.34em!important;color:rgba(245,243,235,.68)!important}
+.hero h1{font-size:clamp(70px,12.5vw,168px)!important;line-height:.88!important;letter-spacing:-.045em!important;color:rgba(247,245,239,.82)!important}
+.hero .subtitle{font-size:9px!important;letter-spacing:.28em!important;color:rgba(245,243,235,.62)!important}
+.hero .scroll{font-size:7px!important;letter-spacing:.28em!important;color:rgba(245,243,235,.62)!important}
+.intro{
+  position:relative!important;display:block!important;width:100%!important;
+  height:100svh!important;min-height:640px!important;padding:0!important;margin:0!important;
+  overflow:hidden!important;
+  background:radial-gradient(ellipse at 76% 58%,rgba(180,193,188,.075),transparent 26%),linear-gradient(135deg,#10171a 0%,#12191c 52%,#0b1114 100%)!important;
+}
+.intro:before{
+  width:min(44vw,560px)!important;opacity:.42!important;border-color:rgba(230,231,221,.075)!important;
+  box-shadow:0 0 75px rgba(211,226,232,.025),inset 0 0 70px rgba(211,226,232,.018)!important;
+}
+.intro:after{height:36%!important;opacity:.5!important}
+.intro>div:first-child{position:absolute!important;top:17vh!important;left:var(--world-gutter)!important;z-index:2!important}
+.intro .index{color:rgba(240,237,226,.56)!important;font:300 8px/1.4 var(--sans)!important;letter-spacing:.28em!important}
+.intro>div:nth-child(2){
+  position:absolute!important;left:var(--world-gutter)!important;right:auto!important;
+  bottom:clamp(125px,18vh,205px)!important;width:min(760px,69vw)!important;max-width:760px!important;
+  text-align:left!important;
+}
+.intro h2{
+  margin:0!important;color:#efede6!important;
+  font:400 clamp(64px,8.4vw,118px)/.84 var(--serif)!important;
+  letter-spacing:-.045em!important;text-shadow:none!important;
+}
+.intro-copy{max-width:470px!important;margin:27px 0 0!important;color:rgba(236,234,225,.58)!important;font:300 11px/1.9 var(--sans)!important}
+.intro-copy p{margin:0 0 8px!important}
+.chapter-bridge{display:none!important;height:0!important;margin:0!important}
+html.portal-journey-ready body:not(.journey-active) .chapter{display:none!important}
+body.journey-active{overflow:hidden!important;height:100svh!important;overscroll-behavior:none!important}
+body.journey-active .hero,body.journey-active #threshold,body.journey-active .chapter-bridge,body.journey-active .scene-nav{display:none!important}
+body.journey-active .chapter{display:none!important}
+body.journey-active .chapter.is-active{
+  display:block!important;position:fixed!important;inset:0!important;z-index:45!important;
+  width:100vw!important;height:100svh!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;opacity:1!important;
+}
+body.journey-active .chapter-inner{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  max-width:none!important;margin:0!important;pointer-events:none!important;
+}
+.chapter{
+  position:relative!important;top:auto!important;z-index:auto!important;display:block;
+  width:100%;height:100svh;min-height:640px;max-height:none;margin:0;padding:0;
+  overflow:hidden;isolation:isolate;background:#0d1418;opacity:1!important;backface-visibility:hidden;
+}
+.chapter-city,.chapter-expanse,.chapter-orbit,.chapter-return{z-index:auto!important}
+.chapter-art,.chapter-expanse .chapter-art,.chapter-art-orbit{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-height:0!important;margin:0!important;padding:0!important;border:0!important;
+  box-shadow:none!important;overflow:hidden!important;background:#0b1114!important;
+}
+.chapter-art:before{display:none!important}
+.chapter-art:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(5,9,12,.64) 0%,rgba(5,9,12,.28) 28%,transparent 66%),
+    linear-gradient(90deg,rgba(5,9,12,.20),transparent 54%)!important;opacity:1!important;
+}
+.chapter-art img,.return-image{
+  display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+  object-position:center!important;transform:scale(1.012)!important;
+  filter:saturate(.88) contrast(1.025)!important;animation:none!important;transition:none!important;will-change:transform;
+}
+.chapter-city .chapter-art img{object-position:center 54%!important}
+.chapter-expanse .chapter-art img{object-position:center 52%!important}
+.chapter-art-orbit img{object-position:center 48%!important}
+.chapter-head,.chapter-expanse .chapter-head,.chapter-head-centered{
+  position:absolute!important;left:var(--world-gutter)!important;right:auto!important;top:auto!important;
+  bottom:clamp(112px,16vh,178px)!important;z-index:5!important;
+  width:min(690px,64vw)!important;max-width:690px!important;display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;gap:0!important;padding:0!important;margin:0!important;
+  border:0!important;text-align:left!important;transform:none!important;pointer-events:auto!important;
+  opacity:1!important;clip-path:none!important;text-shadow:0 2px 24px rgba(0,0,0,.22)!important;
+}
+.chapter-index{display:flex!important;flex-direction:row!important;align-items:center!important;gap:15px!important;margin:0 0 24px!important;padding:0!important}
+.chapter-index:after{display:none!important}
+.chapter-no{color:rgba(245,241,231,.78)!important;font:400 25px/.9 var(--serif)!important}
+.chapter-name{color:rgba(245,241,231,.68)!important;font:300 7px/1.4 var(--sans)!important;letter-spacing:.32em!important}
+.chapter-head h2,.chapter-head-centered h2,.end-content h2{
+  margin:0!important;color:#f0eee8!important;font:400 clamp(64px,8.2vw,116px)/.82 var(--serif)!important;
+  letter-spacing:-.045em!important;text-shadow:none!important;
+}
+.chapter-head h2 em,.end-content h2 em{color:rgba(240,237,228,.84)!important;font-weight:400!important}
+.chapter-description,.chapter-head-centered .chapter-description{
+  display:block!important;max-width:390px!important;margin:22px 0 0!important;
+  color:rgba(245,243,235,.75)!important;font:300 11px/1.9 var(--sans)!important;
+  letter-spacing:.01em!important;text-shadow:none!important;
+}
+.chapter-art figcaption{
+  position:absolute!important;left:auto!important;right:var(--world-gutter)!important;
+  top:clamp(34px,7vh,76px)!important;bottom:auto!important;z-index:5!important;
+  display:flex!important;gap:18px!important;color:rgba(244,241,232,.58)!important;
+  font:300 6px/1.4 var(--sans)!important;letter-spacing:.26em!important;text-shadow:none!important;
+}
+.chapter-foot,.art-sweep,.return-frame,.chapter[data-ghost]:before{display:none!important}
+.chapter-return{padding:0!important;background:#0b1114!important}
+.chapter-return .chapter-inner{position:absolute!important;inset:0!important}
+.return-scene{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-height:0!important;border:0!important;box-shadow:none!important;overflow:hidden!important;
+}
+.return-image{object-position:center 54%!important}
+.return-shade{
+  position:absolute!important;inset:0!important;
+  background:linear-gradient(0deg,rgba(5,9,12,.62),rgba(5,9,12,.18) 36%,transparent 72%)!important;
+}
+.end-content{
+  position:absolute!important;left:var(--world-gutter)!important;right:auto!important;
+  bottom:clamp(112px,16vh,178px)!important;z-index:5!important;max-width:690px!important;
+  color:#f0eee8!important;text-shadow:none!important;
+}
+.end-content .chapter-index{margin-bottom:24px!important}
+.end-content p{margin:22px 0 0!important;color:rgba(245,243,235,.75)!important;font:300 11px/1.9 var(--sans)!important}
+.journey-door{
+  pointer-events:auto!important;position:absolute!important;z-index:20!important;
+  right:clamp(36px,7vw,112px)!important;bottom:clamp(42px,7vh,82px)!important;
+  width:104px!important;height:116px!important;min-width:0!important;
+  margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-items:center!important;gap:10px!important;
+  overflow:visible!important;border:0!important;outline:0!important;background:transparent!important;
+  color:rgba(250,247,235,.9)!important;cursor:pointer;opacity:.86;transform:none!important;
+  transition:opacity .5s ease!important;-webkit-tap-highlight-color:transparent;
+}
+.journey-door .enter-gateway{
+  position:relative!important;display:block!important;flex:0 0 58px!important;width:44px!important;height:58px!important;
+  transform:none!important;perspective:none!important;isolation:isolate;overflow:visible!important;animation:none!important;
+}
+.journey-door .enter-gateway:before{
+  content:"";position:absolute;z-index:0;inset:-12px -17px -16px;border-radius:50% 50% 8% 8%;
+  background:radial-gradient(ellipse at 50% 64%,rgba(255,239,190,.30),rgba(245,237,207,.12) 38%,transparent 76%);
+  filter:blur(11px);opacity:.44;transform:none!important;transition:opacity .55s ease,filter .55s ease;
+}
+.journey-door .enter-gateway:after{
+  content:"";position:absolute;z-index:3;inset:0;border:1px solid rgba(255,248,222,.70);
+  border-bottom-color:rgba(255,245,215,.36);border-radius:22px 22px 1px 1px;
+  box-shadow:0 0 10px rgba(255,244,207,.13),inset 0 0 10px rgba(255,244,207,.06);
+  pointer-events:none;transition:border-color .55s ease,box-shadow .55s ease;
+}
+.journey-door .enter-gateway b{
+  position:absolute;z-index:2;inset:2px 2px 1px;display:block;border:1px solid rgba(255,248,225,.52);
+  border-bottom:0;border-radius:19px 19px 0 0;
+  background:linear-gradient(155deg,rgba(255,250,225,.18),rgba(237,231,205,.075) 48%,rgba(14,19,20,.22));
+  box-shadow:inset 0 0 14px rgba(255,244,210,.10);transform:none!important;transform-origin:left center;
+  transition:transform .8s cubic-bezier(.2,.7,.2,1),background .65s ease,border-color .65s ease;
+}
+.journey-door .enter-gateway i{
+  position:absolute;z-index:4;left:35px;top:32px;width:3px;height:3px;border-radius:50%;
+  transform:translate(-50%,-50%);background:#fffce9;
+  box-shadow:0 0 4px 2px rgba(255,248,216,.58),0 0 12px 5px rgba(255,235,179,.26);
+  transition:box-shadow .6s ease;
+}
+.journey-door .enter-label{
+  display:block!important;white-space:nowrap;font-family:"Jost",sans-serif!important;
+  font-size:7px!important;font-weight:300!important;line-height:1!important;
+  letter-spacing:.3em!important;padding-left:.3em!important;color:rgba(250,247,235,.58)!important;
+  text-shadow:none!important;transition:color .5s ease,letter-spacing .5s ease!important;
+}
+.journey-door:hover,.journey-door:focus-visible{opacity:1!important;filter:none!important}
+.journey-door:hover .enter-gateway:before,.journey-door:focus-visible .enter-gateway:before{opacity:.78;filter:blur(13px)}
+.journey-door:hover .enter-gateway:after,.journey-door:focus-visible .enter-gateway:after{
+  border-color:rgba(255,253,239,.9);box-shadow:0 0 14px rgba(255,245,213,.22),inset 0 0 13px rgba(255,244,210,.08);
+}
+.journey-door:hover .enter-gateway b,.journey-door:focus-visible .enter-gateway b{
+  transform:perspective(220px) rotateY(-34deg)!important;border-color:rgba(255,252,235,.76);
+  background:linear-gradient(90deg,rgba(255,248,222,.38),rgba(255,238,193,.17) 46%,rgba(11,16,17,.1));
+}
+.journey-door:hover .enter-label,.journey-door:focus-visible .enter-label{
+  color:rgba(255,253,244,.9)!important;letter-spacing:.33em!important;
+}
+.journey-door.is-opening .enter-gateway b{
+  transform:perspective(220px) rotateY(-52deg)!important;border-color:rgba(255,252,235,.82);
+  background:linear-gradient(90deg,rgba(255,248,222,.48),rgba(255,238,193,.2) 46%,rgba(11,16,17,.1));
+}
+.journey-door.is-opening .enter-gateway:before{opacity:.82;filter:blur(14px)}
+.journey-door.is-opening .enter-gateway:after{border-color:rgba(255,253,239,.96);box-shadow:0 0 16px rgba(255,245,213,.24)}
+.journey-door.is-opening .enter-label{color:#fffdf4!important}
+.scene-cut{
+  position:fixed;inset:0;z-index:99990;pointer-events:none;background:#090e11;
+  opacity:0;transition:opacity .48s cubic-bezier(.4,0,.2,1);
+}
+.scene-cut.is-covered{opacity:1}
+body.scene-changing .journey-door{pointer-events:none!important}
+@media(max-width:760px){
+  .nav{padding:22px 24px!important}.nav .brand{font-size:15px!important}
+  .nav-note{font-size:6px;letter-spacing:.2em}
+  .hero{min-height:640px!important}
+  .intro{height:100svh!important;min-height:640px!important}
+  .intro>div:first-child{top:15vh!important;left:24px!important}
+  .intro>div:nth-child(2){left:24px!important;right:24px!important;width:auto!important;max-width:none!important;bottom:clamp(145px,20vh,190px)!important}
+  .intro h2{font-size:clamp(56px,14vw,82px)!important;line-height:.88!important}
+  .intro-copy{max-width:340px!important;margin-top:20px!important;font-size:10px!important}
+  .journey-door{right:20px!important;bottom:26px!important;width:88px!important;height:102px!important}
+  .journey-door .enter-gateway{flex-basis:52px!important;width:40px!important;height:52px!important}
+  .journey-door .enter-gateway i{left:32px!important;top:29px!important}
+  .chapter{height:100svh!important;min-height:640px!important}
+  .chapter-head,.chapter-expanse .chapter-head,.chapter-head-centered{
+    left:24px!important;right:100px!important;bottom:clamp(124px,18vh,164px)!important;width:auto!important;max-width:none!important;
+  }
+  .chapter-head h2,.chapter-head-centered h2,.end-content h2{font-size:clamp(54px,14vw,82px)!important;line-height:.87!important}
+  .chapter-description,.chapter-head-centered .chapter-description{max-width:270px!important;font-size:10px!important}
+  .chapter-art figcaption{right:24px!important;top:72px!important;font-size:5px!important}
+  .end-content{left:24px!important;right:100px!important;bottom:clamp(124px,18vh,164px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .journey-door .enter-gateway,.journey-door .enter-gateway b{animation:none!important;transition:none!important}
+  .scene-cut{transition:none!important}
+  .chapter-art img,.return-image{animation:none!important;transform:none!important}
 }
 
 </style>
@@ -1020,7 +1255,7 @@ body.journey-active .chapter-inner{
 <div class="arrival-curtain" aria-hidden="true"><span>WAVSTRIKE <i>/</i> ELSEWHERE</span><b></b></div>
 <div class="ambient-wash" aria-hidden="true"></div>
 <canvas class="drift-canvas" id="driftCanvas" aria-hidden="true"></canvas>
-<nav class="nav"><a class="brand" href="index.html">WAVSTRIKE</a><a href="index.html">Return to the ordinary</a></nav>
+<nav class="nav" aria-label="Wavstrike"><span class="brand">WAVSTRIKE</span><span class="nav-note">A CONTINUOUS JOURNEY</span></nav>
 <header class="hero">
   <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="Monolithic%20Rings%20Over%20Misty%20Mirror%20Plain.png" aria-label="A lone figure before monumental rings as mist drifts across reflective water"><source src="monumental-ring-dolly-muse-video-2-ai-playground-087706.mp4" type="video/mp4"></video><div class="sky"></div>
   <div class="hero-copy"><div class="eyebrow">A place beyond the familiar</div><h1>The Elsewhere</h1><div class="subtitle">Somewhere between memory and imagination</div><a class="scroll" href="#threshold">Enter slowly</a></div>
@@ -1043,7 +1278,7 @@ body.journey-active .chapter-inner{
       <figcaption><span>AN UNMAPPED PLACE</span><span>01 / 04</span></figcaption>
     <span class="art-sweep" aria-hidden="true"></span></figure>
     <div class="chapter-foot"><span>THE CITY DOES NOT SLEEP.</span><span>IT REMEMBERS.</span></div>
-    <button class="enter enter-portal journey-door" type="button" data-journey-next="pale-expanse" aria-label="Open the door to the Pale Expanse"><span class="enter-gateway" aria-hidden="true"><i></i><b></b></span><span class="enter-label">GO DEEPER</span></button>
+    <button class="enter enter-portal journey-door" type="button" data-journey-next="pale-expanse" aria-label="Open the door to the Pale Expanse"><span class="enter-gateway" aria-hidden="true"><i></i><b></b></span><span class="enter-label">ENTER</span></button>
   </div>
 </section>
 <div class="chapter-bridge bridge-expanse" aria-hidden="true"><span>WHERE THE WORLD OPENS</span></div>
@@ -1060,7 +1295,7 @@ body.journey-active .chapter-inner{
       <figcaption><span>THE EDGE OF DISTANCE</span><span>02 / 04</span></figcaption>
     <span class="art-sweep" aria-hidden="true"></span></figure>
     <div class="chapter-foot"><span>NO ROAD LEADS HERE.</span><span>THERE IS ONLY OPENNESS.</span></div>
-    <button class="enter enter-portal journey-door" type="button" data-journey-next="silent-orbit" aria-label="Open the door to the Silent Orbit"><span class="enter-gateway" aria-hidden="true"><i></i><b></b></span><span class="enter-label">GO DEEPER</span></button>
+    <button class="enter enter-portal journey-door" type="button" data-journey-next="silent-orbit" aria-label="Open the door to the Silent Orbit"><span class="enter-gateway" aria-hidden="true"><i></i><b></b></span><span class="enter-label">ENTER</span></button>
   </div>
 </section>
 <div class="chapter-bridge bridge-orbit" aria-hidden="true"><span>BEYOND THE PULL OF TIME</span></div>
@@ -1076,7 +1311,7 @@ body.journey-active .chapter-inner{
       <img src="Coliseum%20Beneath%20the%20Glowing%20Moon.png" alt="A colossal luminous sphere suspended within a vast circular architectural chamber." loading="lazy" decoding="async">
       <figcaption><span>A PLACE OF QUIET GRAVITY</span><span>03 / 04</span></figcaption>
     <span class="art-sweep" aria-hidden="true"></span></figure>
-    <button class="enter enter-portal journey-door" type="button" data-journey-next="way-back" aria-label="Open the door to the Way Back"><span class="enter-gateway" aria-hidden="true"><i></i><b></b></span><span class="enter-label">GO DEEPER</span></button>
+    <button class="enter enter-portal journey-door" type="button" data-journey-next="way-back" aria-label="Open the door to the Way Back"><span class="enter-gateway" aria-hidden="true"><i></i><b></b></span><span class="enter-label">ENTER</span></button>
   </div>
 </section>
 <div class="chapter-bridge bridge-return" aria-hidden="true"><span>THE LAST LIGHT</span></div>
@@ -1108,16 +1343,25 @@ const chapterById = new Map(chapters.map(chapter => [chapter.id,chapter]));
 const doorButtons = [...document.querySelectorAll('.journey-door')];
 const threshold = document.getElementById('threshold');
 let journeyBusy = false;
-let journeyStep = 0;
 
-const portalWipe = document.createElement('div');
-portalWipe.className = 'portal-wipe';
-portalWipe.setAttribute('aria-hidden','true');
-document.body.appendChild(portalWipe);
+const sceneCut = document.createElement('div');
+sceneCut.className = 'scene-cut';
+sceneCut.setAttribute('aria-hidden','true');
+document.body.appendChild(sceneCut);
 
 function setProgress(step) {
-  journeyStep = step;
   if (bar) bar.style.width = (step / 5 * 100).toFixed(1) + '%';
+}
+
+function preloadChapter(id) {
+  const image = chapterById.get(id)?.querySelector('img');
+  if (!image) return;
+  image.loading = 'eager';
+  if (!image.dataset.preloaded) {
+    const preload = new Image();
+    preload.src = image.currentSrc || image.src;
+    image.dataset.preloaded = 'true';
+  }
 }
 
 function showChapter(id) {
@@ -1125,12 +1369,10 @@ function showChapter(id) {
   if (!active) return false;
 
   document.body.classList.add('journey-active');
-  chapters.forEach(chapter => {
-    const selected = chapter === active;
-    chapter.classList.toggle('is-active',selected);
-    if (!selected) chapter.querySelectorAll('.is-visible').forEach(el => el.classList.remove('is-visible'));
-  });
-  active.querySelectorAll('.chapter-head,.chapter-art,.chapter-foot,.return-scene').forEach(el => el.classList.add('is-visible'));
+  chapters.forEach(chapter => chapter.classList.toggle('is-active',chapter === active));
+  active.querySelectorAll('.chapter-head,.chapter-art,.return-scene').forEach(el => el.classList.add('is-visible'));
+  const nextId = active.querySelector('[data-journey-next]')?.dataset.journeyNext;
+  if (nextId) preloadChapter(nextId);
   window.scrollTo(0,0);
   return true;
 }
@@ -1143,42 +1385,35 @@ function beginPortal(button) {
 
   journeyBusy = true;
   button.classList.add('is-opening');
+  document.body.classList.add('scene-changing');
 
-  const aperture = button.querySelector('.enter-gateway') || button;
-  const rect = aperture.getBoundingClientRect();
-  const x = ((rect.left + rect.width / 2) / Math.max(innerWidth,1) * 100).toFixed(2) + '%';
-  const y = ((rect.top + rect.height / 2) / Math.max(innerHeight,1) * 100).toFixed(2) + '%';
-  portalWipe.style.setProperty('--portal-x',x);
-  portalWipe.style.setProperty('--portal-y',y);
-  portalWipe.style.setProperty('--portal-rx',Math.max(1.5,rect.width / innerWidth * 55).toFixed(2) + '%');
-  portalWipe.style.setProperty('--portal-ry',Math.max(3,rect.height / innerHeight * 55).toFixed(2) + '%');
-  portalWipe.classList.remove('is-closing');
-  portalWipe.classList.add('is-opening');
+  // The door opens in place. The new world is revealed by a quiet, even dark cut.
+  window.setTimeout(() => sceneCut.classList.add('is-covered'),210);
 
   window.setTimeout(() => {
     if (returnHome) {
       window.location.href = '/';
       return;
     }
-
     if (!showChapter(targetId)) {
-      portalWipe.classList.remove('is-opening');
+      sceneCut.classList.remove('is-covered');
       button.classList.remove('is-opening');
+      document.body.classList.remove('scene-changing');
       journeyBusy = false;
       return;
     }
 
     const nextStep = chapters.findIndex(chapter => chapter.id === targetId) + 2;
     setProgress(nextStep);
-    portalWipe.classList.remove('is-opening');
-    portalWipe.classList.add('is-closing');
-
-    window.setTimeout(() => {
-      portalWipe.classList.remove('is-closing');
-      button.classList.remove('is-opening');
-      journeyBusy = false;
-    },980);
-  },760);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      sceneCut.classList.remove('is-covered');
+      window.setTimeout(() => {
+        button.classList.remove('is-opening');
+        document.body.classList.remove('scene-changing');
+        journeyBusy = false;
+      },620);
+    }));
+  },690);
 }
 
 doorButtons.forEach(button => button.addEventListener('click',() => beginPortal(button)));
@@ -1194,7 +1429,7 @@ if (threshold && bar) {
   addEventListener('resize',updateThresholdProgress,{passive:true});
   updateThresholdProgress();
 }
-
+preloadChapter('quiet-city');
 </script>
 // Match the homepage's animated flying figure, fluttering cape and comet trail.
 const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
