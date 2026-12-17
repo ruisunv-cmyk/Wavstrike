@@ -2559,6 +2559,49 @@ body,main{background:#090d11}
       .hero .hero-orbit{width:100vw !important}
     }
 
+
+    /* DOORWAY CURRENT — the same cool electric pulse used by the letters */
+    .enter-portal .enter-gateway:after{
+      animation:doorFrameCurrent 3.2s ease-in-out infinite;
+    }
+    .enter-portal .enter-gateway b{
+      animation:doorInnerCurrent 3.2s ease-in-out infinite;
+    }
+    .enter-portal.is-near .enter-gateway:after,
+    .enter-portal:hover .enter-gateway:after{
+      border-color:rgba(232,247,255,.96)!important;
+      box-shadow:0 0 8px rgba(185,232,255,.42),
+        0 0 22px rgba(155,220,255,.3),
+        inset 0 0 14px rgba(205,239,255,.12)!important;
+    }
+    .enter-portal.is-near .enter-gateway b,
+    .enter-portal:hover .enter-gateway b{
+      border-color:rgba(210,239,255,.8)!important;
+      box-shadow:inset 0 0 18px rgba(155,220,255,.14),
+        0 0 12px rgba(155,220,255,.2)!important;
+    }
+    .enter-portal.is-near .enter-gateway i,
+    .enter-portal:hover .enter-gateway i{
+      box-shadow:0 0 7px 3px rgba(220,244,255,.9),
+        0 0 24px 10px rgba(155,220,255,.58)!important;
+    }
+    @keyframes doorFrameCurrent{
+      0%,100%{filter:drop-shadow(0 0 1px rgba(155,220,255,.08))}
+      42%{filter:drop-shadow(0 0 2px rgba(155,220,255,.2))}
+      50%{filter:drop-shadow(0 0 7px rgba(185,232,255,.72))}
+      58%{filter:drop-shadow(0 0 2px rgba(155,220,255,.18))}
+    }
+    @keyframes doorInnerCurrent{
+      0%,100%{border-color:rgba(244,249,252,.38);filter:brightness(1)}
+      46%{border-color:rgba(190,230,255,.58);filter:brightness(1.12)}
+      52%{border-color:rgba(225,245,255,.92);filter:brightness(1.45)}
+      60%{border-color:rgba(190,230,255,.48);filter:brightness(1.08)}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .enter-portal .enter-gateway:after,
+      .enter-portal .enter-gateway b{animation:none!important}
+    }
+
 </style>
 </head>
 
