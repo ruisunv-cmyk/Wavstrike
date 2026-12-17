@@ -15,8 +15,8 @@
 .grain{position:fixed;inset:0;z-index:10;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
 .progress{position:fixed;z-index:20;top:0;left:0;width:100%;height:1px;background:rgba(255,255,255,.12)}.progress span{display:block;height:100%;width:0;background:#e8e3d8}
 .nav{position:absolute;z-index:12;top:0;left:0;width:100%;padding:28px 5.5vw;display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(239,237,229,.72)}.brand{font-family:Megrim,sans-serif;font-size:22px;letter-spacing:.18em;color:var(--ink)}.nav a:last-child{border-bottom:1px solid var(--line);padding-bottom:7px}
-.hero{height:100svh;min-height:680px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 52%,#aeb6ad 0%,#69777a 18%,#34464b 43%,#1b292e 68%,#111719 100%)}
-.sky{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,15,18,.15),transparent 38%,rgba(8,14,17,.4) 78%,#111719 100%);z-index:2}
+.hero{height:100svh;min-height:680px;position:relative;overflow:hidden;isolation:isolate;background:#111719}\n.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;z-index:0}\n.hero:after{content:\"\";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,13,17,.24) 0%,transparent 28%,rgba(8,13,17,.03) 56%,rgba(8,13,17,.42) 100%);pointer-events:none}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,15,18,.12),transparent 40%,rgba(8,14,17,.2) 78%,rgba(17,23,25,.58) 100%);z-index:2;pointer-events:none}
 .sun{position:absolute;width:min(27vw,330px);aspect-ratio:1;border-radius:50%;left:50%;top:39%;transform:translate(-50%,-50%);background:radial-gradient(circle at 42% 38%,rgba(245,241,222,.95),rgba(214,219,202,.68) 38%,rgba(190,207,197,.08) 70%,transparent 72%);filter:blur(1px);opacity:.82;z-index:1}
 .haze{position:absolute;left:-10%;right:-10%;top:49%;height:28%;background:linear-gradient(180deg,transparent,rgba(213,220,206,.19),rgba(190,205,196,.04),transparent);filter:blur(22px);z-index:4}
 .ridge{position:absolute;left:-8%;right:-8%;bottom:13%;height:36%;background:linear-gradient(145deg,#293a3d,#182629 62%,#11191c);clip-path:polygon(0 63%,10% 49%,18% 56%,29% 22%,39% 50%,51% 13%,62% 48%,74% 28%,85% 57%,100% 35%,100% 100%,0 100%);z-index:3;opacity:.82}
@@ -40,7 +40,7 @@
 <div class="progress"><span id="progress"></span></div><div class="grain"></div>
 <nav class="nav"><a class="brand" href="index.html">WAVSTRIKE</a><a href="index.html">Return to the ordinary</a></nav>
 <header class="hero">
-  <div class="sun"></div><div class="haze"></div><div class="ridge"></div><div class="plane"></div><div class="arch"></div><div class="arch-line"></div><div class="figure"></div><div class="sky"></div>
+  <img class="hero-image" src="Monolithic%20Rings%20Over%20Misty%20Mirror%20Plain.png" alt="A lone figure beneath colossal rings rising through mist"><div class="sky"></div>
   <div class="hero-copy"><div class="eyebrow">A place beyond the familiar</div><h1>The Elsewhere</h1><div class="subtitle">Somewhere between memory and imagination</div><a class="scroll" href="#threshold">Enter slowly</a></div>
 </header>
 <main>
