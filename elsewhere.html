@@ -208,10 +208,183 @@ body{background:#101619}
   .return-link{transition:none}
 }
 
+
+/* =========================================
+   ELSEWHERE — ATMOSPHERIC INTERACTION LAYER
+   Light, depth, transitions and tactile detail
+========================================= */
+html.motion-ready{scroll-behavior:smooth}
+body{--pointer-x:50vw;--pointer-y:40vh}
+.progress{height:2px;background:rgba(255,255,255,.08);box-shadow:0 0 12px rgba(225,238,246,.08)}
+.progress span{background:linear-gradient(90deg,#aab9c3,#f4eadc 68%,#f6dcb6);box-shadow:0 0 12px rgba(242,231,213,.42)}
+.grain{opacity:.055;mix-blend-mode:soft-light}
+.arrival-curtain{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+  background:#0c1216;color:rgba(242,239,230,.76);pointer-events:none;
+  animation:curtain-lift 1.45s cubic-bezier(.76,0,.18,1) .18s forwards;
+}
+.arrival-curtain span{font:300 8px/1 var(--sans);letter-spacing:.42em;opacity:0;animation:curtain-word .7s ease .12s forwards}
+.arrival-curtain i{font-style:normal;color:rgba(239,211,174,.7);padding:0 8px}
+.arrival-curtain b{
+  position:absolute;left:50%;top:50%;width:1px;height:0;
+  background:linear-gradient(180deg,transparent,rgba(244,225,196,.75),transparent);
+  box-shadow:0 0 22px rgba(242,222,190,.35);
+  animation:curtain-line .75s ease .18s forwards;
+}
+@keyframes curtain-lift{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0);visibility:hidden}}
+@keyframes curtain-word{to{opacity:1;letter-spacing:.52em}}
+@keyframes curtain-line{0%{height:0;opacity:0}45%{height:42vh;opacity:1}100%{height:0;opacity:0}}
+.ambient-wash{
+  position:fixed;inset:-20%;z-index:7;pointer-events:none;opacity:.2;
+  background:
+    radial-gradient(ellipse at var(--pointer-x) var(--pointer-y),rgba(214,226,235,.12),transparent 27%),
+    radial-gradient(ellipse at 12% 18%,rgba(124,150,167,.09),transparent 36%),
+    radial-gradient(ellipse at 88% 80%,rgba(202,174,150,.075),transparent 32%);
+  mix-blend-mode:screen;transition:opacity .6s ease;
+}
+.pointer-light{
+  position:fixed;z-index:8;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(340px circle at var(--pointer-x) var(--pointer-y),rgba(220,232,240,.09),transparent 70%);
+  mix-blend-mode:screen;transition:opacity .55s ease;
+}
+.cursor-mark{
+  position:fixed;left:0;top:0;z-index:25;width:20px;height:20px;border:1px solid rgba(245,243,235,.5);
+  border-radius:50%;pointer-events:none;opacity:0;transform:translate3d(-50%,-50%,0) scale(.72);
+  transition:opacity .35s ease,width .35s ease,height .35s ease,border-color .35s ease,background .35s ease;
+  mix-blend-mode:difference;
+}
+.cursor-mark:before,.cursor-mark:after{content:"";position:absolute;left:50%;top:50%;background:rgba(255,255,255,.75);transform:translate(-50%,-50%)}
+.cursor-mark:before{width:1px;height:5px}.cursor-mark:after{height:1px;width:5px}
+.cursor-mark i{position:absolute;inset:-5px;border:1px solid rgba(245,243,235,.15);border-radius:50%}
+body.pointer-active .pointer-light{opacity:1}
+body.pointer-active .cursor-mark{opacity:.8;transform:translate3d(-50%,-50%,0) scale(1)}
+body.pointer-active .cursor-mark.is-hover{width:36px;height:36px;border-color:rgba(255,249,232,.9);background:rgba(245,239,222,.05)}
+.drift-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;opacity:.46}
+.nav a,.scene-nav a,.return-link{position:relative}
+.nav a:last-child:after{
+  content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;
+  background:rgba(244,239,226,.75);transition:right .45s ease;
+}
+.nav a:last-child:hover:after{right:0}
+.scene-nav a:focus-visible,.return-link:focus-visible,.scroll:focus-visible{outline:1px solid rgba(245,243,235,.8);outline-offset:6px}
+.chapter{isolation:isolate}
+.chapter:after{
+  content:"";position:absolute;z-index:0;inset:0;pointer-events:none;opacity:.35;
+  background:radial-gradient(ellipse at 50% 0%,rgba(176,195,207,.055),transparent 46%);
+}
+.chapter-head{position:relative}
+.chapter-index:after{
+  content:"";display:block;width:32px;height:1px;margin-top:3px;
+  background:linear-gradient(90deg,rgba(238,229,209,.65),transparent);
+}
+.chapter-head h2{position:relative;text-shadow:0 4px 36px rgba(0,0,0,.12)}
+.chapter-head h2 em{color:#d9d5cb;text-shadow:0 0 30px rgba(239,225,202,.08)}
+.chapter-art{
+  border:1px solid rgba(228,231,229,.16);
+  box-shadow:0 34px 90px rgba(0,0,0,.22),inset 0 0 0 1px rgba(255,255,255,.04);
+  transform:translateZ(0);
+}
+.chapter-art:before{
+  content:"";position:absolute;z-index:3;inset:12px;border:1px solid rgba(244,240,229,.16);
+  pointer-events:none;opacity:.65;transition:inset 1s cubic-bezier(.2,.7,.2,1),opacity .7s ease;
+}
+.chapter-art.is-visible:before{inset:7px;opacity:.9}
+.chapter-art:after{transition:opacity 1s ease}
+.chapter-art img{
+  will-change:transform;transform:scale(1.055) translate3d(var(--mouse-x,0px),calc(var(--mouse-y,0px) + var(--scroll-y,0px)),0);
+  animation:none!important;transition:filter 1s ease;
+  filter:saturate(.88) contrast(1.025);
+}
+.chapter-art:hover img{filter:saturate(1) contrast(1.04)}
+.art-sweep{
+  position:absolute;z-index:4;top:-20%;bottom:-20%;left:-35%;width:22%;
+  display:block;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(245,241,228,.12),transparent);
+  transform:skewX(-18deg) translateX(-160%);
+}
+.chapter-art.is-visible .art-sweep{animation:art-sweep 1.8s cubic-bezier(.2,.7,.2,1) .32s both}
+@keyframes art-sweep{0%{opacity:0;transform:skewX(-18deg) translateX(-160%)}18%{opacity:.85}100%{opacity:0;transform:skewX(-18deg) translateX(760%)}}
+.chapter-art figcaption{transition:opacity .7s ease,transform .7s ease;transform:translateY(4px);opacity:.78}
+.chapter-art:hover figcaption{opacity:1;transform:translateY(0)}
+.chapter-foot{position:relative}
+.chapter-foot:before{content:"";position:absolute;top:-10px;left:0;width:100%;height:1px;background:linear-gradient(90deg,rgba(232,231,224,.14),transparent 72%)}
+.chapter-head .chapter-index,.chapter-head h2,.chapter-head .chapter-description{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.chapter-head h2{transition-delay:.08s}
+.chapter-head .chapter-description{transition-delay:.16s}
+.motion-ready .chapter-head,
+.motion-ready .chapter-art,
+.motion-ready .chapter-foot{
+  opacity:0;transform:translateY(34px);
+  transition:opacity 1.05s ease,transform 1.15s cubic-bezier(.18,.68,.2,1);
+}
+.motion-ready .chapter-head.is-visible,
+.motion-ready .chapter-art.is-visible,
+.motion-ready .chapter-foot.is-visible{opacity:1;transform:translateY(0)}
+.motion-ready .chapter-art{clip-path:inset(5% 0 5% 0);transition:opacity 1.15s ease,transform 1.15s cubic-bezier(.18,.68,.2,1),clip-path 1.45s cubic-bezier(.18,.68,.2,1)}
+.motion-ready .chapter-art.is-visible{clip-path:inset(0 0 0 0)}
+.chapter-city .chapter-art{margin-top:clamp(38px,4.6vw,72px)}
+.chapter-expanse .chapter-art{box-shadow:0 34px 90px rgba(0,0,0,.28),-24px 0 60px rgba(0,0,0,.12)}
+.chapter-art-orbit{box-shadow:0 38px 110px rgba(0,0,0,.3),0 0 80px rgba(218,205,185,.045)}
+.return-scene{
+  border:1px solid rgba(239,235,225,.16);
+  box-shadow:0 36px 100px rgba(0,0,0,.25);
+}
+.return-image{
+  will-change:transform;transform:scale(1.035);
+  transition:transform 1.3s cubic-bezier(.2,.7,.2,1),filter 1.2s ease;
+  filter:saturate(.88) contrast(1.035);
+}
+.return-scene:hover .return-image{transform:scale(1.075);filter:saturate(1) contrast(1.05)}
+.return-frame{
+  position:absolute;z-index:3;inset:14px;border:1px solid rgba(245,240,225,.22);
+  pointer-events:none;opacity:.55;transition:inset 1s cubic-bezier(.2,.7,.2,1),opacity .8s ease;
+}
+.return-scene:hover .return-frame{inset:8px;opacity:.9}
+.return-link{overflow:hidden}
+.return-link:before{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
+  background:rgba(244,238,222,.86);transform:scaleX(0);transform-origin:left;
+  transition:transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.return-link:hover:before{transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine){
+  body{cursor:none}
+  a,button{cursor:none}
+  .cursor-mark{display:block}
+}
+@media(hover:none),(pointer:coarse){
+  .cursor-mark,.pointer-light{display:none}
+  .ambient-wash{opacity:.1}
+}
+@media(max-width:700px){
+  .ambient-wash{opacity:.07}
+  .drift-canvas{opacity:.24}
+  .arrival-curtain span{font-size:7px}
+  .chapter-art:before{inset:8px}
+  .chapter-art.is-visible:before{inset:5px}
+  .return-frame{inset:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html.motion-ready{scroll-behavior:auto}
+  .arrival-curtain{display:none}
+  .pointer-light,.cursor-mark,.drift-canvas{display:none}
+  .ambient-wash{opacity:0}
+  .motion-ready .chapter-head,.motion-ready .chapter-art,.motion-ready .chapter-foot{
+    opacity:1;transform:none;clip-path:none;transition:none
+  }
+  .chapter-art img,.return-image{transform:none!important;animation:none!important;transition:none!important}
+  .art-sweep{display:none}
+}
+
 </style>
 </head>
 <body>
 <div class="progress"><span id="progress"></span></div><div class="grain"></div>
+<div class="arrival-curtain" aria-hidden="true"><span>WAVSTRIKE <i>/</i> ELSEWHERE</span><b></b></div>
+<div class="ambient-wash" aria-hidden="true"></div>
+<div class="pointer-light" aria-hidden="true"></div>
+<canvas class="drift-canvas" id="driftCanvas" aria-hidden="true"></canvas>
+<div class="cursor-mark" aria-hidden="true"><i></i></div>
 <nav class="nav"><a class="brand" href="index.html">WAVSTRIKE</a><a href="index.html">Return to the ordinary</a></nav>
 <header class="hero">
   <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="Monolithic%20Rings%20Over%20Misty%20Mirror%20Plain.png" aria-label="A lone figure before monumental rings as mist drifts across reflective water"><source src="monumental-ring-dolly-muse-video-2-ai-playground-698382.mp4" type="video/mp4"></video><div class="sky"></div>
@@ -236,7 +409,7 @@ body{background:#101619}
     <figure class="chapter-art chapter-art-wide">
       <img src="Monumental%20City%20Beneath%20the%20Crescent%20Moon.png" alt="A solitary figure facing an immense city of monumental towers and bridges, veiled in mist." loading="lazy" decoding="async">
       <figcaption><span>AN UNMAPPED PLACE</span><span>01 / 04</span></figcaption>
-    </figure>
+    <span class="art-sweep" aria-hidden="true"></span></figure>
     <div class="chapter-foot"><span>THE CITY DOES NOT SLEEP.</span><span>IT REMEMBERS.</span></div>
   </div>
 </section>
@@ -251,7 +424,7 @@ body{background:#101619}
     <figure class="chapter-art chapter-art-offset">
       <img src="Solitary%20Figure%20Beneath%20the%20Sky%20Ring.png" alt="A solitary figure stands on a mirror-like plain beneath immense clouds and distant mountains." loading="lazy" decoding="async">
       <figcaption><span>THE EDGE OF DISTANCE</span><span>02 / 04</span></figcaption>
-    </figure>
+    <span class="art-sweep" aria-hidden="true"></span></figure>
     <div class="chapter-foot"><span>NO ROAD LEADS HERE.</span><span>THERE IS ONLY OPENNESS.</span></div>
   </div>
 </section>
@@ -266,7 +439,7 @@ body{background:#101619}
     <figure class="chapter-art chapter-art-orbit">
       <img src="Coliseum%20Beneath%20the%20Glowing%20Moon.png" alt="A colossal luminous sphere suspended within a vast circular architectural chamber." loading="lazy" decoding="async">
       <figcaption><span>A PLACE OF QUIET GRAVITY</span><span>03 / 04</span></figcaption>
-    </figure>
+    <span class="art-sweep" aria-hidden="true"></span></figure>
   </div>
 </section>
 
@@ -282,26 +455,57 @@ body{background:#101619}
         <a class="return-link" href="index.html"><span>RETURN TO WAVSTRIKE</span><i aria-hidden="true">↗</i></a>
       </div>
       <span class="return-coordinate">THE END IS ANOTHER BEGINNING</span>
+      <span class="return-frame" aria-hidden="true"></span>
     </div>
   </div>
 </section>
 </main>
 <script>
-const bar = document.getElementById('progress');
-function updateProgress() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
-}
-addEventListener('scroll', updateProgress, { passive: true });
-updateProgress();
+document.documentElement.classList.add('motion-ready');
 
+const bar = document.getElementById('progress');
 const chapterLinks = [...document.querySelectorAll('.scene-nav a')];
 const chapterSections = chapterLinks
   .map(link => document.querySelector(link.getAttribute('href')))
   .filter(Boolean);
 
+let scrollQueued = false;
+function updateScrollEffects() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+
+  document.querySelectorAll('.chapter-art img').forEach(img => {
+    const rect = img.getBoundingClientRect();
+    const shift = (rect.top + rect.height * 0.5 - innerHeight * 0.5) * -0.018;
+    img.style.setProperty('--scroll-y', Math.max(-22, Math.min(22, shift)).toFixed(1) + 'px');
+  });
+  scrollQueued = false;
+}
+function requestScrollUpdate() {
+  if (!scrollQueued) {
+    scrollQueued = true;
+    requestAnimationFrame(updateScrollEffects);
+  }
+}
+addEventListener('scroll', requestScrollUpdate, { passive: true });
+addEventListener('resize', requestScrollUpdate, { passive: true });
+updateScrollEffects();
+
+const revealTargets = document.querySelectorAll(
+  '.chapter-head, .chapter-art, .chapter-foot, .return-scene'
+);
 if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
+  revealTargets.forEach(target => revealObserver.observe(target));
+
+  const activeObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       chapterLinks.forEach(link => {
@@ -311,7 +515,105 @@ if ('IntersectionObserver' in window) {
       });
     });
   }, { rootMargin: '-38% 0px -42% 0px', threshold: 0 });
-  chapterSections.forEach(section => observer.observe(section));
+  chapterSections.forEach(section => activeObserver.observe(section));
+} else {
+  revealTargets.forEach(target => target.classList.add('is-visible'));
+}
+
+// A restrained pointer light and a small orbital cursor. Native cursor remains on touch devices.
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cursor = document.querySelector('.cursor-mark');
+if (finePointer && !reducedMotion) {
+  let pointerFrame = 0;
+  let pointerX = innerWidth * .5;
+  let pointerY = innerHeight * .4;
+
+  addEventListener('pointermove', event => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (pointerFrame) return;
+    pointerFrame = requestAnimationFrame(() => {
+      document.body.style.setProperty('--pointer-x', pointerX + 'px');
+      document.body.style.setProperty('--pointer-y', pointerY + 'px');
+      cursor.style.left = pointerX + 'px';
+      cursor.style.top = pointerY + 'px';
+      pointerFrame = 0;
+    });
+    const art = event.target.closest && event.target.closest('.chapter-art');
+    if (art) {
+      const rect = art.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      const img = art.querySelector('img');
+      if (img) {
+        img.style.setProperty('--mouse-x', (-x * 9).toFixed(1) + 'px');
+        img.style.setProperty('--mouse-y', (-y * 7).toFixed(1) + 'px');
+      }
+    }
+  }, { passive: true });
+
+  addEventListener('pointerover', event => {
+    if (event.target.closest && event.target.closest('a,button')) cursor.classList.add('is-hover');
+  });
+  addEventListener('pointerout', event => {
+    if (event.target.closest && event.target.closest('a,button')) cursor.classList.remove('is-hover');
+  });
+  addEventListener('pointerenter', () => document.body.classList.add('pointer-active'));
+  addEventListener('pointerleave', () => document.body.classList.remove('pointer-active'));
+}
+
+// Low-density floating particles: pause when the tab is hidden, and skip reduced-motion users.
+const canvas = document.getElementById('driftCanvas');
+const ctx = canvas && canvas.getContext ? canvas.getContext('2d', { alpha: true }) : null;
+if (ctx && !reducedMotion) {
+  let width = 0, height = 0, particles = [], frame = 0, lastPaint = 0;
+  const particleCount = innerWidth < 700 ? 16 : 34;
+  function resizeCanvas() {
+    const dpr = Math.min(devicePixelRatio || 1, 1.35);
+    width = innerWidth;
+    height = innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    particles = Array.from({ length: particleCount }, (_, i) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: .35 + Math.random() * 1.05,
+      vy: .08 + Math.random() * .22,
+      vx: (Math.random() - .5) * .12,
+      a: .12 + Math.random() * .28,
+      phase: Math.random() * Math.PI * 2
+    }));
+  }
+  function paintParticles(time) {
+    if (document.hidden) { frame = 0; return; }
+    if (time - lastPaint > 32) {
+      lastPaint = time;
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.y -= p.vy;
+        p.x += p.vx + Math.sin(time * .00025 + p.phase) * .035;
+        if (p.y < -8) { p.y = height + 8; p.x = Math.random() * width; }
+        if (p.x < -8) p.x = width + 8;
+        if (p.x > width + 8) p.x = -8;
+        const pulse = .72 + Math.sin(time * .001 + p.phase) * .2;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(238,235,224,' + (p.a * pulse).toFixed(3) + ')';
+        ctx.fill();
+      });
+    }
+    frame = requestAnimationFrame(paintParticles);
+  }
+  function startParticles() { if (!frame && !document.hidden) frame = requestAnimationFrame(paintParticles); }
+  resizeCanvas();
+  startParticles();
+  addEventListener('resize', resizeCanvas, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; }
+    else startParticles();
+  });
 }
 </script>
 </body>
