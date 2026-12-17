@@ -1247,6 +1247,15 @@ body.scene-changing .journey-door{pointer-events:none!important}
   .chapter-art img,.return-image{animation:none!important;transform:none!important}
 }
 
+/* Final media fit: preserve the entire source frame; never crop/zoom the hero video. */
+.hero{background:#101619!important}
+.hero-video{
+  width:100%!important;height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#101619!important;
+}
+
 </style>
 <link rel="preload" as="image" href="Monumental%20City%20Beneath%20the%20Crescent%20Moon.png" fetchpriority="high">
 </head>
@@ -1578,7 +1587,7 @@ document.addEventListener('pointerdown',event=>{
   window.setTimeout(()=>flare.remove(),1450);
 },{passive:true});
 
-// Low-density particles pause when hidden and are disabled for reduced-motion preferences.// Low-density particles pause when hidden and are disabled for reduced-motion preferences.
+// Low-density particles pause when hidden and are disabled for reduced-motion preferences.
 const canvas = document.getElementById('driftCanvas');
 const ctx = canvas && canvas.getContext ? canvas.getContext('2d',{alpha:true}) : null;
 if (ctx && !reducedMotion) {
