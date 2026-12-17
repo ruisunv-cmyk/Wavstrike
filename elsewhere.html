@@ -673,7 +673,30 @@ body{--pointer-x:50vw;--pointer-y:40vh}
 /* Preserve active links and pointer sensing on top of the immersive image layers. */
 .chapter-art,.return-scene{pointer-events:auto}
 .chapter-head,.chapter-head *,.end-content,.end-content *{pointer-events:auto}
+
+/* Smooth scene handoff: opacity is eased by the animation frame controller. */
+.chapter{
+  transition:none!important;
+  backface-visibility:hidden;
+}
+.chapter-art img{
+  transition:none!important;
+  filter:saturate(.9) contrast(1.025)!important;
+  backface-visibility:hidden;
+  transform:translate3d(var(--mouse-x,0px),calc(var(--mouse-y,0px) + var(--scroll-y,0px)),0) scale(var(--scene-scale,1.08))!important;
+}
+.return-image{
+  transition:none!important;
+  backface-visibility:hidden;
+}
+.chapter-art:after{transition:none!important}
+@media(prefers-reduced-motion:reduce){
+  .chapter{opacity:1!important}
+  .chapter-art img,.return-image{transition:none!important;filter:none!important;transform:none!important}
+}
+
 </style>
+<link rel="preload" as="image" href="Monumental%20City%20Beneath%20the%20Crescent%20Moon.png" fetchpriority="high">
 </head>
 <body>
 <div class="progress"><span id="progress"></span></div><div class="grain"></div>
@@ -703,7 +726,7 @@ body{--pointer-x:50vw;--pointer-y:40vh}
       <p class="chapter-description">A city without a crowd, where light moves slower and memory lingers longer.</p>
     </header>
     <figure class="chapter-art chapter-art-wide">
-      <img src="Monumental%20City%20Beneath%20the%20Crescent%20Moon.png" alt="A solitary figure facing an immense city of monumental towers and bridges, veiled in mist." loading="lazy" decoding="async">
+      <img src="Monumental%20City%20Beneath%20the%20Crescent%20Moon.png" alt="A solitary figure facing an immense city of monumental towers and bridges, veiled in mist." loading="eager" fetchpriority="high" decoding="async">
       <figcaption><span>AN UNMAPPED PLACE</span><span>01 / 04</span></figcaption>
     <span class="art-sweep" aria-hidden="true"></span></figure>
     <div class="chapter-foot"><span>THE CITY DOES NOT SLEEP.</span><span>IT REMEMBERS.</span></div>
@@ -765,46 +788,92 @@ document.documentElement.classList.add('motion-ready');
 const bar = document.getElementById('progress');
 const chapterLinks = [...document.querySelectorAll('.scene-nav a')];
 const chapterSections = chapterLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
-const bridges = [...document.querySelectorAll('.chapter-bridge')];
+const chapters = [...document.querySelectorAll('.chapter')];
+
+const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
+const smoothstep = value => value * value * (3 - 2 * value);
+const sceneStates = chapters.map(scene => ({
+  scene,
+  image: scene.querySelector('.chapter-art img'),
+  returnImage: scene.querySelector('.return-image'),
+  opacity: 0,
+  targetOpacity: 0,
+  scale: 1.12,
+  targetScale: 1.12,
+  y: -10,
+  targetY: -10
+}));
 
 let scrollQueued = false;
-function clamp(value,min,max){return Math.max(min,Math.min(max,value))}
-function updateScrollEffects() {
+let sceneFrame = 0;
+let lastSceneFrame = 0;
+
+function updateSceneTargets() {
   const max = document.documentElement.scrollHeight - innerHeight;
   bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+  const viewport = Math.max(innerHeight,1);
 
-  // Each full-screen scene enters from below, overlays the previous world,
-  // and resolves from a soft blur into a sharp, full-bleed image.
-  document.querySelectorAll('.chapter').forEach(scene => {
-    const rect = scene.getBoundingClientRect();
-    const reveal = clamp(1 - rect.top / Math.max(innerHeight,1),0,1);
-    const depth = 1 - reveal;
-    scene.style.setProperty('--scene-reveal',reveal.toFixed(3));
-    const img = scene.querySelector('.chapter-art img');
-    if (img) {
-      const shift = clamp((rect.top / Math.max(innerHeight,1)) * -14,-20,20);
-      img.style.setProperty('--scroll-y',shift.toFixed(1)+'px');
-      img.style.setProperty('--scene-scale',(1.115 - reveal*.055).toFixed(3));
-      img.style.setProperty('--scene-blur',(depth*1.1).toFixed(2)+'px');
+  sceneStates.forEach(state => {
+    const rect = state.scene.getBoundingClientRect();
+    const raw = clamp(1 - rect.top / viewport,0,1);
+    const progress = smoothstep(raw);
+    state.targetOpacity = progress;
+    state.targetScale = 1.125 - progress * .065;
+    state.targetY = clamp(rect.top / viewport * -12,-16,16);
+  });
+
+  if (!sceneFrame) {
+    lastSceneFrame = 0;
+    sceneFrame = requestAnimationFrame(animateScenes);
+  }
+  scrollQueued = false;
+}
+
+function animateScenes(time) {
+  const delta = lastSceneFrame ? Math.min(time - lastSceneFrame,40) : 16.7;
+  lastSceneFrame = time;
+  const follow = 1 - Math.exp(-delta / 92);
+  let unsettled = false;
+
+  sceneStates.forEach(state => {
+    state.opacity += (state.targetOpacity - state.opacity) * follow;
+    state.scale += (state.targetScale - state.scale) * follow;
+    state.y += (state.targetY - state.y) * follow;
+
+    if (Math.abs(state.targetOpacity - state.opacity) > .001 ||
+        Math.abs(state.targetScale - state.scale) > .001 ||
+        Math.abs(state.targetY - state.y) > .02) unsettled = true;
+    else {
+      state.opacity = state.targetOpacity;
+      state.scale = state.targetScale;
+      state.y = state.targetY;
     }
-    const returnImage = scene.querySelector('.return-image');
-    if (returnImage) {
-      returnImage.style.setProperty('--return-scale',(1.11 - reveal*.055).toFixed(3));
-      returnImage.style.setProperty('--return-y',clamp(rect.top/Math.max(innerHeight,1)*-12,-14,14).toFixed(1)+'px');
+
+    state.scene.style.setProperty('--scene-reveal',state.opacity.toFixed(4));
+    if (state.image) {
+      state.image.style.setProperty('--scene-scale',state.scale.toFixed(4));
+      state.image.style.setProperty('--scroll-y',state.y.toFixed(2)+'px');
+      state.image.style.setProperty('--scene-blur','0px');
+    }
+    if (state.returnImage) {
+      state.returnImage.style.setProperty('--return-scale',state.scale.toFixed(4));
+      state.returnImage.style.setProperty('--return-y',state.y.toFixed(2)+'px');
     }
   });
 
-  scrollQueued = false;
+  if (unsettled) sceneFrame = requestAnimationFrame(animateScenes);
+  else { sceneFrame = 0; lastSceneFrame = 0; }
 }
+
 function requestScrollUpdate() {
   if (!scrollQueued) {
     scrollQueued = true;
-    requestAnimationFrame(updateScrollEffects);
+    requestAnimationFrame(updateSceneTargets);
   }
 }
 addEventListener('scroll',requestScrollUpdate,{passive:true});
 addEventListener('resize',requestScrollUpdate,{passive:true});
-updateScrollEffects();
+updateSceneTargets();
 
 const revealTargets = document.querySelectorAll('.chapter-head,.chapter-art,.chapter-foot,.return-scene');
 if ('IntersectionObserver' in window) {
