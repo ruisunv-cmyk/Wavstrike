@@ -381,7 +381,10 @@ body.pointer-active .cursor-mark.is-hover{width:36px;height:36px;border-color:rg
    THE PASSAGE SYSTEM — cinematic transitions
 ========================================= */
 .chapter-bridge{
-  --bridge-progress:0;
+  --bridge-progress:0;--bridge-scale:.72;--bridge-border:.04;--bridge-bg:.025;
+  --bridge-shadow:0;--bridge-inset:0;--bridge-blur:6px;--bridge-opacity:.25;
+  --bridge-height:18px;--bridge-line-opacity:.12;--bridge-shadow-line:0;--bridge-shadow-glow:0;
+  --bridge-label-opacity:.28;
   position:relative;isolation:isolate;overflow:hidden;
   height:clamp(150px,23vh,270px);
   display:grid;place-items:center;
@@ -392,27 +395,27 @@ body.pointer-active .cursor-mark.is-hover{width:36px;height:36px;border-color:rg
 .chapter-bridge:before{
   content:"";position:absolute;left:50%;top:50%;
   width:min(44vw,540px);height:160%;
-  transform:translate(-50%,-50%) scale(calc(.72 + var(--bridge-progress)*.28));
-  border:1px solid rgba(224,231,234,calc(.04 + var(--bridge-progress)*.12));
+  transform:translate(-50%,-50%) scale(var(--bridge-scale));
+  border:1px solid rgba(224,231,234,var(--bridge-border));
   border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(205,220,229,calc(.025 + var(--bridge-progress)*.07)),transparent 62%);
-  box-shadow:0 0 90px rgba(196,211,220,calc(var(--bridge-progress)*.08)),inset 0 0 70px rgba(196,211,220,calc(var(--bridge-progress)*.035));
-  filter:blur(calc(1px + (1 - var(--bridge-progress))*5px));
+  background:radial-gradient(ellipse at center,rgba(205,220,229,var(--bridge-bg)),transparent 62%);
+  box-shadow:0 0 90px rgba(196,211,220,var(--bridge-shadow)),inset 0 0 70px rgba(196,211,220,var(--bridge-inset));
+  filter:blur(var(--bridge-blur));
   transition:opacity .25s linear;
-  opacity:calc(.25 + var(--bridge-progress)*.75);
+  opacity:var(--bridge-opacity);
 }
 .chapter-bridge:after{
   content:"";position:absolute;left:50%;top:50%;
-  width:1px;height:calc(18px + var(--bridge-progress)*104px);
+  width:1px;height:var(--bridge-height);
   transform:translate(-50%,-50%);
-  background:linear-gradient(180deg,transparent,rgba(240,235,222,calc(.12 + var(--bridge-progress)*.62)),transparent);
-  box-shadow:0 0 16px rgba(240,229,207,calc(var(--bridge-progress)*.6)),0 0 48px rgba(221,230,233,calc(var(--bridge-progress)*.28));
+  background:linear-gradient(180deg,transparent,rgba(240,235,222,var(--bridge-line-opacity)),transparent);
+  box-shadow:0 0 16px rgba(240,229,207,var(--bridge-shadow-line)),0 0 48px rgba(221,230,233,var(--bridge-shadow-glow));
 }
 .chapter-bridge span{
   position:relative;z-index:2;margin-top:104px;
   color:rgba(229,230,225,.3);font:300 7px/1 var(--sans);
   letter-spacing:.38em;text-align:center;
-  opacity:calc(.28 + var(--bridge-progress)*.72);
+  opacity:var(--bridge-label-opacity);
   transition:color .5s ease,letter-spacing .7s ease;
 }
 .chapter-bridge.is-crossing span{color:rgba(242,238,226,.62);letter-spacing:.46em}
@@ -606,6 +609,18 @@ function updateScrollEffects() {
     const distance = Math.abs(rect.top + rect.height * .5 - innerHeight * .5) / Math.max(innerHeight * .72,1);
     const progress = 1 - clamp(distance,0,1);
     bridge.style.setProperty('--bridge-progress',progress.toFixed(3));
+    bridge.style.setProperty('--bridge-scale',(0.72+progress*.28).toFixed(3));
+    bridge.style.setProperty('--bridge-border',(0.04+progress*.12).toFixed(3));
+    bridge.style.setProperty('--bridge-bg',(0.025+progress*.07).toFixed(3));
+    bridge.style.setProperty('--bridge-shadow',(progress*.08).toFixed(3));
+    bridge.style.setProperty('--bridge-inset',(progress*.035).toFixed(3));
+    bridge.style.setProperty('--bridge-blur',(1+(1-progress)*5).toFixed(2)+'px');
+    bridge.style.setProperty('--bridge-opacity',(0.25+progress*.75).toFixed(3));
+    bridge.style.setProperty('--bridge-height',(18+progress*104).toFixed(1)+'px');
+    bridge.style.setProperty('--bridge-line-opacity',(0.12+progress*.62).toFixed(3));
+    bridge.style.setProperty('--bridge-shadow-line',(progress*.6).toFixed(3));
+    bridge.style.setProperty('--bridge-shadow-glow',(progress*.28).toFixed(3));
+    bridge.style.setProperty('--bridge-label-opacity',(0.28+progress*.72).toFixed(3));
     bridge.classList.toggle('is-crossing',progress > .3);
   });
   scrollQueued = false;
