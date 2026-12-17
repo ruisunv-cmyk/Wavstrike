@@ -695,6 +695,189 @@ body{--pointer-x:50vw;--pointer-y:40vh}
   .chapter-art img,.return-image{transition:none!important;filter:none!important;transform:none!important}
 }
 
+
+/* =========================================
+   CINEMATIC CHAPTER JOURNEY
+   Independent full-screen scenes; no stacked layers or crossfades.
+========================================= */
+.chapter{
+  position:relative!important;
+  top:auto!important;
+  z-index:auto!important;
+  display:block;
+  width:100%;
+  height:100svh;
+  min-height:620px;
+  max-height:none;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  isolation:isolate;
+  opacity:1!important;
+  backface-visibility:hidden;
+}
+.chapter-city,.chapter-expanse,.chapter-orbit,.chapter-return{
+  z-index:auto!important;
+}
+.chapter-inner{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+.chapter-art,.chapter-expanse .chapter-art,.chapter-art-orbit{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  border:0!important;
+  box-shadow:none!important;
+  overflow:hidden;
+}
+.chapter-art:after{
+  background:
+    linear-gradient(90deg,rgba(5,10,14,.36) 0%,rgba(5,10,14,.16) 38%,transparent 72%),
+    linear-gradient(0deg,rgba(5,10,14,.43) 0%,rgba(5,10,14,.08) 34%,transparent 66%)!important;
+  opacity:1!important;
+}
+.chapter-art img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:scale(1.025);
+  filter:saturate(.91) contrast(1.025)!important;
+  transition:none!important;
+  will-change:transform;
+  backface-visibility:hidden;
+}
+.chapter-art.is-visible img{
+  animation:chapter-camera-push 26s cubic-bezier(.18,.62,.28,1) both!important;
+}
+@keyframes chapter-camera-push{
+  from{transform:scale(1.025) translate3d(0,0,0)}
+  to{transform:scale(1.075) translate3d(-.25%,.18%,0)}
+}
+.chapter-head,.chapter-expanse .chapter-head,.chapter-head-centered{
+  left:clamp(28px,7vw,112px)!important;
+  right:auto!important;
+  bottom:clamp(74px,11vh,132px)!important;
+  top:auto!important;
+  width:min(55vw,700px)!important;
+  max-width:none;
+  align-items:flex-start!important;
+  text-align:left!important;
+  transform:none;
+}
+.chapter-expanse .chapter-head{
+  left:auto!important;
+  right:clamp(28px,7vw,112px)!important;
+  align-items:flex-end!important;
+  text-align:right!important;
+}
+.chapter-orbit .chapter-head-centered{
+  left:50%!important;
+  right:auto!important;
+  bottom:clamp(65px,10vh,120px)!important;
+  width:min(660px,76vw)!important;
+  transform:translateX(-50%)!important;
+  align-items:center!important;
+  text-align:center!important;
+}
+.chapter-head h2,.chapter-head-centered h2{
+  font-size:clamp(58px,7.4vw,108px)!important;
+  line-height:.84!important;
+}
+.chapter-description,.chapter-head-centered .chapter-description{
+  max-width:360px;
+  font-size:12px;
+  line-height:1.85;
+}
+.chapter-foot{display:none!important}
+.chapter-art figcaption{
+  right:clamp(24px,5vw,72px)!important;
+  bottom:clamp(24px,4vh,46px)!important;
+}
+.chapter-return .chapter-inner{position:absolute!important;inset:0!important}
+.return-scene{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  border:0!important;
+  box-shadow:none!important;
+  overflow:hidden;
+}
+.return-image{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 54%;
+  transform:scale(1.025);
+  filter:saturate(.91) contrast(1.025)!important;
+  transition:none!important;
+  will-change:transform;
+}
+.return-scene.is-visible .return-image{
+  animation:chapter-camera-push 26s cubic-bezier(.18,.62,.28,1) both!important;
+}
+.return-shade{
+  background:
+    linear-gradient(90deg,rgba(5,10,14,.42),rgba(5,10,14,.15) 46%,transparent 78%),
+    linear-gradient(0deg,rgba(5,10,14,.48),transparent 65%)!important;
+}
+.end-content{
+  left:clamp(28px,7vw,112px)!important;
+  right:auto!important;
+  bottom:clamp(74px,11vh,132px)!important;
+  max-width:700px!important;
+}
+.end-content h2{font-size:clamp(58px,7.4vw,108px)!important;line-height:.84!important}
+.scene-nav{z-index:30}
+@media(max-width:760px){
+  .chapter{height:100svh;min-height:640px}
+  .chapter-art:after{
+    background:linear-gradient(0deg,rgba(5,10,14,.60),rgba(5,10,14,.10) 62%,rgba(5,10,14,.05))!important;
+  }
+  .chapter-head,.chapter-expanse .chapter-head,.chapter-orbit .chapter-head-centered{
+    left:24px!important;
+    right:24px!important;
+    bottom:88px!important;
+    top:auto!important;
+    width:auto!important;
+    max-width:none!important;
+    align-items:flex-start!important;
+    text-align:left!important;
+    transform:none!important;
+  }
+  .chapter-head h2,.chapter-head-centered h2,.end-content h2{
+    font-size:clamp(56px,14vw,82px)!important;
+    line-height:.86!important;
+  }
+  .chapter-description,.chapter-head-centered .chapter-description{
+    max-width:300px;
+    font-size:11px;
+    line-height:1.8;
+    text-align:left!important;
+  }
+  .chapter-index{justify-content:flex-start!important;margin-bottom:18px}
+  .chapter-art figcaption{left:24px!important;right:24px!important;bottom:22px!important}
+  .end-content{left:24px!important;right:24px!important;bottom:88px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .chapter-art.is-visible img,.return-scene.is-visible .return-image{
+    animation:none!important;
+    transform:none!important;
+  }
+}
+
 </style>
 <link rel="preload" as="image" href="Monumental%20City%20Beneath%20the%20Crescent%20Moon.png" fetchpriority="high">
 </head>
@@ -787,93 +970,19 @@ document.documentElement.classList.add('motion-ready');
 
 const bar = document.getElementById('progress');
 const chapterLinks = [...document.querySelectorAll('.scene-nav a')];
-const chapterSections = chapterLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
-const chapters = [...document.querySelectorAll('.chapter')];
+const chapterSections = chapterLinks
+  .map(link => document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
 
-const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
-const smoothstep = value => value * value * (3 - 2 * value);
-const sceneStates = chapters.map(scene => ({
-  scene,
-  image: scene.querySelector('.chapter-art img'),
-  returnImage: scene.querySelector('.return-image'),
-  opacity: 0,
-  targetOpacity: 0,
-  scale: 1.12,
-  targetScale: 1.12,
-  y: -10,
-  targetY: -10
-}));
-
-let scrollQueued = false;
-let sceneFrame = 0;
-let lastSceneFrame = 0;
-
-function updateSceneTargets() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
-  const viewport = Math.max(innerHeight,1);
-
-  sceneStates.forEach(state => {
-    const rect = state.scene.getBoundingClientRect();
-    const raw = clamp(1 - rect.top / viewport,0,1);
-    const progress = smoothstep(raw);
-    state.targetOpacity = progress;
-    state.targetScale = 1.125 - progress * .065;
-    state.targetY = clamp(rect.top / viewport * -12,-16,16);
-  });
-
-  if (!sceneFrame) {
-    lastSceneFrame = 0;
-    sceneFrame = requestAnimationFrame(animateScenes);
-  }
-  scrollQueued = false;
+// The chapters now live in normal document flow. Scroll only updates the
+// progress line; it no longer fades or transforms one scene over another.
+function updateProgress() {
+  const max = Math.max(document.documentElement.scrollHeight - innerHeight, 1);
+  if (bar) bar.style.width = (scrollY / max * 100).toFixed(2) + '%';
 }
-
-function animateScenes(time) {
-  const delta = lastSceneFrame ? Math.min(time - lastSceneFrame,40) : 16.7;
-  lastSceneFrame = time;
-  const follow = 1 - Math.exp(-delta / 92);
-  let unsettled = false;
-
-  sceneStates.forEach(state => {
-    state.opacity += (state.targetOpacity - state.opacity) * follow;
-    state.scale += (state.targetScale - state.scale) * follow;
-    state.y += (state.targetY - state.y) * follow;
-
-    if (Math.abs(state.targetOpacity - state.opacity) > .001 ||
-        Math.abs(state.targetScale - state.scale) > .001 ||
-        Math.abs(state.targetY - state.y) > .02) unsettled = true;
-    else {
-      state.opacity = state.targetOpacity;
-      state.scale = state.targetScale;
-      state.y = state.targetY;
-    }
-
-    state.scene.style.setProperty('--scene-reveal',state.opacity.toFixed(4));
-    if (state.image) {
-      state.image.style.setProperty('--scene-scale',state.scale.toFixed(4));
-      state.image.style.setProperty('--scroll-y',state.y.toFixed(2)+'px');
-      state.image.style.setProperty('--scene-blur','0px');
-    }
-    if (state.returnImage) {
-      state.returnImage.style.setProperty('--return-scale',state.scale.toFixed(4));
-      state.returnImage.style.setProperty('--return-y',state.y.toFixed(2)+'px');
-    }
-  });
-
-  if (unsettled) sceneFrame = requestAnimationFrame(animateScenes);
-  else { sceneFrame = 0; lastSceneFrame = 0; }
-}
-
-function requestScrollUpdate() {
-  if (!scrollQueued) {
-    scrollQueued = true;
-    requestAnimationFrame(updateSceneTargets);
-  }
-}
-addEventListener('scroll',requestScrollUpdate,{passive:true});
-addEventListener('resize',requestScrollUpdate,{passive:true});
-updateSceneTargets();
+addEventListener('scroll', updateProgress, { passive: true });
+addEventListener('resize', updateProgress, { passive: true });
+updateProgress();
 
 const revealTargets = document.querySelectorAll('.chapter-head,.chapter-art,.chapter-foot,.return-scene');
 if ('IntersectionObserver' in window) {
