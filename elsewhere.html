@@ -1630,7 +1630,7 @@ if (ctx && !reducedMotion) {
 }
 </script>
 
-<audio id="ambientAudio" src="Weightless%20Contemplation.mp3" preload="none" loop></audio>
+<audio id="ambientAudio" src="Weightless%20Contemplation.mp3" preload="auto" autoplay loop></audio>
 <button class="sound-control" id="soundControl" type="button" aria-label="Play background music" aria-pressed="false" title="Sound">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M4 10v4h3l4 3V7l-4 3H4Z"/>
@@ -1640,25 +1640,85 @@ if (ctx && !reducedMotion) {
 </button>
 <script>
 (() => {
-  const audio=document.getElementById('ambientAudio');
-  const control=document.getElementById('soundControl');
-  if(!audio || !control) return;
-  audio.volume=.12;
-  const paint=playing=>{
-    control.classList.toggle('is-playing',playing);
-    control.setAttribute('aria-pressed',String(playing));
-    control.setAttribute('aria-label',playing?'Pause background music':'Play background music');
+  const audio = document.getElementById('ambientAudio');
+  const control = document.getElementById('soundControl');
+  if (!audio || !control) return;
+
+  const PREFERENCE_KEY = 'wavstrike-sound-enabled';
+  const POSITION_KEY = 'wavstrike-audio-position';
+  const read = (store, key) => { try { return store.getItem(key); } catch (_) { return null; } };
+  const write = (store, key, value) => { try { store.setItem(key, value); } catch (_) {} };
+  let enabled = read(localStorage, PREFERENCE_KEY) !== 'false';
+  let lastSavedSecond = -1;
+
+  audio.volume = 0.12;
+  audio.preload = 'auto';
+  audio.autoplay = true;
+  audio.setAttribute('autoplay', '');
+
+  const paint = playing => {
+    control.classList.toggle('is-playing', playing);
+    control.setAttribute('aria-pressed', String(playing));
+    control.setAttribute('aria-label', playing ? 'Turn background music off' : 'Turn background music on');
+    control.title = playing ? 'Turn sound off' : 'Turn sound on';
   };
-  control.addEventListener('click',async()=>{
-    if(audio.paused){
-      try{await audio.play();paint(true)}catch(e){paint(false)}
-    }else{
-      audio.pause();paint(false);
+
+  const restorePosition = () => {
+    const saved = Number(read(sessionStorage, POSITION_KEY));
+    if (!Number.isFinite(saved) || saved <= 0) return;
+    const latest = Number.isFinite(audio.duration) ? Math.max(0, audio.duration - 0.25) : saved;
+    try { audio.currentTime = Math.min(saved, latest); } catch (_) {}
+  };
+
+  const savePosition = () => {
+    if (!Number.isFinite(audio.currentTime)) return;
+    const second = Math.floor(audio.currentTime);
+    if (second === lastSavedSecond) return;
+    lastSavedSecond = second;
+    write(sessionStorage, POSITION_KEY, String(audio.currentTime));
+  };
+
+  audio.addEventListener('loadedmetadata', restorePosition, { once: true });
+  if (audio.readyState >= 1) restorePosition();
+  audio.addEventListener('timeupdate', savePosition);
+  window.addEventListener('pagehide', savePosition);
+
+  const tryPlay = async () => {
+    if (!enabled) return;
+    try { await audio.play(); } catch (_) { paint(false); }
+  };
+
+  const firstGesture = event => {
+    if (!enabled || !audio.paused || control.contains(event.target)) return;
+    tryPlay();
+  };
+  document.addEventListener('pointerdown', firstGesture, true);
+  document.addEventListener('keydown', firstGesture, true);
+  audio.addEventListener('play', () => {
+    paint(true);
+    document.removeEventListener('pointerdown', firstGesture, true);
+    document.removeEventListener('keydown', firstGesture, true);
+  });
+  audio.addEventListener('pause', () => paint(false));
+  audio.addEventListener('ended', () => paint(false));
+
+  control.addEventListener('click', async () => {
+    if (audio.paused) {
+      enabled = true;
+      write(localStorage, PREFERENCE_KEY, 'true');
+      await tryPlay();
+    } else {
+      savePosition();
+      enabled = false;
+      write(localStorage, PREFERENCE_KEY, 'false');
+      audio.pause();
+      paint(false);
     }
   });
-  audio.addEventListener('pause',()=>paint(false));
-  audio.addEventListener('play',()=>paint(true));
-  audio.addEventListener('ended',()=>paint(false));
+
+  paint(false);
+  if (enabled) tryPlay();
+  else audio.pause();
 })();
 </script>
 </body>
