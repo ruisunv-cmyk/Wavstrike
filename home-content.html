@@ -2296,8 +2296,8 @@ body,main{background:#090d11}
 }
 .hero-wordmark .hero-letter{display:inline-block;position:relative;will-change:transform;transform-origin:50% 55%}
 .hero-wordmark.is-gathered{color:rgba(255,255,252,.96);-webkit-text-fill-color:rgba(255,255,252,.96);text-shadow:0 0 24px rgba(244,249,250,.18),0 3px 38px rgba(2,7,11,.3)}
-@media(max-width:760px){.hero-wordmark .hero-letter{transform:none!important}}
-@media(prefers-reduced-motion:reduce){.hero-wordmark .hero-letter{transform:none!important}}
+@media(max-width:760px){.hero-wordmark .hero-letter{will-change:transform!important}}
+@media(prefers-reduced-motion:reduce){.hero-wordmark .hero-letter{will-change:transform!important}}
 
 
     /* MOTION DIRECTION — slower, softer, and consistent across the experience */
@@ -2794,7 +2794,7 @@ body,main{background:#090d11}
       const gateway = document.querySelector('.enter-gateway');
       const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!wordmark || !letters.length || !finePointer || reducedMotion) return;
+      if (!wordmark || !letters.length) return;
 
       let pointer = { x:-1000, y:-1000, vx:0, vy:0, active:false };
       let previous = { x:-1000, y:-1000 }, items = [], frame = 0, lastTime = 0;
