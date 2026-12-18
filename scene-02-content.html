@@ -2660,6 +2660,22 @@ body,main{background:#090d11}
    line-height:1.08!important;
  }
 }
+
+/* Final scene wordmark scale: intentionally much smaller than the homepage. */
+.hero-content{width:min(760px,86vw)!important;max-width:86vw!important}
+.hero h1.hero-wordmark{
+  width:100%!important;max-width:100%!important;
+  margin:0 auto!important;box-sizing:border-box!important;
+  white-space:nowrap!important;text-align:center!important;
+  font-family:'Megrim',sans-serif!important;font-weight:250!important;
+  font-size:clamp(24px,2.55vw,38px)!important;
+  line-height:1.08!important;letter-spacing:-.025em!important;
+}
+.hero-wordmark .hero-letter{font:inherit!important;letter-spacing:inherit!important}
+@media(max-width:760px){
+ .hero-content{width:92vw!important;max-width:92vw!important}
+ .hero h1.hero-wordmark{font-size:clamp(19px,4.4vw,29px)!important;white-space:normal!important;line-height:1.1!important}
+}
 </style>
 </head>
 
