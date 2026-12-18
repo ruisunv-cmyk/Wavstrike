@@ -59,34 +59,32 @@ a{text-decoration:none}
 @media(max-width:700px){.topbar{padding:20px 20px}.brand{font-size:18px}.route-nav{gap:13px}.route-nav button{font-size:8px}.coordinate{top:auto;bottom:9vh;left:22px;transform:none;font-size:7px}.scene-center{top:45%;width:94vw}.wordmark{font-size:clamp(29px,8vw,54px);letter-spacing:.19em;padding-left:.19em}.scene.active .wordmark{animation:none}.kicker{font-size:6px;letter-spacing:.3em;margin-bottom:24px}.scene-door{margin-top:24px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.wordmark span{opacity:1;transform:none;filter:none}}
 
-/* Visibility and interaction hardening: keep the portal UI above every scene video. */
-.scene{isolation:isolate}
-.scene-video{z-index:0}
-.scene:after{z-index:1}
-.coordinate{position:absolute;z-index:5}
+/* UI recovery: keep controls in the viewport's top stacking layer. */
 .scene-center{
-  position:absolute;z-index:8;left:50%;top:48%;
-  pointer-events:none;visibility:visible;opacity:1
+  position:fixed!important;z-index:1000!important;
+  left:50%!important;top:48%!important;
+  width:min(90vw,1200px)!important;
+  transform:translate(-50%,-50%)!important;
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  pointer-events:none!important;
 }
-.scene-center .scene-door{position:relative;z-index:9;pointer-events:auto;cursor:pointer}
-.topbar{z-index:50;pointer-events:none}
-.topbar .brand,.topbar .route-nav{pointer-events:auto}
-.route-nav button{min-width:34px;min-height:34px}
-.scene-door{width:104px;height:112px;margin-top:clamp(26px,4.5vh,46px)}
-.gateway{width:44px;height:64px;filter:drop-shadow(0 0 12px rgba(238,235,215,.18))}
-.gateway:before{inset:-24px -31px -22px;opacity:.9;background:radial-gradient(ellipse,rgba(255,244,211,.36),rgba(218,226,218,.12) 42%,transparent 73%)}
-.gateway:after{border-color:rgba(255,250,231,.9);box-shadow:0 0 22px rgba(255,242,207,.24),inset 0 0 18px rgba(255,242,207,.13)}
-.gateway b{background:linear-gradient(180deg,rgba(255,250,232,.17),rgba(8,12,14,.18) 75%)}
-.scene-door:hover .gateway,.scene-door:focus-visible .gateway{transform:translateY(-4px) scale(1.06)}
-.scene-door:focus-visible{outline:1px solid rgba(255,250,231,.65);outline-offset:5px}
-.door-caption{opacity:.72;transform:none;letter-spacing:.3em}
-.scene-door:hover .door-caption,.scene-door:focus-visible .door-caption{opacity:1}
+.scene-center .kicker,.scene-center .wordmark,.scene-center .scene-door{
+  visibility:visible!important;opacity:1!important;
+}
+.scene-center .scene-door{pointer-events:auto!important;position:relative!important;z-index:1002!important}
+.topbar{position:fixed!important;z-index:1100!important;visibility:visible!important;opacity:1!important}
+.coordinate{position:fixed!important;z-index:1050!important;visibility:visible!important;opacity:1!important}
+.scene-video{z-index:0!important}
+.scene:after{z-index:1!important}
+.scene.active{z-index:2!important}
+.wordmark span{animation:letter-arrive 1.8s var(--ease) forwards!important}
+.door-caption{opacity:.85!important;transform:none!important}
+.route-nav button{min-width:42px;min-height:42px}
 @media(max-width:700px){
- .scene-center{top:44%;width:94vw}
+ .scene-center{top:44%!important;width:94vw!important}
  .scene-door{margin-top:24px;width:92px;height:104px}
  .gateway{width:40px;height:58px}
 }
-
 </style>
 </head>
 <body>
