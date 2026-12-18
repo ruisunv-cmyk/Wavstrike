@@ -2643,4 +2643,179 @@ document.getElementById('enterButton').addEventListener('click',()=>window.paren
 document.getElementById('homeLink').addEventListener('click',e=>{e.preventDefault();window.parent.postMessage({type:'wavstrike:navigate',path:'/'},window.location.origin)});
 window.addEventListener('pointerdown',()=>window.parent.postMessage({type:'wavstrike:gesture'},window.location.origin),{once:true});
 </script>
+
+<script>
+// Weightless title: free drift, luminous impacts, and decisive orbital attraction.
+    (() => {
+      const wordmark = document.querySelector('.hero-wordmark');
+      const letters = wordmark ? [...wordmark.querySelectorAll('.hero-letter')] : [];
+      const gateway = document.querySelector('.enter-gateway');
+      const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!wordmark || !letters.length || !finePointer || reducedMotion) return;
+
+      let pointer = { x:-1000, y:-1000, vx:0, vy:0, active:false };
+      let previous = { x:-1000, y:-1000 }, items = [], frame = 0, lastTime = 0;
+      const random = (a,b) => a + Math.random() * (b-a);
+      const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+      const smooth = v => { v=clamp(v,0,1); return v*v*(3-2*v); };
+
+      function field() {
+        // Use the actual faint hero orbit as the single source of truth:
+        // its visible circumference is both the letter wall and the mouse trigger.
+        const orbit=wordmark.closest('.hero')?.querySelector('.hero-orbit');
+        if(orbit) {
+          const rect=orbit.getBoundingClientRect();
+          return {
+            x:rect.left+rect.width/2,
+            y:rect.top+rect.height/2,
+            radius:Math.min(rect.width,rect.height)/2
+          };
+        }
+        const rect=wordmark.getBoundingClientRect();
+        return {x:rect.left+rect.width/2,y:rect.top+rect.height/2,radius:270};
+      }
+
+      function measure() {
+        // Resize/re-measure must start from the true, untransformed word layout.
+        // Otherwise the previous scattered transforms become the new baseline,
+        // causing the letters to stack or overlap after the viewport changes.
+        wordmark.classList.remove('is-gathered');
+        letters.forEach(el=>{
+          el.style.transform='none';
+          el.style.opacity='1';
+          el.style.textShadow='';
+        });
+        const bounds=field();
+        items=letters.map((el,index)=>{
+          const rect=el.getBoundingClientRect(), bx=rect.left+rect.width/2, by=rect.top+rect.height/2;
+          // Half-diagonal keeps the entire rotated glyph inside the circle.
+          const radius=Math.hypot(rect.width,rect.height)/2+2, limit=Math.max(0,bounds.radius-radius);
+          const angle=random(0,Math.PI*2), distance=Math.sqrt(Math.random())*limit;
+          const sx=bounds.x+Math.cos(angle)*distance, sy=bounds.y+Math.sin(angle)*distance, a=random(-155,155);
+          return {el,index,bx,by,x:sx-bx,y:sy-by,vx:random(-.12,.12),vy:random(-.11,.11),angle:a,va:random(-.045,.045),
+            scatterA:a,scatterDistance:Math.hypot(sx-bx,sy-by),phase:random(0,Math.PI*2),rate:random(.00014,.0003),radius,glow:0};
+        });
+        items.forEach(o=>o.el.style.transform='translate3d('+o.x+'px,'+o.y+'px,0) rotate('+o.angle+'deg)');
+      }
+
+      function attraction() {
+        const bounds=field();
+        return pointer.active && Math.hypot(pointer.x-bounds.x,pointer.y-bounds.y)<=bounds.radius ? 1 : 0;
+      }
+
+      // Keep the complete glyph bounds inside the circular field at all times.
+      function contain(o,bounds,reflect=true) {
+        const dx=(o.bx+o.x)-bounds.x, dy=(o.by+o.y)-bounds.y;
+        const dist=Math.hypot(dx,dy)||.001;
+        const limit=Math.max(0,bounds.radius-o.radius);
+        if(dist<=limit) return;
+        const nx=dx/dist, ny=dy/dist;
+        const excess=dist-limit;
+        o.x-=nx*excess; o.y-=ny*excess;
+        if(reflect) {
+          const outward=o.vx*nx+o.vy*ny;
+          if(outward>0) { o.vx-=1.65*outward*nx; o.vy-=1.65*outward*ny; }
+        }
+        o.glow=Math.max(o.glow,.55);
+      }
+
+      function collide(bounds) {
+        for(let pass=0;pass<3;pass++) {
+          for(let i=0;i<items.length;i++) for(let j=i+1;j<items.length;j++) {
+            const a=items[i],b=items[j], dx=(a.bx+a.x)-(b.bx+b.x),dy=(a.by+a.y)-(b.by+b.y);
+            const dist=Math.hypot(dx,dy)||.001, min=a.radius+b.radius;
+            if(dist>=min) continue;
+            const nx=dx/dist,ny=dy/dist,overlap=min-dist;
+            a.x+=nx*overlap*.5; a.y+=ny*overlap*.5; b.x-=nx*overlap*.5; b.y-=ny*overlap*.5;
+            const closing=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;
+            if(closing<0) {
+              const impulse=-closing*.72;
+              a.vx+=nx*impulse*.5; a.vy+=ny*impulse*.5;
+              b.vx-=nx*impulse*.5; b.vy-=ny*impulse*.5;
+            }
+            a.glow=Math.max(a.glow,.9); b.glow=Math.max(b.glow,.9);
+          }
+          items.forEach(o=>contain(o,bounds));
+        }
+      }
+
+      function animate(time) {
+        const dt=Math.min(2,Math.max(.5,(time-(lastTime||time))/16.67)); lastTime=time;
+        const gather=attraction(), gathered=gather>.76;
+        wordmark.classList.toggle('is-gathered',gathered);
+
+        items.forEach(o=>{
+          if(gather>.015) {
+            // Strong, monotonic convergence: no spring overshoot or rubber-band bounce.
+            const pull=1-Math.exp(-(0.032+gather*.075)*dt);
+            o.x+=(0-o.x)*pull; o.y+=(0-o.y)*pull; o.angle+=(0-o.angle)*pull;
+            o.vx*=Math.pow(.48,dt); o.vy*=Math.pow(.48,dt); o.va*=Math.pow(.5,dt);
+          } else {
+            // Continuous low-gravity drift with changing orbital currents.
+            const t=time*o.rate+o.phase;
+            o.vx+=(Math.sin(t*1.17)+Math.cos(t*.63)*.62)*.007*dt;
+            o.vy+=(Math.cos(t*.91)+Math.sin(t*.57)*.7)*.0065*dt;
+            o.va+=Math.sin(t*.72)*.0007*dt;
+            o.vx*=Math.pow(.9985,dt); o.vy*=Math.pow(.9985,dt); o.va*=Math.pow(.996,dt);
+            o.x+=o.vx*dt*.9; o.y+=o.vy*dt*.9; o.angle+=o.va*dt;
+          }
+          o.glow*=Math.pow(.91,dt);
+        });
+
+        const bounds=field();
+        if(gather<.12) collide(bounds);
+        // Enforce the boundary on every frame, even during gathering.
+        items.forEach(o=>contain(o,bounds,gather<.12));
+        items.forEach(o=>{
+          o.el.style.transform='translate3d('+o.x.toFixed(2)+'px,'+o.y.toFixed(2)+'px,0) rotate('+o.angle.toFixed(2)+'deg)';
+          // Fade from translucent drift to the full pearl-white title as each letter returns.
+          const remaining=Math.min(1,Math.hypot(o.x,o.y)/(o.scatterDistance||1));
+          o.el.style.opacity=(1-.52*remaining).toFixed(3);
+          const glow=o.glow;
+          o.el.style.textShadow=glow>.025?'0 0 '+(8+glow*22)+'px rgba(235,246,255,'+(glow*.82)+'),0 0 '+(24+glow*38)+'px rgba(205,231,255,'+(glow*.42)+')':'';
+        });
+        pointer.vx*=.82; pointer.vy*=.82;
+        frame=requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('pointermove',e=>{
+        pointer.vx=e.clientX-previous.x; pointer.vy=e.clientY-previous.y;
+        previous={x:e.clientX,y:e.clientY}; pointer.x=e.clientX; pointer.y=e.clientY; pointer.active=true;
+      },{passive:true});
+      window.addEventListener('pointerleave',()=>{pointer.active=false});
+      // Establish the letter anchors only after web fonts and layout have settled.
+      // Re-measurement always stops the old loop first, preventing stale coordinates
+      // from being mixed with a newly laid-out wordmark.
+      function rebuildLayout() {
+        if(frame) cancelAnimationFrame(frame);
+        frame=0;
+        measure();
+        lastTime=0;
+        frame=requestAnimationFrame(animate);
+      }
+      let layoutFrame=0;
+      function scheduleLayout() {
+        if(layoutFrame) cancelAnimationFrame(layoutFrame);
+        layoutFrame=requestAnimationFrame(()=>{
+          layoutFrame=requestAnimationFrame(()=>{
+            layoutFrame=0;
+            rebuildLayout();
+          });
+        });
+      }
+      window.addEventListener('resize',scheduleLayout,{passive:true});
+      if(document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(scheduleLayout);
+        document.fonts.addEventListener?.('loadingdone',scheduleLayout);
+      }
+      scheduleLayout();
+      document.addEventListener('visibilitychange',()=>{
+        if(document.hidden){cancelAnimationFrame(frame);frame=0}
+        else if(!frame){lastTime=0;frame=requestAnimationFrame(animate)}
+      });
+    })();
+
+  
+</script>
 </body></html>
