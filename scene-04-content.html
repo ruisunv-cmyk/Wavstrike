@@ -1,15 +1,20 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101619"><title>THE CELESTIAL ARCH — WAVSTRIKE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Jost:wght@200;300;400&family=Michroma&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Megrim&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap" rel="stylesheet">
-<link href="https://fonts.cdnfonts.com/css/st-marie" rel="stylesheet">
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101316">
+  <meta name="description" content="WAVSTRIKE — a collection of worlds, experiments, objects, places and thoughts.">
+  <title>THE CELESTIAL ARCH — WAVSTRIKE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Jost:wght@200;300;400&family=Michroma&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Megrim&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/st-marie" rel="stylesheet">
+
+  <style>
     :root {
       --bg: #101316;
       --bg-soft: #171c20;
@@ -2601,65 +2606,44 @@ body,main{background:#090d11}
     }
 
 </style>
-<style>
-html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101619}
-.nav{position:fixed;z-index:100;top:0;left:0;right:0}
-.hero{position:fixed;inset:0;width:100%;height:100%;min-height:100%;overflow:hidden}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.hero-content,.hero-coordinate,.hero-side-note{z-index:5}
-.hero-content{pointer-events:none}
-.hero-content .enter{pointer-events:auto}
-.hero-wordmark{display:flex;justify-content:center;align-items:center;white-space:nowrap}
-.hero-letter{display:inline-block}
-.hero .enter.enter-portal{pointer-events:auto;cursor:pointer}
-.hero .enter.enter-portal:focus-visible{outline:1px solid rgba(255,250,231,.7);outline-offset:7px}
-@media(max-width:760px){.hero-side-note{display:none}}
-
-/* TYPOGRAPHY LOCK — match the homepage font system exactly; prevent legacy/new font mixing. */
-.hero h1.hero-wordmark,
-.hero h1.hero-wordmark .hero-letter{font-family:'Megrim',sans-serif!important;font-weight:400!important}
-.nav .brand .wavstrike-megrim{font-family:'Megrim',sans-serif!important;font-weight:400!important}
-.hero .eyebrow{font-family:'Inter',Arial,sans-serif!important;font-weight:300!important}
-.hero .hero-coordinate,
-.hero .hero-side-note{font-family:'Jost',Arial,sans-serif!important;font-weight:300!important}
-.hero .enter-label{font-family:'Jost',Arial,sans-serif!important;font-weight:300!important}
-
-/* Scene title repair: exact scene name only; scale to fit without changing homepage typeface. */
-.hero .hero-content{width:min(1500px,92vw)!important;max-width:92vw!important}
-.hero h1.hero-wordmark{
-  width:100%!important;max-width:92vw!important;margin-left:auto!important;margin-right:auto!important;
-  box-sizing:border-box!important;text-align:center!important;white-space:nowrap!important;
-  font-family:'Megrim',sans-serif!important;font-weight:400!important;
-  font-size:clamp(44px,calc(16.4vw * var(--title-scale)),180px)!important;
-  line-height:1!important;letter-spacing:-.045em!important;
-}
-.hero h1.hero-wordmark .hero-letter{font-family:'Megrim',sans-serif!important;font-weight:400!important}
-@media(max-width:760px){
- .hero h1.hero-wordmark{font-size:clamp(30px,calc(13vw * var(--title-scale)),82px)!important;letter-spacing:-.055em!important;white-space:normal!important}
-}
-</style>
 </head>
-<body>
-<div class="grain" aria-hidden="true"></div>
-<header class="nav" id="nav"><a class="brand" href="/" aria-label="WAVSTRIKE home" id="homeLink"><span class="wavstrike-megrim">WAVSTRIKE</span></a></header>
-<section class="hero" aria-label="THE CELESTIAL ARCH">
-<video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="cosmic-temple-animation-muse-video-2-ai-playground-713842.mp4" type="video/mp4"></video>
-<div class="hero-shade"></div><div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="hero-coordinate">08° 36′ N / 146° 22′ E<br>THE CELESTIAL ARCH / 004</div><div class="hero-side-note">A FIELD GUIDE TO CURIOSITY</div>
-<div class="hero-content">
-<div class="eyebrow">A PLACE OF QUIET GRAVITY</div><h1 class="hero-wordmark" aria-label="THE CELESTIAL ARCH" style="--title-scale:0.50"><span class="hero-letter">T</span><span class="hero-letter">H</span><span class="hero-letter">E</span><span class="hero-letter">&nbsp;</span><span class="hero-letter">C</span><span class="hero-letter">E</span><span class="hero-letter">L</span><span class="hero-letter">E</span><span class="hero-letter">S</span><span class="hero-letter">T</span><span class="hero-letter">I</span><span class="hero-letter">A</span><span class="hero-letter">L</span><span class="hero-letter">&nbsp;</span><span class="hero-letter">A</span><span class="hero-letter">R</span><span class="hero-letter">C</span><span class="hero-letter">H</span></h1>
-<button class="enter enter-portal" id="enterButton" type="button" aria-label="ENTER THE CELESTIAL ARCH">
-<span class="enter-gateway" aria-hidden="true"><i></i><b></b></span>
-<span class="enter-path" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-</button></div></section>
-<script>
-document.getElementById('enterButton').addEventListener('click',()=>window.parent.postMessage({type:'wavstrike:navigate',path:"/way-back.html"},window.location.origin));
-document.getElementById('homeLink').addEventListener('click',e=>{e.preventDefault();window.parent.postMessage({type:'wavstrike:navigate',path:'/'},window.location.origin)});
-window.addEventListener('pointerdown',()=>window.parent.postMessage({type:'wavstrike:gesture'},window.location.origin),{once:true});
-</script>
 
-<script>
-if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+<body>
+  <div class="grain"></div>
+<header class="nav" id="nav">
+    <a class="brand" href="#home" aria-label="WAVSTRIKE home" data-home><span class="wavstrike-megrim">WAVSTRIKE</span></a>
+  </header>
+
+  <!-- Keep aether-cloak.mp4 in the same GitHub folder as index.html. -->
+
+  <section class="hero" id="home" aria-label="THE CELESTIAL ARCH">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="mystical-portal-loop-muse-video-2-ai-playground-838817.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-shade"></div><div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i></div><div class="hero-coordinate">07° 14′ N / 31° 52′ E<br>THE CELESTIAL ARCH / 004</div><div class="hero-side-note">A FIELD GUIDE TO CURIOSITY</div>
+
+    <div class="hero-content">
+      
+      <div class="eyebrow">WHERE WORLDS CONVERGE</div><h1 class="hero-wordmark" aria-label="THE CELESTIAL ARCH"><span class="hero-letter">T</span><span class="hero-letter">H</span><span class="hero-letter">E</span><span class="hero-letter">&nbsp;</span><span class="hero-letter">C</span><span class="hero-letter">E</span><span class="hero-letter">L</span><span class="hero-letter">E</span><span class="hero-letter">S</span><span class="hero-letter">T</span><span class="hero-letter">I</span><span class="hero-letter">A</span><span class="hero-letter">L</span><span class="hero-letter">&nbsp;</span><span class="hero-letter">A</span><span class="hero-letter">R</span><span class="hero-letter">C</span><span class="hero-letter">H</span></h1>
+      
+      <button class="enter enter-portal" id="enterButton" aria-label="Step inside THE CELESTIAL ARCH">
+        <span class="enter-gateway" aria-hidden="true"><i></i><b></b></span>
+        <span class="enter-path" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </section>
+
+
+
+
+
+  <script>
+    document.getElementById("enterButton").addEventListener("click", () => {
+      window.parent.postMessage({ type: "wavstrike:navigate", path: "/way-back.html" }, window.location.origin);
+    });
+
+    if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
       const cursor = document.createElement('div');
       cursor.className = 'elsewhere-cursor';
       cursor.setAttribute('aria-hidden', 'true');
@@ -2973,5 +2957,20 @@ if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
         else if(!frame){lastTime=0;frame=requestAnimationFrame(animate)}
       });
     })();
+
+  </script>
+
+  <script>
+(() => {
+  let sent = false;
+  const notifyHost = () => {
+    if (sent) return;
+    sent = true;
+    window.parent.postMessage({ type: 'wavstrike:gesture' }, window.location.origin);
+  };
+  document.addEventListener('pointerdown', notifyHost, { capture: true, once: true });
+  document.addEventListener('keydown', notifyHost, { capture: true, once: true });
+})();
 </script>
-</body></html>
+</body>
+</html>
