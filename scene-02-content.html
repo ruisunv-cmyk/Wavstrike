@@ -2759,6 +2759,38 @@ window.addEventListener('pointerdown',()=>window.parent.postMessage({type:'wavst
       });
     }
 
+        // Soft proximity glow: the annotations respond before the pointer reaches the letters.
+    if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      const responsiveMarks = [...document.querySelectorAll('.hero .eyebrow,.hero .hero-coordinate,.hero .hero-side-note,.hero .hero-orbit')];
+      window.addEventListener('pointermove', event => {
+        responsiveMarks.forEach(mark => {
+          const rect = mark.getBoundingClientRect();
+          const reach = mark.classList.contains('hero-orbit') ? 96 : 72;
+          const dx = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right);
+          const dy = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom);
+          mark.classList.toggle('is-near', Math.hypot(dx, dy) <= reach);
+        });
+      }, { passive: true });
+      window.addEventListener('pointerleave', () => responsiveMarks.forEach(mark => mark.classList.remove('is-near')));
+    }
+
+    // No proximity radius: the door responds only to the actual arch element.
+    // The path and the rest of the button hit-area are intentionally non-interactive.
+
+    // A quiet pulse of light at every click, anywhere on the page.
+    document.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      const flare = document.createElement('span');
+      flare.className = 'click-flare';
+      flare.style.left = event.clientX + 'px';
+      flare.style.top = event.clientY + 'px';
+      flare.innerHTML = '<i class="flare-orbit"></i><i class="flare-spark"></i><i class="flare-spark"></i><i class="flare-spark"></i><i class="flare-spark"></i><i class="flare-spark"></i>';
+      document.body.appendChild(flare);
+      window.setTimeout(() => flare.remove(), 1450);
+    }, { passive: true });
+
+
+    
     // Weightless title: free drift, luminous impacts, and decisive orbital attraction.
     (() => {
       const wordmark = document.querySelector('.hero-wordmark');
