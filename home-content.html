@@ -2624,6 +2624,15 @@ body,main{background:#090d11}
   @keyframes orbital-ripple-out { 0%{opacity:.95;transform:translate(-50%,-50%) scale(.25)} 100%{opacity:0;transform:translate(-50%,-50%) scale(6.5)} }
   @keyframes orbital-ring-drift { to { transform:rotate(329deg); } }
 @media(prefers-reduced-motion:reduce) { #wavstrike-orbital-cursor-ui .orb-ring { animation:none; } #wavstrike-orbital-cursor-ui .orb-streak { display:none; } .orbital-ripple { animation-duration:.2s; } }
+
+  #wavstrike-flying-man { position:fixed; left:0; top:0; width:62px; height:54px; z-index:2147482999; pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0) rotate(0deg); transform-origin:50% 50%; will-change:left,top,transform,opacity; transition:opacity .28s ease; filter:drop-shadow(0 0 3px rgba(235,246,239,.42)) drop-shadow(0 0 11px rgba(174,211,203,.2)); }
+  #wavstrike-flying-man.is-visible { opacity:.92; }
+  #wavstrike-flying-man svg { display:block; width:100%; height:100%; overflow:visible; }
+  #wavstrike-flying-man .fly-cape { transform-box:fill-box; transform-origin:100% 15%; animation:wav-fly-cape 1.45s ease-in-out infinite; }
+  #wavstrike-flying-man .fly-body { transform-box:fill-box; transform-origin:50% 50%; animation:wav-fly-body 2.1s ease-in-out infinite; }
+  @keyframes wav-fly-cape { 0%,100%{transform:rotate(0deg) skewY(0deg) scaleX(1)} 42%{transform:rotate(-4deg) skewY(-2deg) scaleX(1.045)} 72%{transform:rotate(2deg) skewY(1deg) scaleX(.98)} }
+  @keyframes wav-fly-body { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-1.3px) rotate(-1deg)} }
+  @media(prefers-reduced-motion:reduce){#wavstrike-flying-man .fly-cape,#wavstrike-flying-man .fly-body{animation:none}}
 </style>
 </head>
 
