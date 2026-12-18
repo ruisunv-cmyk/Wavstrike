@@ -2605,13 +2605,32 @@ body,main{background:#090d11}
       .enter-portal .enter-gateway b{animation:none!important}
     }
 
+
+/* Scene-specific title sizing: same Megrim wordmark as homepage, sized to fit. */
+.hero-content{width:min(1100px,90vw)!important;max-width:90vw!important}
+.hero h1.hero-wordmark{
+  font-family:'Megrim',sans-serif!important;
+  font-weight:250!important;
+  font-size:clamp(42px,6.6vw,118px)!important;
+  line-height:.9!important;
+  letter-spacing:-.045em!important;
+  width:100%!important;
+  max-width:90vw!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+}
+.hero-wordmark .hero-letter{font-family:'Megrim',sans-serif!important;font-weight:250!important}
+@media(max-width:760px){
+ .hero-content{width:94vw!important;max-width:94vw!important}
+ .hero h1.hero-wordmark{font-size:clamp(30px,8.25vw,64px)!important;white-space:normal!important;line-height:1!important}
+}
 </style>
 </head>
 
 <body>
   <div class="grain"></div>
 <header class="nav" id="nav">
-    <a class="brand" href="#home" aria-label="WAVSTRIKE home" data-home><span class="wavstrike-megrim">WAVSTRIKE</span></a>
+    <a class="brand" href="/" aria-label="WAVSTRIKE home" id="sceneHomeLink"><span class="wavstrike-megrim">WAVSTRIKE</span></a>
   </header>
 
   <!-- Keep aether-cloak.mp4 in the same GitHub folder as index.html. -->
@@ -2972,5 +2991,7 @@ body,main{background:#090d11}
   document.addEventListener('keydown', notifyHost, { capture: true, once: true });
 })();
 </script>
+
+<script>document.getElementById('sceneHomeLink')?.addEventListener('click',function(e){e.preventDefault();window.parent.postMessage({type:'wavstrike:navigate',path:'/'},window.location.origin);});</script>
 </body>
 </html>
