@@ -2678,7 +2678,7 @@ body,main{background:#090d11}
 }
 </style>
 <style id="wavstrike-orbital-cursor">
-@media (any-pointer:fine) {
+
   body.has-wavstrike-cursor, body.has-wavstrike-cursor * { cursor:none !important; }
   .elsewhere-cursor,.elsewhere-trail,.pointer-field { display:none !important; }
   #wavstrike-orbital-cursor-ui { position:fixed; left:0; top:0; width:42px; height:42px; z-index:2147483000; pointer-events:none; opacity:0; transform:translate3d(-50%,-50%,0); will-change:left,top,transform,opacity; transition:opacity .18s ease; }
@@ -2694,7 +2694,6 @@ body,main{background:#090d11}
   .orbital-ripple { position:fixed; z-index:2147482999; width:14px; height:14px; border:1px solid rgba(224,246,252,.78); border-radius:50%; pointer-events:none; transform:translate(-50%,-50%) scale(.25); box-shadow:0 0 18px rgba(160,216,235,.3); animation:orbital-ripple-out .85s cubic-bezier(.12,.65,.25,1) forwards; }
   @keyframes orbital-ripple-out { 0%{opacity:.95;transform:translate(-50%,-50%) scale(.25)} 100%{opacity:0;transform:translate(-50%,-50%) scale(6.5)} }
   @keyframes orbital-ring-drift { to { transform:rotate(329deg); } }
-}
 @media(prefers-reduced-motion:reduce) { #wavstrike-orbital-cursor-ui .orb-ring { animation:none; } #wavstrike-orbital-cursor-ui .orb-streak { display:none; } .orbital-ripple { animation-duration:.2s; } }
 </style>
 </head>
@@ -2954,19 +2953,22 @@ body,main{background:#090d11}
 <script>document.getElementById('sceneHomeLink')?.addEventListener('click',function(e){e.preventDefault();window.parent.postMessage({type:'wavstrike:navigate',path:'/'},window.location.origin);});</script>
 <script id="wavstrike-orbital-cursor-script">
 (() => {
-  const finePointer = window.matchMedia('(any-pointer:fine)').matches || window.matchMedia('(pointer:fine)').matches;
-  if (!finePointer || document.getElementById('wavstrike-orbital-cursor-ui')) return;
+  if (document.getElementById('wavstrike-orbital-cursor-ui')) return;
   const ui = document.createElement('div');
   ui.id = 'wavstrike-orbital-cursor-ui';
   ui.setAttribute('aria-hidden', 'true');
   ui.innerHTML = '<i class="orb-streak"></i><i class="orb-halo"></i><i class="orb-ring"></i><i class="orb-core"></i>';
   document.body.appendChild(ui);
-  document.body.classList.add('has-wavstrike-cursor');
   const streak = ui.querySelector('.orb-streak');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let x=-100, y=-100, targetX=-100, targetY=-100, frame=0, angle=0;
+  let x=-100, y=-100, targetX=-100, targetY=-100, frame=0, angle=0, active=false;
   function moveTo(px,py) {
-    targetX=px; targetY=py; ui.classList.add('is-visible');
+    targetX=px; targetY=py;
+    if (!active) {
+      active=true;
+      ui.classList.add('is-visible');
+      document.body.classList.add('has-wavstrike-cursor');
+    }
     if (!frame) frame=requestAnimationFrame(tick);
   }
   function tick() {
@@ -2978,26 +2980,42 @@ body,main{background:#090d11}
     streak.style.transform='rotate('+angle+'deg)';
     ui.classList.toggle('is-moving',distance>1.1);
     if (distance>.18) frame=requestAnimationFrame(tick);
-    else { x=targetX; y=targetY; ui.style.left=x+'px'; ui.style.top=y+'px'; ui.classList.remove('is-moving'); frame=0; }
+    else {
+      x=targetX; y=targetY;
+      ui.style.left=x+'px'; ui.style.top=y+'px';
+      ui.classList.remove('is-moving'); frame=0;
+    }
   }
-  window.addEventListener('pointermove',e=>{ if(e.pointerType!=='touch') moveTo(e.clientX,e.clientY); },{passive:true});
+  const handlePointerMove=e=>{
+    if (e.pointerType==='touch') return;
+    moveTo(e.clientX,e.clientY);
+  };
+  document.addEventListener('pointermove',handlePointerMove,{capture:true,passive:true});
   window.addEventListener('mousemove',e=>moveTo(e.clientX,e.clientY),{passive:true});
-  window.addEventListener('pointerdown',e=>{
+  document.addEventListener('pointerdown',e=>{
     if(e.pointerType==='touch'||e.button!==0)return;
     ui.classList.add('is-down');
-    const ripple=document.createElement('i'); ripple.className='orbital-ripple';
+    const ripple=document.createElement('i');
+    ripple.className='orbital-ripple';
     ripple.style.left=e.clientX+'px'; ripple.style.top=e.clientY+'px';
-    document.body.appendChild(ripple); window.setTimeout(()=>ripple.remove(),900);
-  },{passive:true});
-  window.addEventListener('pointerup',()=>ui.classList.remove('is-down'),{passive:true});
-  window.addEventListener('pointerover',e=>{
+    document.body.appendChild(ripple);
+    window.setTimeout(()=>ripple.remove(),900);
+  },{capture:true,passive:true});
+  document.addEventListener('pointerup',()=>ui.classList.remove('is-down'),{capture:true,passive:true});
+  document.addEventListener('pointerover',e=>{
     const target=e.target;
     ui.classList.toggle('is-hover',!!(target.closest&&target.closest('a,button,[role="button"],.enter-gateway,.collection')));
   },true);
-  window.addEventListener('pointerleave',()=>{
-    ui.classList.remove('is-visible'); document.body.classList.remove('has-wavstrike-cursor');
+  window.addEventListener('blur',()=>{
+    active=false; ui.classList.remove('is-visible','is-moving');
+    document.body.classList.remove('has-wavstrike-cursor');
   });
-  window.addEventListener('pointerenter',()=>document.body.classList.add('has-wavstrike-cursor'));
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden) {
+      active=false; ui.classList.remove('is-visible','is-moving');
+      document.body.classList.remove('has-wavstrike-cursor');
+    }
+  });
 })();
 </script>
 </body>
