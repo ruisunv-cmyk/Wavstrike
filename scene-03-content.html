@@ -2645,7 +2645,121 @@ window.addEventListener('pointerdown',()=>window.parent.postMessage({type:'wavst
 </script>
 
 <script>
-// Weightless title: free drift, luminous impacts, and decisive orbital attraction.
+    if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      const cursor = document.createElement('div');
+      cursor.className = 'elsewhere-cursor';
+      cursor.setAttribute('aria-hidden', 'true');
+      cursor.innerHTML = '<svg class="cursor-hero" viewBox="0 0 56 52" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="v1-pearl" cx="34%" cy="27%" r="76%"><stop offset="0" stop-color="#fffef9"/><stop offset=".48" stop-color="#f4f0e7"/><stop offset="1" stop-color="#c9c7c2"/></radialGradient><linearGradient id="v1-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf7" stop-opacity=".91"/><stop offset=".62" stop-color="#eeeae2" stop-opacity=".83"/><stop offset="1" stop-color="#d8d5ce" stop-opacity=".7"/></linearGradient><linearGradient id="v1-cape" x1=".9" y1=".1" x2=".05" y2="1"><stop offset="0" stop-color="#fffdf7" stop-opacity=".52"/><stop offset=".55" stop-color="#e9e5dc" stop-opacity=".25"/><stop offset="1" stop-color="#d9d9d3" stop-opacity=".035"/></linearGradient></defs><g class="hero-figure"><g class="hero-cape"><path d="M32 17.5 C28.8 17.1 26.8 18.2 24.1 19.8 C21.4 21.4 19.8 24.1 17.8 27.7 C22.3 26.8 25.2 26.1 27.4 24.8 C29.6 23.6 31.2 21.5 32.3 19.5Z" fill="url(#v1-cape)" opacity=".42"/><path d="M30.8 18.5 C27.8 20.3 25.4 22.7 22.1 25.8" fill="none" stroke="#fffdf7" stroke-opacity=".22" stroke-width=".65" stroke-linecap="round"/></g><path d="M31.2 17.1 C32.2 15.9 35.8 15.8 37 17.4 C38 18.7 37.5 22 37 24.3 C36.6 26.2 35.4 28 33.6 28 C31.7 28 30.2 26.2 30.1 24.2 L30.2 19 C30.2 18.2 30.5 17.6 31.2 17.1Z" fill="url(#v1-body)" fill-opacity=".92"/><path d="M32.2 27.1 L30.6 31.3 M35 27.1 L36.8 31.1" fill="none" stroke="#eeeae1" stroke-opacity=".76" stroke-width="1.5" stroke-linecap="round"/><path d="M30.6 31.3 L29.7 31.8 M36.8 31.1 L37.8 31.5" fill="none" stroke="#fffdf7" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/></g><circle class="hero-arm-dot hero-arm-back" cx="26.8" cy="21.6" r="1.45" fill="url(#v1-pearl)"/><circle class="hero-arm-dot hero-arm-front" cx="40.2" cy="21.2" r="1.5" fill="url(#v1-pearl)"/><circle class="hero-head" cx="34.1" cy="11.5" r="4.45" fill="url(#v1-pearl)"/></svg>';
+      document.body.appendChild(cursor);
+      document.body.classList.add('has-elsewhere-cursor');
+
+      // A restrained comet trail that fades naturally behind the pointer.
+      const trail = document.createElement('canvas');
+      trail.className = 'elsewhere-trail';
+      trail.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(trail);
+      const trailContext = trail.getContext('2d');
+      let trailWidth = 0, trailHeight = 0, trailDpr = 1;
+      const trailPoints = [];
+      const resizeTrail = () => {
+        trailDpr = Math.min(window.devicePixelRatio || 1, 2);
+        trailWidth = window.innerWidth; trailHeight = window.innerHeight;
+        trail.width = Math.round(trailWidth * trailDpr);
+        trail.height = Math.round(trailHeight * trailDpr);
+        trail.style.width = trailWidth + 'px'; trail.style.height = trailHeight + 'px';
+        trailContext.setTransform(trailDpr, 0, 0, trailDpr, 0, 0);
+      };
+      resizeTrail();
+      window.addEventListener('resize', resizeTrail, { passive: true });
+      let trailFrame = null;
+      window.addEventListener('pointermove', event => {
+        const previous = trailPoints[trailPoints.length - 1];
+        const dx = previous ? event.clientX - previous.x : 0;
+        const dy = previous ? event.clientY - previous.y : 0;
+        const distance = Math.hypot(dx, dy);
+        const steps = Math.min(4, Math.max(1, Math.ceil(distance / 18)));
+        for (let i = 1; i <= steps; i++) {
+          const t = i / steps;
+          trailPoints.push({ x: (previous ? previous.x : event.clientX) + dx * t,
+            y: (previous ? previous.y : event.clientY) + dy * t, life: 1 });
+        }
+        while (trailPoints.length > 24) trailPoints.shift();
+        if (!trailFrame) trailFrame = requestAnimationFrame(drawTrail);
+      }, { passive: true });
+      function drawTrail() {
+        trailFrame = null;
+        trailContext.clearRect(0, 0, trailWidth, trailHeight);
+        for (let i = 1; i < trailPoints.length; i++) {
+          const a = trailPoints[i - 1], b = trailPoints[i];
+          const progress = i / trailPoints.length;
+          const fade = Math.pow(progress, 1.7);
+          trailContext.beginPath();
+          trailContext.moveTo(a.x, a.y); trailContext.lineTo(b.x, b.y);
+          trailContext.lineCap = 'round';
+          trailContext.lineWidth = .7 + fade * 5.8;
+          trailContext.strokeStyle = 'rgba(245,239,226,' + (fade * .12) + ')';
+          trailContext.shadowColor = 'rgba(245,239,226,.38)';
+          trailContext.shadowBlur = 15;
+          trailContext.stroke();
+          trailContext.beginPath();
+          trailContext.moveTo(a.x, a.y); trailContext.lineTo(b.x, b.y);
+          trailContext.lineCap = 'round';
+          trailContext.lineWidth = .45 + fade * 1.35;
+          const veil = trailContext.createLinearGradient(a.x, a.y, b.x, b.y);
+          veil.addColorStop(0, 'rgba(255,250,239,0)');
+          veil.addColorStop(1, 'rgba(255,249,237,' + (fade * .42) + ')');
+          trailContext.strokeStyle = veil;
+          trailContext.shadowBlur = 5;
+          trailContext.stroke();
+        }
+        trailContext.shadowBlur = 0;
+        trailPoints.forEach(point => { point.life *= .91; });
+        while (trailPoints.length && trailPoints[0].life < .12) trailPoints.shift();
+        if (trailPoints.length) trailFrame = requestAnimationFrame(drawTrail);
+      }
+
+      let cursorFrame = null;
+      let cursorX = -100, cursorY = -100, previousCursorX = null, previousCursorY = null;
+      window.addEventListener('pointermove', event => {
+        cursorX = event.clientX;
+        cursorY = event.clientY;
+        const dx = previousCursorX === null ? 1 : cursorX - previousCursorX;
+        const dy = previousCursorY === null ? 0 : cursorY - previousCursorY;
+        const velocity = Math.hypot(dx, dy);
+        if (velocity > 1.2) {
+          cursor.style.setProperty('--flight-angle', (Math.atan2(dy, dx) * 180 / Math.PI) + 'deg');
+          const flutter = Math.max(.48, Math.min(1.05, 1.12 - velocity * .009));
+          cursor.style.setProperty('--air-speed', flutter.toFixed(2) + 's');
+        }
+        previousCursorX = cursorX; previousCursorY = cursorY;
+        if (cursorFrame) cancelAnimationFrame(cursorFrame);
+        cursorFrame = requestAnimationFrame(() => {
+          cursor.style.left = cursorX + 'px';
+          cursor.style.top = cursorY + 'px';
+          cursor.classList.add('is-visible');
+          cursorFrame = null;
+        });
+      }, { passive: true });
+      document.addEventListener('pointerover', event => {
+        cursor.classList.toggle('is-hover', !!event.target.closest('a, button, [role="button"], .collection'));
+      });
+      document.addEventListener('pointerdown', () => cursor.classList.add('is-down'));
+      document.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
+      document.addEventListener('pointerout', event => {
+        if (!event.relatedTarget) cursor.classList.remove('is-visible');
+      });
+
+      const field=document.createElement('div');
+      field.className='pointer-field';
+      document.body.appendChild(field);
+      window.addEventListener('pointermove',e=>{field.style.setProperty('--px',e.clientX+'px');field.style.setProperty('--py',e.clientY+'px')},{passive:true});
+      document.querySelectorAll('.collection').forEach(el=>{
+        el.addEventListener('pointerenter',()=>field.classList.add('active'));
+        el.addEventListener('pointerleave',()=>field.classList.remove('active'));
+      });
+    }
+
+    // Weightless title: free drift, luminous impacts, and decisive orbital attraction.
     (() => {
       const wordmark = document.querySelector('.hero-wordmark');
       const letters = wordmark ? [...wordmark.querySelectorAll('.hero-letter')] : [];
