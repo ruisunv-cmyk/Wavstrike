@@ -2659,7 +2659,7 @@ window.addEventListener('pointerdown',()=>window.parent.postMessage({type:'wavst
 </script>
 
 <script>
-    if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
       const cursor = document.createElement('div');
       cursor.className = 'elsewhere-cursor';
       cursor.setAttribute('aria-hidden', 'true');
@@ -2772,8 +2772,7 @@ window.addEventListener('pointerdown',()=>window.parent.postMessage({type:'wavst
         el.addEventListener('pointerleave',()=>field.classList.remove('active'));
       });
     }
-
-        // Soft proximity glow: the annotations respond before the pointer reaches the letters.
+    // Soft proximity glow: the annotations respond before the pointer reaches the letters.
     if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
       const responsiveMarks = [...document.querySelectorAll('.hero .eyebrow,.hero .hero-coordinate,.hero .hero-side-note,.hero .hero-orbit')];
       window.addEventListener('pointermove', event => {
@@ -2804,7 +2803,6 @@ window.addEventListener('pointerdown',()=>window.parent.postMessage({type:'wavst
     }, { passive: true });
 
 
-    
     // Weightless title: free drift, luminous impacts, and decisive orbital attraction.
     (() => {
       const wordmark = document.querySelector('.hero-wordmark');
@@ -2975,7 +2973,5 @@ window.addEventListener('pointerdown',()=>window.parent.postMessage({type:'wavst
         else if(!frame){lastTime=0;frame=requestAnimationFrame(animate)}
       });
     })();
-
-  
 </script>
 </body></html>
