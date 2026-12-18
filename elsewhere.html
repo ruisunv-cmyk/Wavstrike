@@ -43,12 +43,12 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101619}
   const control = document.getElementById('soundControl');
   const preferenceKey = 'wavstrike-sound-enabled';
   const routes = {
-    '/':'/home-content.html',
-    '/elsewhere.html':'/scene-01-content.html?v=20261218-10',
-    '/quiet-city.html':'/scene-02-content.html?v=20261218-10',
-    '/pale-expanse.html':'/scene-03-content.html?v=20261218-10',
-    '/silent-orbit.html':'/scene-04-content.html?v=20261218-10',
-    '/way-back.html':'/scene-05-content.html?v=20261218-10'
+    '/':'/home-content.html?v=20261218-12',
+    '/elsewhere.html':'/scene-01-content.html?v=20261218-12',
+    '/quiet-city.html':'/scene-02-content.html?v=20261218-12',
+    '/pale-expanse.html':'/scene-03-content.html?v=20261218-12',
+    '/silent-orbit.html':'/scene-04-content.html?v=20261218-12',
+    '/way-back.html':'/scene-05-content.html?v=20261218-12'
   };
   const readPreference = () => {
     try { return localStorage.getItem(preferenceKey) !== 'false'; }
