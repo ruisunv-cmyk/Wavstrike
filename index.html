@@ -42,7 +42,14 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101619}
   const audio = document.getElementById('ambientAudio');
   const control = document.getElementById('soundControl');
   const preferenceKey = 'wavstrike-sound-enabled';
-  const routes = {'/':'/home-content.html','/elsewhere.html':'/elsewhere-content.html?v=20261218-03'};
+  const routes = {
+    '/':'/home-content.html',
+    '/elsewhere.html':'/scene-01-content.html?v=20261218-04',
+    '/quiet-city.html':'/scene-02-content.html?v=20261218-04',
+    '/pale-expanse.html':'/scene-03-content.html?v=20261218-04',
+    '/silent-orbit.html':'/scene-04-content.html?v=20261218-04',
+    '/way-back.html':'/scene-05-content.html?v=20261218-04'
+  };
   const readPreference = () => {
     try { return localStorage.getItem(preferenceKey) !== 'false'; }
     catch (_) { return true; }
@@ -51,7 +58,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101619}
     try { localStorage.setItem(preferenceKey, String(value)); } catch (_) {}
   };
   let soundEnabled = readPreference();
-  let activePath = location.pathname.endsWith('/elsewhere.html') ? '/elsewhere.html' : '/';
+  let activePath = Object.prototype.hasOwnProperty.call(routes, location.pathname) ? location.pathname : '/';
 
   const paint = playing => {
     control.classList.toggle('is-playing', playing);
@@ -88,7 +95,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101619}
   });
 
   window.addEventListener('popstate', () => {
-    const path = location.pathname.endsWith('/elsewhere.html') ? '/elsewhere.html' : '/';
+    const path = Object.prototype.hasOwnProperty.call(routes, location.pathname) ? location.pathname : '/';
     setRoute(path, false);
   });
 
