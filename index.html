@@ -42,7 +42,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101619}
   const audio = document.getElementById('ambientAudio');
   const control = document.getElementById('soundControl');
   const preferenceKey = 'wavstrike-sound-enabled';
-  const routes = {'/':'/home-content.html','/elsewhere.html':'/elsewhere-content.html'};
+  const routes = {'/':'/home-content.html','/elsewhere.html':'/elsewhere-content.html?v=20261218-02'};
   const readPreference = () => {
     try { return localStorage.getItem(preferenceKey) !== 'false'; }
     catch (_) { return true; }
