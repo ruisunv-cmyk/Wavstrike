@@ -2623,6 +2623,20 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101619}
 .hero .hero-coordinate,
 .hero .hero-side-note{font-family:'Jost',Arial,sans-serif!important;font-weight:300!important}
 .hero .enter-label{font-family:'Jost',Arial,sans-serif!important;font-weight:300!important}
+
+/* Scene title repair: exact scene name only; scale to fit without changing homepage typeface. */
+.hero .hero-content{width:min(1500px,92vw)!important;max-width:92vw!important}
+.hero h1.hero-wordmark{
+  width:100%!important;max-width:92vw!important;margin-left:auto!important;margin-right:auto!important;
+  box-sizing:border-box!important;text-align:center!important;white-space:nowrap!important;
+  font-family:'Megrim',sans-serif!important;font-weight:400!important;
+  font-size:clamp(44px,calc(16.4vw * var(--title-scale)),180px)!important;
+  line-height:1!important;letter-spacing:-.045em!important;
+}
+.hero h1.hero-wordmark .hero-letter{font-family:'Megrim',sans-serif!important;font-weight:400!important}
+@media(max-width:760px){
+ .hero h1.hero-wordmark{font-size:clamp(30px,calc(13vw * var(--title-scale)),82px)!important;letter-spacing:-.055em!important;white-space:normal!important}
+}
 </style>
 </head>
 <body>
@@ -2633,7 +2647,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101619}
 <div class="hero-shade"></div><div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="hero-coordinate">24° 51′ S / 118° 07′ W<br>THE PALE HORIZON / 003</div><div class="hero-side-note">A FIELD GUIDE TO CURIOSITY</div>
 <div class="hero-content">
-<div class="eyebrow">BEYOND THE LAST HORIZON</div><h1 class="hero-wordmark" aria-label="THE PALE HORIZON"><span class="hero-letter">T</span><span class="hero-letter">H</span><span class="hero-letter">E</span><span class="hero-letter">&nbsp;</span><span class="hero-letter">P</span><span class="hero-letter">A</span><span class="hero-letter">L</span><span class="hero-letter">E</span><span class="hero-letter">&nbsp;</span><span class="hero-letter">H</span><span class="hero-letter">O</span><span class="hero-letter">R</span><span class="hero-letter">I</span><span class="hero-letter">Z</span><span class="hero-letter">O</span><span class="hero-letter">N</span><span class="hero-letter">P</span><span class="hero-letter">a</span><span class="hero-letter">l</span><span class="hero-letter">e</span><span class="hero-letter">&nbsp;</span><span class="hero-letter">E</span><span class="hero-letter">x</span><span class="hero-letter">p</span><span class="hero-letter">a</span><span class="hero-letter">n</span><span class="hero-letter">s</span><span class="hero-letter">e</span></h1>
+<div class="eyebrow">BEYOND THE LAST HORIZON</div><h1 class="hero-wordmark" aria-label="THE PALE HORIZON" style="--title-scale:0.48"><span class="hero-letter">T</span><span class="hero-letter">H</span><span class="hero-letter">E</span><span class="hero-letter">&nbsp;</span><span class="hero-letter">P</span><span class="hero-letter">A</span><span class="hero-letter">L</span><span class="hero-letter">E</span><span class="hero-letter">&nbsp;</span><span class="hero-letter">H</span><span class="hero-letter">O</span><span class="hero-letter">R</span><span class="hero-letter">I</span><span class="hero-letter">Z</span><span class="hero-letter">O</span><span class="hero-letter">N</span></h1>
 <button class="enter enter-portal" id="enterButton" type="button" aria-label="ENTER THE PALE HORIZON">
 <span class="enter-gateway" aria-hidden="true"><i></i><b></b></span>
 <span class="enter-path" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
